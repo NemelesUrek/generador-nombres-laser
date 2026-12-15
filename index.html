@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de nombres para corte láser — SVG gratis</title>
+<meta name="description" content="Genera nombres en SVG para corte láser en MDF, acrílico y madera. Calcula tamaño real en mm, estima precio y pide por WhatsApp. Gratis y sin registro.">
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#f0883e;--accent2:#58a6ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}h1{font-size:clamp(26px,5vw,42px);margin:8px 0}
+.sub{color:var(--muted);max-width:65ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}input,select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:var(--text);font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview{background:repeating-conic-gradient(#1c2128 0 25%,#161b22 0 50%) 0 0/24px 24px;border:1px solid var(--line);border-radius:12px;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px}
+#namePreview{color:#e8c39e;text-shadow:0 2px 0 #8a5a33;white-space:nowrap;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:19px}.stat span{font-size:12px;color:var(--muted)}
+button,a.btn{display:inline-block;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;text-decoration:none;margin:14px 8px 0 0}
+.primary{background:var(--accent);color:#161006}.ghost{background:transparent;color:var(--accent2);border:1px solid var(--accent2)}
+.note{font-size:13px;color:var(--muted)}footer{color:var(--muted);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<h1>Generador de nombres para corte láser</h1>
+<p class="sub">Escribe un nombre, elige estilo y tamaño real, descarga el SVG listo para tu software de corte y estima el precio. Gratis, sin registro y todo corre en tu navegador.</p>
+<div class="grid">
+<section class="card" aria-label="Controles">
+<label for="name">Nombre o palabra</label>
+<input id="name" value="Valentina" maxlength="24" autocomplete="off">
+<div class="row">
+<div><label for="font">Estilo</label>
+<select id="font">
+<option value="'Segoe Script','Brush Script MT',cursive">Cursiva elegante</option>
+<option value="'Comic Sans MS','Chalkboard SE',cursive">Redonda amigable</option>
+<option value="Georgia,'Times New Roman',serif">Serif clásica</option>
+<option value="'Arial Black',Arial,sans-serif">Gruesa moderna</option>
+<option value="'Courier New',monospace">Monoespaciada</option>
+</select></div>
+<div><label for="height">Alto de letra (mm)</label>
+<input id="height" type="number" value="110" min="20" max="400" step="5"></div>
+</div>
+<div class="row">
+<div><label for="material">Material</label>
+<select id="material">
+<option value="MDF 3 mm">MDF 3 mm</option><option value="MDF 6 mm">MDF 6 mm</option>
+<option value="Acrílico 3 mm">Acrílico 3 mm</option><option value="Madera 5 mm">Madera 5 mm</option>
+</select></div>
+<div><label for="price">Precio base por pieza ($)</label>
+<input id="price" type="number" value="15" min="0" step="1"></div>
+</div>
+<label for="phone">WhatsApp del taller (opcional, con lada)</label>
+<input id="phone" inputmode="tel" placeholder="521234567890" autocomplete="off">
+<button class="primary" id="download">Descargar SVG</button>
+<a class="btn ghost" id="wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+<p class="note">El SVG lleva el texto como texto: en LightBurn o Inkscape conviértelo a curvas/trazados antes de cortar, y verifica que la fuente exista en esa computadora.</p>
+</section>
+<section class="card" aria-label="Vista previa">
+<div class="preview"><div id="namePreview">Valentina</div></div>
+<div class="stats">
+<div class="stat"><b id="w">–</b><span>ancho aprox. mm</span></div>
+<div class="stat"><b id="h">–</b><span>alto mm</span></div>
+<div class="stat"><b id="p">–</b><span>precio estimado</span></div>
+</div>
+<p class="note">El ancho se estima midiendo la fuente en tu navegador; el tamaño final depende de la fuente instalada al convertir a curvas. El precio es una estimación editable, no una cotización.</p>
+</section>
+</div>
+<footer>Hecho por <a href="https://github.com/NemelesUrek" style="color:var(--accent2)">NemelesUrek</a> · Impresión 3D y corte láser en Jilotepec, México · MIT</footer>
+</main>
+<canvas id="measure" hidden></canvas>
+<script>
+const $=id=>document.getElementById(id);
+const els={name:$('name'),font:$('font'),height:$('height'),material:$('material'),price:$('price'),phone:$('phone')};
+function metrics(){
+  const text=(els.name.value||'Nombre').trim()||'Nombre';
+  const heightMm=Math.min(400,Math.max(20,Number(els.height.value)||110));
+  const fontPx=200, ctx=$('measure').getContext('2d');
+  let widthMm;
+  if(ctx){ctx.font=fontPx+'px '+els.font.value;widthMm=Math.round(ctx.measureText(text).width/fontPx*heightMm*0.72);}
+  else{widthMm=Math.round(text.length*heightMm*0.45);}
+  const price=Math.max(0,Number(els.price.value)||0);
+  return {text,heightMm,widthMm,price,material:els.material.value};
+}
+function render(){
+  const m=metrics(), prev=$('namePreview');
+  prev.textContent=m.text; prev.style.fontFamily=els.font.value;
+  prev.style.fontSize=Math.min(120,Math.max(34,420/Math.max(4,m.text.length)))+'px';
+  $('w').textContent=m.widthMm; $('h').textContent=m.heightMm;
+  $('p').textContent='$'+m.price.toLocaleString('es-MX');
+  const msg='Hola, quiero cotizar el nombre "'+m.text+'" en '+m.material+', '+m.heightMm+' mm de alto (ancho aprox. '+m.widthMm+' mm).';
+  const phone=els.phone.value.replace(/\D/g,'');
+  $('wa').href='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
+}
+function buildSvg(){
+  const m=metrics(), pad=10, w=m.widthMm+pad*2, h=m.heightMm+pad*2;
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+w+' '+h+'">\n  <!-- '+esc(m.material)+' · alto de letra '+m.heightMm+' mm · convertir texto a curvas antes de cortar -->\n  <text x="'+(w/2)+'" y="'+(h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+m.heightMm+'" fill="none" stroke="#ff0000" stroke-width="0.1">'+esc(m.text)+'</text>\n</svg>\n';
+}
+function downloadSvg(){
+  const m=metrics();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([buildSvg()],{type:'image/svg+xml'}));
+  a.download=m.text.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi,'-')+'-laser.svg';
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+Object.values(els).forEach(el=>el.addEventListener('input',render));
+$('download').addEventListener('click',downloadSvg);
+render();
+</script>
+</body>
+</html>
