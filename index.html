@@ -69,12 +69,12 @@ input[type=range]{accent-color:var(--accent);padding:0;min-height:44px}
 .preview{position:relative}.shapePreview{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;pointer-events:none}.shapePreview svg{max-width:100%;max-height:100%}.preview{background:repeating-conic-gradient(rgba(255,255,255,.045) 0 25%,transparent 0 50%) 0 0/26px 26px,var(--input);border:1.5px dashed var(--line);border-radius:18px;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px}
 #namePreview{color:#f0c08a;text-shadow:0 2px 0 rgba(120,66,25,.65);white-space:nowrap;line-height:1.15;max-width:100%}
 html[data-theme=light] #namePreview{color:#8a4b16;text-shadow:none}
-.batch{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;width:100%}
+.batch{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;width:100%}
 .batch .batchCard{background:#fffaf0;border:1.5px solid #e8d5ba;border-radius:14px;padding:10px 8px;text-align:center;color:#2b1d12;overflow:hidden}
 .batchFrame{position:relative;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 6px}
 .batchFrame.tpl-esfera,.batchFrame.tpl-monograma,.batchFrame.tpl-split{border:3px solid #c98a4b;border-radius:50%;aspect-ratio:1;min-height:0}
 .batchFrame.tpl-letrero{border:3px solid #c98a4b;border-radius:14px}
-.batchFrame .batchName{line-height:1.15;max-width:100%;overflow-wrap:anywhere}
+.batchFrame .batchName{line-height:1.15;max-width:100%;white-space:nowrap}
 .batchFrame .batchInitial{font-size:44px;line-height:1}
 .batchFrame .batchBand{border-top:2px solid currentColor;border-bottom:2px solid currentColor;padding:1px 8px;font-size:15px}
 .batchFrame .batchHole{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:11px;height:11px;border:2.5px solid #c98a4b;border-radius:50%}
@@ -167,11 +167,20 @@ main{max-width:1440px}
  .vecPreview{position:sticky;top:8px;z-index:30;order:-1}
  .vecConfig .steps{grid-template-columns:1fr}
 }
+
+/* v4: sin triple scroll, lienzo vacio con aviso */
+@media(min-width:721px){
+ .configCol,.vecConfig{max-height:none;overflow:visible}
+ .previewCard{max-height:none;overflow:visible}
+}
+.vecPreview{position:relative}
+.vecEmpty{position:absolute;inset:44px 12px auto;height:220px;display:grid;place-items:center;color:#8a6a4a;font-weight:700;pointer-events:none;text-align:center;padding:16px}
+.vecEmpty[hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
-<div class="topbar"><span class="badge" id="badge">Nuevo: vista previa de costado · v3</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
+<div class="topbar"><span class="badge" id="badge">Nuevo: contorno exterior sin relleno · v4</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
 <div class="brandRow"><a class="brandLogo" id="brandLogo" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" aria-label="3Dx77 en Facebook"><svg viewBox="0 0 64 64" role="img" aria-label="3Dx77"><rect width="64" height="64" rx="14" fill="#1E3F32"/><rect x="4.5" y="4.5" width="55" height="55" rx="10.5" fill="none" stroke="#C59B47" stroke-width="1.5"/><text x="32" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#FAF7F2">3Dx</text><line x1="16" y1="35" x2="48" y2="35" stroke="#C59B47" stroke-width="1.2"/><text x="32" y="51" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#C59B47">77</text></svg><span>3Dx77<small data-es="Impresión 3D y corte láser · Jilotepec" data-en="3D printing and laser cutting · Jilotepec">Impresión 3D y corte láser · Jilotepec</small></span></a><a id="fbHeaderLink" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700" data-es="Síguenos en Facebook: 3Dx77" data-en="Follow us on Facebook: 3Dx77">Síguenos en Facebook: 3Dx77</a></div>
 <h1 id="title">Generador de nombres para corte láser</h1>
 <p class="sub" id="subtitle">Gratis · Sin cuenta · Todo en tu navegador</p>
@@ -454,6 +463,11 @@ Lucía</textarea>
 <button type="button" class="ghost" id="vecResetEdit" style="margin-top:8px;padding:8px 12px">Restablecer edición</button>
 </div>
 <div class="step"><b>2.</b> <span id="vecS2">Ajusta el umbral</span><br>
+<label for="vecMode" id="lblVecMode">Modo de trazado</label>
+<select id="vecMode"><option value="normal">Normal (contornos + huecos)</option><option value="outer">Solo contorno exterior (silueta, sin relleno ni sombras internas)</option><option value="lines">Solo líneas (bordes sin relleno, para grabar)</option></select>
+<p class="note" id="vecModeNote">Exterior: rellena huecos y deja solo la silueta de cada pieza, ideal para cortar un personaje sin sombras ni rellenos. Solo líneas: conserva los bordes internos pero sin áreas rellenas.</p>
+<button type="button" class="ghost" id="vecPresetDetail" style="margin-top:8px;padding:8px 12px">Preset personaje: preservar detalle (Mazino)</button>
+<p class="note" id="vecPresetNote">Pone manchas en 5 px, simplificar en 0.4 y morfología en 0 para que no desaparezcan partes al mover parámetros.</p>
 <label for="vecThreshold" id="lblThreshold">Umbral blanco/negro (0–255)</label>
 <div class="pair"><input type="range" id="vecThreshold" min="0" max="255" step="1" value="140" aria-label="Umbral"><input type="number" id="vecThresholdNum" min="0" max="255" step="1" value="140" aria-label="Umbral numérico"></div>
 <label for="vecCutoff" id="lblCutoff">Cutoff inferior (0–255, doble umbral)</label>
@@ -493,7 +507,7 @@ Lucía</textarea>
 <div class="pair"><input type="range" id="flatTol" min="0.01" max="1" step="0.01" value="0.1" aria-label="Tolerancia"><input type="number" id="flatTolNum" min="0.01" max="1" step="0.01" value="0.1"></div>
 <p class="note" id="flatTolNote">Menor = curvas del nombre más fieles y archivo más pesado. 0.1 mm es buen equilibrio.</p><button class="primary" id="vecDownloadSvg" disabled>SVG</button><button class="ghost" id="vecDownloadDxf" disabled>DXF</button><button class="ghost" id="vecDownloadLbrn2" disabled>.lbrn2</button><p class="note" id="vecStatus" role="status" aria-live="polite"></p></div>
 </div>
-</div><div class="vecPreview"><p class="note vecPreviewTitle" data-es="Vista previa del vector" data-en="Vector preview">Vista previa del vector</p><canvas id="vecCanvas" width="480" height="300"></canvas>
+</div><div class="vecPreview"><p class="note vecPreviewTitle" data-es="Vista previa del vector" data-en="Vector preview">Vista previa del vector</p><canvas id="vecCanvas" width="480" height="300"></canvas><div class="vecEmpty" id="vecEmpty">Sin imagen todavía.<br>Sube una imagen en el paso 1 del vectorizador.</div>
 <p class="note" id="vecTips">Consejos: usa logos o siluetas con fondo blanco y bordes definidos. Sube el umbral si se pierde detalle claro; bájalo si aparece ruido del fondo. El trazado sigue el contorno de los píxeles, así que imágenes grandes dan curvas más suaves.</p></div></div>
 </section>
 <footer>Hecho por <a href="https://github.com/NemelesUrek" style="color:var(--accent2)">NemelesUrek</a> · Impresión 3D y corte láser en Jilotepec, México · MIT<br>¿Te sirvió? Apóyame con una ⭐ <a href="https://github.com/NemelesUrek/generador-nombres-laser" style="color:var(--accent2)">estrella en GitHub</a> y <span data-es="Síguenos en Facebook:" data-en="Follow us on Facebook:">Síguenos en Facebook:</span> <a href="https://www.facebook.com/3Dx77print" style="color:var(--accent2)">3Dx77</a>.</footer>
@@ -579,7 +593,7 @@ function render(){
   const m=metrics(),box=$('previewBox');box.dataset.template=m.template;
   if(mode==='list'){
     box.innerHTML='<div class="batch">'+m.names.map(n=>{
-      const fs=Math.min(34,Math.max(17,300/Math.max(4,n.length)));
+      const fs=Math.min(34,Math.max(13,240/Math.max(4,n.length)));
       const shapeSvg=(m.shape&&customShape)?'<div class="batchShape">'+shapePreviewSvg(m)+'</div>':'';
       const hole=(m.template==='esfera'&&m.hole)?'<span class="batchHole"></span>':'';
       let inner;
@@ -620,7 +634,7 @@ function render(){
   $('shareWa').href='https://wa.me/?text='+encodeURIComponent(shareText);
   $('shareFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(DEMO);
   updateCamNote();
-  detectIslands(m);
+  const ib=$('islandBox');if(ib)ib.style.display=(mode==='list')?'none':'';if(mode!=='list')detectIslands(m);
 }
 function layout(items,sheetW,sheetH,gap){
   // Nesting por filas en hojas sheetW×sheetH; hojas extra se apilan abajo.
@@ -2119,6 +2133,26 @@ async function buildVectorDxf(){
   const polys=witness?g.polys.concat([[[10,g.heightMm+10],[30,g.heightMm+10],[30,g.heightMm+30],[10,g.heightMm+30],[10,g.heightMm+10]]]):g.polys;
   return dxfFromGeometry(polys,[],g.heightMm+(witness?40:0),[],[],camProfile(),!!vecState.centerline);
 }
+function fillHoles(bin,w,h){
+  // Fondo = vacio conectado al borde; todo vacio no alcanzado es hueco/relleno interno -> se rellena.
+  const bg=new Uint8Array(w*h),stack=[];
+  const push=(x,y)=>{if(x<0||y<0||x>=w||y>=h)return;const k=y*w+x;if(!bin[k]&&!bg[k]){bg[k]=1;stack.push(k);}};
+  for(let x=0;x<w;x++){push(x,0);push(x,h-1);}
+  for(let y=0;y<h;y++){push(0,y);push(w-1,y);}
+  while(stack.length){const k=stack.pop(),x=k%w,y=(k/w)|0;push(x+1,y);push(x-1,y);push(x,y+1);push(x,y-1);}
+  const out=new Uint8Array(w*h);
+  for(let i=0;i<w*h;i++)out[i]=(bin[i]||!bg[i])?1:0;
+  return out;
+}
+function outerOnlyPolys(polys){
+  // RETR_EXTERNAL: solo contornos con profundidad par (exteriores), sin huecos.
+  return polys.filter(ring=>{
+    let depth=0;
+    polys.forEach(other=>{if(other!==ring&&pointInRing(ring[0],other))depth++;});
+    return depth%2===0;
+  });
+}
+function closingBinary(bin,w,h,r){return morphBinary(morphBinary(bin,w,h,Math.abs(r)),w,h,-Math.abs(r));}
 function vecProcess(){
   const img=vecState&&vecState.img;
   if(!img)return;
@@ -2158,7 +2192,11 @@ function vecProcess(){
     ?binarizeAdaptive(data,w,h,Number($('vecAdaptT').value)||15,invert,Number($('vecCutoff').value)||0,$('vecUseAlpha').checked)
     :binarize(data,w,h,Number($('vecThreshold').value)||140,invert,Number($('vecCutoff').value)||0,$('vecUseAlpha').checked);
   bin=morphBinary(bin,w,h,Math.round(Number($('vecMorph').value)||0));
+  const fgBefore=bin.reduce((a,v)=>a+v,0);
   bin=removeSmallBlobs(bin,w,h,Number($('vecMinBlob').value)||0);
+  const fgAfter=bin.reduce((a,v)=>a+v,0);
+  const vecMode=($('vecMode')&&$('vecMode').value)||'normal';
+  if(vecMode==='outer'){bin=closingBinary(bin,w,h,1);bin=fillHoles(bin,w,h);}
   const centerline=!!($('vecCenterline')&&$('vecCenterline').checked);
   let rawPolys,polys;
   if(centerline){
@@ -2167,19 +2205,21 @@ function vecProcess(){
     polys=rawPolys.map(l=>eps>0?douglasPeucker(l,eps):l).filter(l=>l.length>1);
   }else{
     rawPolys=traceContours(bin,w,h);
+    if(vecMode==='outer')rawPolys=outerOnlyPolys(rawPolys);
     polys=refinePolys(rawPolys,Number($('vecSimplify').value)||0,Math.round(Number($('vecSmooth').value)||0));
   }
   const rawNodes=rawPolys.reduce((a,p)=>a+p.length-1,0);
   const nodes=polys.reduce((a,p)=>a+p.length-1,0);
   vecState={img:img,binary:bin,w:w,h:h,polys:polys,rawPolys:rawPolys,lastData:data,centerline:centerline};
+  const ve=$('vecEmpty');if(ve)ve.hidden=true;
   const out=$('vecCanvas');out.width=w;out.height=h;
   const octx=out.getContext('2d'),imgData=octx.createImageData(w,h);
   for(let i=0;i<w*h;i++){
-    const v=bin[i]?30:255;
+    const v=(vecMode==='normal'&&bin[i])?30:255;
     imgData.data[i*4]=v;imgData.data[i*4+1]=v;imgData.data[i*4+2]=v;imgData.data[i*4+3]=255;
   }
   octx.putImageData(imgData,0,0);
-  octx.strokeStyle='#ff2a2a';octx.lineWidth=Math.max(1,w/480);octx.beginPath();
+  octx.strokeStyle='#ff2a2a';octx.lineWidth=Math.max(1,w/480)*(vecMode==='normal'?1:1.8);octx.beginPath();
   polys.forEach(poly=>{poly.forEach((pt,i)=>{if(i===0)octx.moveTo(pt[0],pt[1]);else octx.lineTo(pt[0],pt[1]);});});
   octx.stroke();
   const g=vectorGeometry();
@@ -2188,7 +2228,9 @@ function vecProcess(){
   const small=smallDetailCount(polys.map(poly=>poly.map(pt=>[pt[0]*scaleMm,pt[1]*scaleMm])),minDetail);
   const en=lang==='en';
   $('vecSize').textContent=(en?'Output ':'Salida ')+g.widthMm+' × '+g.heightMm+' mm · '+(en?'design ':'diseño ')+g.designWidthMm+' mm · kerf '+g.kerf+' mm · '+polys.length+(en?' contours · ':' contornos · ')+nodes+(en?' nodes (raw ':' nodos (bruto ')+rawNodes+')'+
-    (small?(' · ⚠ '+small+(en?' detail(s) under ':' detalle(s) menores de ')+minDetail+' mm'+(en?' may be lost':' pueden perderse')):'');
+    (small?(' · ⚠ '+small+(en?' detail(s) under ':' detalle(s) menores de ')+minDetail+' mm'+(en?' may be lost':' pueden perderse')):'')+
+    ((fgBefore-fgAfter)>0?(' · '+(en?'specks removed: ':'manchas quitadas: ')+(fgBefore-fgAfter)+' px'):'')+
+    (vecMode!=='normal'?(' · '+(vecMode==='outer'?(en?'outer outline only':'solo contorno exterior'):(en?'lines only, no fill':'solo líneas, sin relleno'))):'');
   $('vecDownloadSvg').disabled=!polys.length;
   $('vecDownloadDxf').disabled=!polys.length;
   const lb=$('vecDownloadLbrn2');if(lb)lb.disabled=!polys.length;
@@ -2252,6 +2294,18 @@ $('vecAuto').addEventListener('click',()=>{
   vecProcess();
 });
 ['vecInvert','vecBlur','vecWidth'].forEach(id=>$(id).addEventListener('input',()=>{if(vecState&&vecState.img)vecProcess();}));
+(function(){const m=$('vecMode');if(m)m.addEventListener('change',()=>{if(vecState&&vecState.img)vecProcess();});
+const b=$('vecPresetDetail');if(b)b.addEventListener('click',()=>{
+  const set=(id,v)=>{const el=$(id);if(el)el.value=v;};
+  set('vecMinBlob',5);set('vecMinBlobRange',5);set('vecSimplify',0.4);set('vecSimplifyNum',0.4);
+  set('vecSmooth',1);set('vecSmoothNum',1);set('vecMorph',0);set('vecMorphNum',0);
+  set('vecCutoff',0);set('vecCutoffNum',0);
+  ['vecBlur','vecAdaptive'].forEach(id=>{const el=$(id);if(el)el.checked=false;});
+  if(vecState&&vecState.img){vecProcess();
+    const t=otsuThreshold(vecState.lastData,vecState.w,vecState.h);
+    $('vecThreshold').value=t;$('vecThresholdNum').value=t;vecProcess();}
+  $('vecStatus').textContent=lang==='en'?'Detail preset applied: specks 5 px, simplify 0.4, morphology 0, Otsu threshold.':'Preset detalle aplicado: manchas 5 px, simplificar 0.4, morfología 0, umbral Otsu.';
+});})();
 $('vecDownloadSvg').addEventListener('click',async()=>{try{save(await buildVectorSvg(),'imagen-vectorizada-laser.svg');}catch(e){$('vecStatus').textContent=(lang==='en'?'Bridge error: ':'Error de puentes: ')+e.message;}});
 $('vecDownloadDxf').addEventListener('click',async()=>{try{save(await buildVectorDxf(),'imagen-vectorizada-laser.dxf');}catch(e){$('vecStatus').textContent=(lang==='en'?'Bridge error: ':'Error de puentes: ')+e.message;}});
 (function(){const b=$('vecDownloadLbrn2');if(b)b.addEventListener('click',async()=>{try{save(await buildVectorLbrn2(),'imagen-vectorizada-laser.lbrn2');$('vecStatus').textContent=lang==='en'?'Done: LightBurn project. Set speed/power per layer.':'Listo: proyecto LightBurn. Ajusta velocidad/potencia por capa.';}catch(e){$('vecStatus').textContent=(lang==='en'?'Error: ':'Error: ')+e.message;}});})();
@@ -2424,7 +2478,7 @@ function applyOwnTemplate(i){
   renderOwnTemplates();
 })();
 
-window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;},otsuThreshold:otsuThreshold,boxBlurData:boxBlurData,simplifyClosed:simplifyClosed,chaikinClosed:chaikinClosed,refinePolys:refinePolys,vecProcess:vecProcess,getVecState:function(){return vecState;},setTemplate:setTemplate,getTemplate:function(){return template;},collectShapes:collectShapes,offsetRing:offsetRing,roundedRectRing:roundedRectRing,pngSize:pngSize,buildPngBlob:buildPngBlob,buildPdf:buildPdf,buildPdfFromShapes:buildPdfFromShapes,binarizeAdaptive:binarizeAdaptive,morphBinary:morphBinary,kerfOffsetRing:kerfOffsetRing,applyKerf:applyKerf,findBridges:findBridges,bridgedPolys:bridgedPolys,smallDetailCount:smallDetailCount,detectIslands:detectIslands,applyBrightnessContrast:applyBrightnessContrast,vectorGeometry:vectorGeometry,getVecEdit:function(){return vecEdit;},setVecEdit:function(v){vecEdit=v;},camProfile:camProfile,parseNameList:parseNameList,nameLines:nameLines,transformItemRings:transformItemRings,dedupePolys:dedupePolys,duplicateSegmentCount:duplicateSegmentCount,diagnosePolys:diagnosePolys,kerfGaugeShapes:kerfGaugeShapes,buildKerfGaugeSvg:buildKerfGaugeSvg,buildKerfGaugeDxf:buildKerfGaugeDxf,copyTextCascade:copyTextCascade,collectProjectState:collectProjectState,applyProjectState:applyProjectState,encodePresetHash:encodePresetHash,decodePresetHash:decodePresetHash,runDiagnose:runDiagnose,parseCustomSvg:parseCustomSvg,buildLbrn2:buildLbrn2,buildLbrn2FromShapes:buildLbrn2FromShapes,buildVectorLbrn2:buildVectorLbrn2,lbrn2OrderInsideOut:lbrn2OrderInsideOut,zhangSuen:zhangSuen,traceSkeleton:traceSkeleton,arcTransformRings:arcTransformRings,setCustomShape:setCustomShape,getCustomShape:function(){return customShape;},shapePlaced:shapePlaced,parseSvgPath:parseSvgPath,getOwnTemplates:function(){return ownTemplates;},applyOwnTemplate:applyOwnTemplate,renderOwnTemplates:renderOwnTemplates,looseCount:looseCount,looseNameHtml:looseNameHtml,getMode:function(){return mode;}};
+window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;},otsuThreshold:otsuThreshold,boxBlurData:boxBlurData,simplifyClosed:simplifyClosed,chaikinClosed:chaikinClosed,refinePolys:refinePolys,vecProcess:vecProcess,getVecState:function(){return vecState;},setTemplate:setTemplate,getTemplate:function(){return template;},collectShapes:collectShapes,offsetRing:offsetRing,roundedRectRing:roundedRectRing,pngSize:pngSize,buildPngBlob:buildPngBlob,buildPdf:buildPdf,buildPdfFromShapes:buildPdfFromShapes,binarizeAdaptive:binarizeAdaptive,fillHoles:fillHoles,outerOnlyPolys:outerOnlyPolys,closingBinary:closingBinary,morphBinary:morphBinary,kerfOffsetRing:kerfOffsetRing,applyKerf:applyKerf,findBridges:findBridges,bridgedPolys:bridgedPolys,smallDetailCount:smallDetailCount,detectIslands:detectIslands,applyBrightnessContrast:applyBrightnessContrast,vectorGeometry:vectorGeometry,getVecEdit:function(){return vecEdit;},setVecEdit:function(v){vecEdit=v;},camProfile:camProfile,parseNameList:parseNameList,nameLines:nameLines,transformItemRings:transformItemRings,dedupePolys:dedupePolys,duplicateSegmentCount:duplicateSegmentCount,diagnosePolys:diagnosePolys,kerfGaugeShapes:kerfGaugeShapes,buildKerfGaugeSvg:buildKerfGaugeSvg,buildKerfGaugeDxf:buildKerfGaugeDxf,copyTextCascade:copyTextCascade,collectProjectState:collectProjectState,applyProjectState:applyProjectState,encodePresetHash:encodePresetHash,decodePresetHash:decodePresetHash,runDiagnose:runDiagnose,parseCustomSvg:parseCustomSvg,buildLbrn2:buildLbrn2,buildLbrn2FromShapes:buildLbrn2FromShapes,buildVectorLbrn2:buildVectorLbrn2,lbrn2OrderInsideOut:lbrn2OrderInsideOut,zhangSuen:zhangSuen,traceSkeleton:traceSkeleton,arcTransformRings:arcTransformRings,setCustomShape:setCustomShape,getCustomShape:function(){return customShape;},shapePlaced:shapePlaced,parseSvgPath:parseSvgPath,getOwnTemplates:function(){return ownTemplates;},applyOwnTemplate:applyOwnTemplate,renderOwnTemplates:renderOwnTemplates,looseCount:looseCount,looseNameHtml:looseNameHtml,getMode:function(){return mode;}};
 loadDefaultLogo();
 render();
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(render);}
