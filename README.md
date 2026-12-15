@@ -36,6 +36,7 @@ Herramienta web gratuita para generar nombres en **SVG** listos para corte láse
 - **Copiar SVG para LightBurn** al portapapeles con cascada de respaldo (Clipboard API → `execCommand` → descarga si todo falla).
 - **Semáforo de Corte** 🟢🟡🔴: diagnóstico antes de cortar con componentes/islas sueltas, uniones estrechas <1.5 mm aprox., segmentos duplicados, conteo de nodos y detalles pequeños. El DXF además **elimina contornos duplicados y vértices repetidos**.
 - **Lote CSV / lista pegada** (primera columna), salto de línea dentro del nombre con `|` (p. ej. `María|José`), **ancho máximo por pieza** con auto-escala, **guardar/cargar proyecto .json** y **presets por URL** (`#preset=…`) para compartir una configuración exacta.
+- **Interfaz por pasos**: 1 Diseña, 2 Ajusta, 3 Descarga, con vista previa protagonista (fija en escritorio, primero en móvil), opciones avanzadas plegables cerradas por defecto, plantillas con iconos, controles táctiles grandes, tema oscuro cálido tipo láser y tema claro opcional. Responsive y accesible (labels, foco visible, contraste).
 - **Interfaz ES/EN** con interruptor de idioma (español por defecto).
 - Descarga SVG con dimensiones físicas (`width`/`height` en mm) y trazo rojo fino, listo para importar.
 - Estimador de precio editable por pieza con cantidad y total estimado.

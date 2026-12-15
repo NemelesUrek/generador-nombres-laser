@@ -18,51 +18,91 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Pacifico&family=Satisfy&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#f0883e;--accent2:#58a6ff;--ok:#3fb950}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 420px at 50% -120px,#1d2a3a,var(--bg));color:var(--text)}
-main{max-width:1020px;margin:0 auto;padding:28px 16px 48px}h1{font-size:clamp(27px,5vw,44px);margin:8px 0;letter-spacing:-.02em}
-.sub{color:var(--muted);max-width:68ch;line-height:1.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:var(--text);font-size:16px;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(88,166,255,.25)}
-textarea{min-height:118px;resize:vertical;line-height:1.5}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.row{grid-template-columns:1fr}}
-.preview{background:repeating-conic-gradient(#1c2128 0 25%,#161b22 0 50%) 0 0/24px 24px;border:1px solid var(--line);border-radius:12px;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px}
-#namePreview{color:#e8c39e;text-shadow:0 2px 0 #8a5a33;white-space:nowrap;line-height:1.1}
-.batch{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;width:100%}
-.batch div{background:rgba(13,17,23,.72);border:1px solid var(--line);border-radius:10px;padding:14px 8px;text-align:center;color:#e8c39e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
-.stat b{display:block;font-size:19px}.stat span{font-size:12px;color:var(--muted)}
-button,a.btn{display:inline-block;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;text-decoration:none;margin:14px 8px 0 0;transition:transform .12s,filter .12s,border-color .12s}
-button:hover,a.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}button:focus-visible,a.btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
-button:disabled{opacity:.55;cursor:wait;transform:none}
-.primary{background:linear-gradient(180deg,#ffa657,var(--accent));color:#161006}.ghost{background:transparent;color:var(--accent2);border:1px solid var(--accent2)}
-.note{font-size:13px;color:var(--muted);line-height:1.5}.presets,.modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.presets button,.modes button{margin:0;padding:9px 12px;background:#0d1117;color:var(--text);border:1px solid var(--line)}
-.presets button.active,.modes button.active{border-color:var(--accent);color:var(--accent)}
-.share{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}footer{color:var(--muted);font-size:13px;margin-top:28px;line-height:1.6}
-#status{min-height:20px;font-size:14px;margin-top:12px}#status.ok{color:var(--ok)}#status.warn{color:var(--accent)}
-.lang{display:flex;gap:8px;float:right}.lang button{margin:0;padding:7px 12px;background:#0d1117;color:var(--text);border:1px solid var(--line)}.lang button.active{border-color:var(--accent);color:var(--accent)}
-.check{display:flex;align-items:center;gap:9px;color:var(--text);font-size:14px}.check input{width:auto}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
-.step{background:#0d1117;border:1px solid var(--line);border-radius:12px;padding:14px}.step b{color:var(--accent)}
-#vecCanvas{max-width:100%;background:#fff;border-radius:10px;border:1px solid var(--line)}
-.pair{display:grid;grid-template-columns:1fr 76px;gap:8px;align-items:center}.pair input[type=number]{padding:8px}input[type=range]{accent-color:var(--accent)}
-.preview[data-template=esfera] #namePreview,.preview[data-template=monograma] #namePreview{border:3px solid #e8c39e;border-radius:50%;width:190px;height:190px;display:flex;align-items:center;justify-content:center;text-align:center}
-.preview[data-template=letrero] #namePreview{border:3px solid #e8c39e;border-radius:14px;padding:26px 34px}
-.semaphore{margin-top:12px;border-radius:10px;padding:12px;border:1px solid var(--line);font-size:14px;line-height:1.55}.semaphore.green{background:rgba(63,185,80,.14);border-color:var(--ok)}.semaphore.yellow{background:rgba(240,136,62,.14);border-color:var(--accent)}.semaphore.red{background:rgba(248,81,73,.16);border-color:#f85149}
-.badge{display:inline-block;background:rgba(63,185,80,.15);color:var(--ok);border:1px solid rgba(63,185,80,.4);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+<style>:root{color-scheme:dark;--bg:#100d0b;--bg2:#171210;--card:#1d1713;--card2:#241b16;--line:#3a2d24;--text:#f5ece3;--muted:#cdb8a6;--accent:#ff8a3d;--accent2:#ffb26b;--link:#8ecbff;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--input:#140f0c;--shadow:0 18px 45px rgba(0,0,0,.45)}
+html[data-theme=light]{color-scheme:light;--bg:#faf5ef;--bg2:#f3e9dc;--card:#fffaf3;--card2:#fff3e4;--line:#dfc9ae;--text:#2b1d12;--muted:#66503a;--accent:#c65300;--accent2:#e06a00;--link:#075ea8;--ok:#137333;--input:#fff;--shadow:0 14px 35px rgba(90,55,20,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 480px at 50% -140px,rgba(255,138,61,.22),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));color:var(--text);line-height:1.5}
+main{max-width:1180px;margin:0 auto;padding:26px 16px 80px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lang{display:flex;gap:8px}.lang button,.themeBtn{margin:0;padding:9px 14px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;min-height:42px;width:auto}
+.lang button.active{border-color:var(--accent);color:var(--accent);font-weight:800}
+.badge{display:inline-block;background:rgba(74,222,128,.14);color:var(--ok);border:1px solid rgba(74,222,128,.45);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800}
+h1{font-size:clamp(30px,5.4vw,52px);margin:14px 0 8px;letter-spacing:-.025em;line-height:1.05;max-width:16ch}
+.sub{color:var(--muted);max-width:72ch;font-size:17px}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
+.flow a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 10px;font-weight:700}
+.flow a b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,var(--accent2),var(--accent));color:#221105}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:18px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.stepHead{display:flex;gap:14px;align-items:flex-start;margin-bottom:6px}
+.stepNum{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(180deg,var(--accent2),var(--accent));color:#221105;font-size:20px;font-weight:900}
+.stepHead h2{margin:2px 0;font-size:24px}.stepHead p{margin:0;color:var(--muted)}
+label{display:block;font-size:14px;font-weight:650;color:var(--text);margin:18px 0 7px}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:13px;border:1.5px solid var(--line);background:var(--input);color:var(--text);font-size:16px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:128px;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,138,61,.25)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.modes,.presets{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.modes button,.presets button{margin:0;min-height:52px;padding:12px 16px;background:var(--input);color:var(--text);border:1.5px solid var(--line);border-radius:15px;font-weight:750;display:inline-flex;align-items:center;gap:9px;width:auto}
+.modes button svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.modes button.active,.presets button.active{border-color:var(--accent);background:rgba(255,138,61,.14);box-shadow:inset 0 0 0 1px var(--accent)}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;min-height:50px;padding:12px 18px;font-weight:800;cursor:pointer;text-decoration:none;margin:10px 8px 0 0;transition:transform .12s,filter .12s;font-size:15.5px}
+button:hover,a.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(180deg,var(--accent2),var(--accent));color:#221105}
+.ghost{background:transparent;color:var(--link);border:1.5px solid var(--link)}
+.note{font-size:13.5px;color:var(--muted);line-height:1.55}
+details.adv{border:1.5px solid var(--line);border-radius:16px;padding:4px 16px 14px;margin-top:16px;background:rgba(0,0,0,.08)}
+details.adv summary{cursor:pointer;font-weight:850;font-size:16.5px;padding:14px 2px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"+";font-size:26px;color:var(--accent);line-height:1}
+details.adv[open] summary::after{content:"–"}
+details.adv summary small{display:block;font-weight:550;color:var(--muted);font-size:13px;margin-top:2px}
+.check{display:flex;align-items:center;gap:11px;color:var(--text);font-size:15px;background:var(--input);border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;min-height:52px;cursor:pointer}
+.check input{width:22px;height:22px;min-height:0;accent-color:var(--accent);flex:0 0 auto}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:center}
+input[type=range]{accent-color:var(--accent);padding:0;min-height:44px}
+.previewCard{position:sticky;top:16px}
+@media(max-width:900px){.previewCard{position:static;order:-1}}
+.preview{background:repeating-conic-gradient(rgba(255,255,255,.045) 0 25%,transparent 0 50%) 0 0/26px 26px,var(--input);border:1.5px dashed var(--line);border-radius:18px;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px}
+#namePreview{color:#f0c08a;text-shadow:0 2px 0 rgba(120,66,25,.65);white-space:nowrap;line-height:1.15;max-width:100%}
+html[data-theme=light] #namePreview{color:#8a4b16;text-shadow:none}
+.batch{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;width:100%}
+.batch div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 8px;text-align:center;color:#f0c08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme=light] .batch div{color:#8a4b16}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--input);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
+.semaphore{margin-top:14px;border-radius:14px;padding:14px 16px;border:1.5px solid var(--line);font-size:15px;line-height:1.6}
+.semaphore.green{background:rgba(74,222,128,.13);border-color:var(--ok)}
+.semaphore.yellow{background:rgba(251,191,36,.13);border-color:var(--warn)}
+.semaphore.red{background:rgba(248,113,113,.13);border-color:var(--bad)}
+#status{min-height:24px;font-size:15px;margin-top:12px;font-weight:650}#status.ok{color:var(--ok)}#status.warn{color:var(--warn)}
+.downloadBar{display:flex;flex-wrap:wrap;gap:2px}
+.downloadBar .primary{flex:1 1 220px;font-size:17px;min-height:58px}
+.share{margin-top:20px;border-top:1px solid var(--line);padding-top:8px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--input);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.step>b{color:var(--accent);font-size:18px}.step input,.row>div,.layout>div{min-width:0}
+#vecCanvas,#islandCanvas{max-width:100%;height:auto;background:#fff;border-radius:14px;border:1px solid var(--line)}
+.preview[data-template=esfera] #namePreview,.preview[data-template=monograma] #namePreview{border:3px solid #e8c39e;border-radius:50%;width:200px;height:200px;display:flex;align-items:center;justify-content:center;text-align:center}
+.preview[data-template=letrero] #namePreview{border:3px solid #e8c39e;border-radius:16px;padding:28px 36px}
+footer{color:var(--muted);font-size:14px;margin-top:30px;line-height:1.7;text-align:center}
+footer a{color:var(--link)}
+@media(max-width:420px){main{padding:18px 10px 60px}.card{padding:17px;border-radius:18px}.modes button,.presets button{flex:1 1 42%;justify-content:center}.downloadBar button,.downloadBar a.btn,.share button,.share a.btn{width:100%;margin-right:0}.stats{gap:7px}.stat b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main>
-<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div>
-<span class="badge" id="badge">Nuevo: SVG a curvas + DXF + vectorizador</span>
+<div class="topbar"><span class="badge" id="badge">Nuevo: SVG a curvas + DXF + vectorizador</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
 <h1 id="title">Generador de nombres para corte láser</h1>
 <p class="sub" id="subtitle">Escribe un nombre o pega una lista completa, elige estilo y tamaño real, y descarga el SVG <strong>convertido a curvas</strong>, listo para LightBurn o Inkscape sin depender de tener la fuente instalada. Gratis, sin registro y todo corre en tu navegador.</p>
-<div class="grid">
-<section class="card" aria-label="Controles">
+<nav class="flow" aria-label="Pasos"><a href="#paso1"><b>1</b><span data-es="Diseña tu nombre" data-en="Design your name">Diseña tu nombre</span></a><a href="#paso2"><b>2</b><span data-es="Ajusta los detalles" data-en="Tweak the details">Ajusta los detalles</span></a><a href="#paso3"><b>3</b><span data-es="Descarga y corta" data-en="Download and cut">Descarga y corta</span></a><a href="#vectorizador"><b>✦</b><span data-es="O vectoriza un logo" data-en="Or vectorize a logo">O vectoriza un logo</span></a></nav>
+<div class="layout"><div>
+<section class="card" id="paso1" aria-label="Paso 1: diseña"><div class="stepHead"><span class="stepNum">1</span><div><h2 data-es="Diseña tu nombre" data-en="Design your name">Diseña tu nombre</h2><p data-es="Escribe, elige estilo y tamaño. La vista previa se actualiza sola." data-en="Type, pick a style and size. The preview updates by itself.">Escribe, elige estilo y tamaño. La vista previa se actualiza sola.</p></div></div>
 <label id="lblMode">Modo</label>
 <div class="modes" role="group" aria-label="Modo">
 <button type="button" id="modeSingle" class="active">Un nombre</button>
@@ -109,10 +149,10 @@ Lucía</textarea>
 </div>
 <label id="lblTemplate">Plantilla</label>
 <div class="modes" role="group" aria-label="Plantilla" id="templateBtns">
-<button type="button" data-template="none" class="active" id="tplNone">Sin plantilla</button>
-<button type="button" data-template="esfera" id="tplEsfera">🎄 Esfera navideña</button>
-<button type="button" data-template="letrero" id="tplLetrero">Letrero</button>
-<button type="button" data-template="monograma" id="tplMonograma">Monograma</button>
+<button type="button" data-template="none" class="active" id="tplNone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c4-9 12-9 16 0"/></svg>Sin plantilla</button>
+<button type="button" data-template="esfera" id="tplEsfera"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M12 7V4M9 4h6"/></svg>Esfera navideña</button>
+<button type="button" data-template="letrero" id="tplLetrero"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h10"/></svg>Letrero</button>
+<button type="button" data-template="monograma" id="tplMonograma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 16V8l6 8V8"/></svg>Monograma</button>
 </div>
 <div class="row"><div><label for="templateSize" id="lblTemplateSize">Tamaño de plantilla (mm)</label>
 <input id="templateSize" type="number" value="100" min="40" max="900" step="5"></div>
@@ -132,6 +172,9 @@ Lucía</textarea>
 </div>
 <label for="phone" id="lblPhone">WhatsApp del taller (opcional, con lada)</label>
 <input id="phone" inputmode="tel" placeholder="521234567890" autocomplete="off">
+</section>
+<section class="card" id="paso2" aria-label="Paso 2: ajusta"><div class="stepHead"><span class="stepNum">2</span><div><h2 data-es="Ajusta los detalles" data-en="Tweak the details">Ajusta los detalles</h2><p data-es="Todo esto es opcional. Abre solo lo que necesites." data-en="All optional. Open only what you need.">Todo esto es opcional. Abre solo lo que necesites.</p></div></div>
+<details class="adv"><summary><span><span data-es="Colgar, unir y acomodar en la hoja" data-en="Hang, join and lay out on the sheet">Colgar, unir y acomodar en la hoja</span><small data-es="Agujero, base, soldadura de letras y hoja de material" data-en="Hole, base, letter welding and material sheet">Agujero, base, soldadura de letras y hoja de material</small></span></summary>
 <div class="row">
 <div><label class="check"><input type="checkbox" id="hole"> <span id="lblHole">Agujero para colgar</span></label>
 <label for="holeD" id="lblHoleD">Diámetro del agujero (mm)</label>
@@ -149,6 +192,8 @@ Lucía</textarea>
 <div class="pair"><input type="range" id="gapRange" min="0" max="50" step="1" value="10" aria-label="Separación"><input type="number" id="gapNum" min="0" max="50" step="1" value="10" aria-label="Separación numérica"></div>
 <p class="note" id="sheetNote"></p></div>
 </div>
+</details>
+<details class="adv"><summary><span><span data-es="Cake topper y base para mesa" data-en="Cake topper and table base">Cake topper y base para mesa</span><small data-es="Palito inferior o base ranurada sin pegamento" data-en="Bottom stick or slot base, no glue">Palito inferior o base ranurada sin pegamento</small></span></summary>
 <div class="row">
 <div><label class="check"><input type="checkbox" id="topper"> <span id="lblTopper">Cake topper (palito inferior)</span></label>
 <label for="topperLen" id="lblTopperLen">Largo del palito (mm)</label>
@@ -162,6 +207,8 @@ Lucía</textarea>
 <input type="number" id="slotKerf" value="0.15" min="0" max="1" step="0.01">
 <p class="note" id="slotNote">Genera dos pestañas bajo el nombre y una placa base con ranuras de espesor + kerf, para ensamblar sin pegamento. Prueba el ajuste en un recorte.</p></div>
 </div>
+</details>
+<details class="adv"><summary><span><span data-es="Grabado y placa trasera" data-en="Engraving and backing plate">Grabado y placa trasera</span><small data-es="Capa azul de grabado y contorno para placa de otro color" data-en="Blue engrave layer and outline for a second-color plate">Capa azul de grabado y contorno para placa de otro color</small></span></summary>
 <div class="row">
 <div><label class="check"><input type="checkbox" id="engrave"> <span id="lblEngrave">Capa de grabado (azul)</span></label>
 <p class="note" id="engraveNote">Añade el contorno interior del nombre en azul, capa GRABADO en el DXF, además del corte rojo: convención de LightBurn (rojo = corte, azul = grabado).</p></div>
@@ -170,6 +217,8 @@ Lucía</textarea>
 <div class="pair"><input type="range" id="backingOffRange" min="2" max="30" step="1" value="8" aria-label="Offset"><input type="number" id="backingOff" min="2" max="30" step="1" value="8"></div>
 <p class="note" id="backingNote">Contorno exterior desplazado alrededor del nombre soldado, para cortar una placa trasera de otro color.</p></div>
 </div>
+</details>
+<details class="adv"><summary><span><span data-es="Tu máquina y precisión" data-en="Your machine and precision">Tu máquina y precisión</span><small data-es="Perfil CAM, kerf por material y galga de prueba" data-en="CAM profile, kerf by material and test gauge">Perfil CAM, kerf por material y galga de prueba</small></span></summary>
 <div class="row">
 <div><label for="camProfile" id="lblCamProfile">Perfil CAM de exportación</label>
 <select id="camProfile">
@@ -186,6 +235,8 @@ Lucía</textarea>
 <button type="button" class="ghost" id="downloadKerfGauge">Galga de kerf SVG</button>
 <button type="button" class="ghost" id="downloadKerfGaugeDxf">Galga DXF</button></div>
 </div>
+</details>
+<details class="adv"><summary><span><span data-es="Acentos y grosor" data-en="Accents and thickness">Acentos y grosor</span><small data-es="Auto-unir puntos y acentos, engrosar trazo, ancho máximo" data-en="Auto-join dots and accents, thicken strokes, max width">Auto-unir puntos y acentos, engrosar trazo, ancho máximo</small></span></summary>
 <div class="row">
 <div><label class="check"><input type="checkbox" id="autoAccent" checked> <span id="lblAutoAccent">Auto-unir acentos y puntos i/j</span></label>
 <p class="note" id="autoAccentNote">Desplaza piezas pequeñas flotantes hacia abajo hasta solape mínimo con la letra principal antes de soldar.</p></div>
@@ -194,13 +245,16 @@ Lucía</textarea>
 <label for="maxWidth" id="lblMaxWidth">Ancho máximo por pieza (mm, 0 = sin límite)</label>
 <input type="number" id="maxWidth" value="0" min="0" max="3000" step="5"></div>
 </div>
-<button class="primary" id="download">Descargar SVG a curvas</button>
+</details>
+</section>
+<section class="card" id="paso3" aria-label="Paso 3: descarga"><div class="stepHead"><span class="stepNum">3</span><div><h2 data-es="Descarga y corta" data-en="Download and cut">Descarga y corta</h2><p data-es="SVG listo para LightBurn. Revisa el semáforo si quieres ir a la segura." data-en="SVG ready for LightBurn. Check the traffic light to play it safe.">SVG listo para LightBurn. Revisa el semáforo si quieres ir a la segura.</p></div></div>
+<div class="downloadBar"><button class="primary" id="download">Descargar SVG a curvas</button>
 <button class="ghost" id="copySvg">Copiar SVG para LightBurn</button>
 <button class="ghost" id="diagnose">Semáforo de Corte</button>
 <button class="ghost" id="downloadDxf">Descargar DXF</button>
 <button class="ghost" id="downloadPng">PNG 300 dpi</button>
 <button class="ghost" id="downloadPdf">PDF en mm</button>
-<a class="btn ghost" id="wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+<a class="btn ghost" id="wa" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
 <p id="status" role="status" aria-live="polite"></p>
 <div class="share">
 <label id="lblShare">Comparte esta herramienta con otro taller</label>
@@ -216,7 +270,9 @@ Lucía</textarea>
 </div>
 <p class="note">Con las 4 fuentes cursivas de Google Fonts el SVG se descarga convertido a curvas (trazados), sin necesitar la fuente en la computadora de corte. Con fuentes del sistema, o si la conversión falla por red, se descarga el SVG como texto y se te avisa aquí.</p>
 </section>
-<section class="card" aria-label="Vista previa">
+</div>
+<section class="card previewCard" aria-label="Vista previa">
+<div class="stepHead"><span class="stepNum">✦</span><div><h2 data-es="Así se verá" data-en="Preview">Así se verá</h2><p data-es="Las piezas sueltas se pintan en rojo para que no se te pierdan." data-en="Loose pieces turn red so you do not lose them.">Las piezas sueltas se pintan en rojo para que no se te pierdan.</p></div></div>
 <div class="preview" id="previewBox"><div id="namePreview">Valentina</div></div>
 <div id="semaphore" class="semaphore" role="status" aria-live="polite" hidden></div>
 <div id="islandBox" style="margin-top:10px"><canvas id="islandCanvas" width="600" height="120" style="max-width:100%;background:#fff;border-radius:10px;border:1px solid var(--line)"></canvas><p class="note" id="islandWarn" role="status" aria-live="polite"></p></div>
@@ -228,7 +284,7 @@ Lucía</textarea>
 <p class="note">El ancho se estima midiendo la fuente en tu navegador; en el SVG a curvas el alto es exacto y el ancho sale de la fuente real. En modo lista, todos los nombres van en un solo SVG acomodados en filas sin traslaparse, en una hoja de hasta 600 mm de ancho. El precio es una estimación editable, no una cotización.</p>
 </section>
 </div>
-<section class="card" style="margin-top:16px" aria-label="Vectorizador">
+<section class="card" id="vectorizador" aria-label="Vectorizador">
 <h2 id="vecTitle" style="margin-top:0">Vectorizar imagen a SVG para corte láser</h2>
 <p class="note" id="vecIntro">Convierte un logo o silueta en trazados de corte. Todo ocurre en tu navegador: la imagen no se sube a ningún servidor. Funciona bien con alto contraste y fondo blanco; las fotos complejas no vectorizan bien.</p>
 <div class="steps">
@@ -1049,7 +1105,7 @@ lblQty:'Cantidad de piezas',lblPhone:'WhatsApp del taller (opcional, con lada)',
 wa:'Pedir por WhatsApp',lblShare:'Comparte esta herramienta con otro taller',copyLink:'Copiar enlace',shareWa:'Compartir por WhatsApp',shareFb:'Compartir en Facebook',
 lblFontFile:'O sube tu fuente (.ttf/.otf, local)',fontFileNote:'La fuente se lee en tu navegador, no se sube a ningún servidor.',lblWeld:'Soldar letras en una pieza',weldNote:'Une los contornos que se tocan en un solo contorno exterior, para cortar el nombre como una sola pieza. Gratis e ilimitado.',lblSheet:'Hoja de material (modo lista)',lblGap:'Separación entre piezas (mm)',lblHole:'Agujero para colgar',lblHoleD:'Diámetro del agujero (mm)',lblBase:'Base / línea de unión bajo el nombre',
 holeNote:'El agujero va centrado arriba del nombre, con una pestaña circular para colgarlo. La base une las letras por abajo, ideal para letreros de mesa.',
-lblTemplate:'Plantilla',tplNone:'Sin plantilla',tplEsfera:'🎄 Esfera navideña',tplLetrero:'Letrero',tplMonograma:'Monograma',lblTemplateSize:'Tamaño de plantilla (mm)',templateNote:'Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. El nombre se ajusta solo para caber.',lblEngrave:'Capa de grabado (azul)',engraveNote:'Añade el contorno interior del nombre en azul, capa GRABADO en el DXF, además del corte rojo: convención de LightBurn (rojo = corte, azul = grabado).',lblBacking:'Placa trasera / offset (backing)',lblBackingOff:'Margen del offset (mm)',backingNote:'Contorno exterior desplazado alrededor del nombre soldado, para cortar una placa trasera de otro color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF en mm',
+lblTemplate:'Plantilla',tplNone:'Sin plantilla',tplEsfera:'Esfera navideña',tplLetrero:'Letrero',tplMonograma:'Monograma',lblTemplateSize:'Tamaño de plantilla (mm)',templateNote:'Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. El nombre se ajusta solo para caber.',lblEngrave:'Capa de grabado (azul)',engraveNote:'Añade el contorno interior del nombre en azul, capa GRABADO en el DXF, además del corte rojo: convención de LightBurn (rojo = corte, azul = grabado).',lblBacking:'Placa trasera / offset (backing)',lblBackingOff:'Margen del offset (mm)',backingNote:'Contorno exterior desplazado alrededor del nombre soldado, para cortar una placa trasera de otro color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF en mm',
 converting:'Convirtiendo a curvas…',dxfOk:'Listo: DXF en mm con los trazados a curvas.',dxfFail:'No se pudo generar el DXF',
 vecTitle:'Vectorizar imagen a SVG para corte láser',
 vecIntro:'Convierte un logo o silueta en trazados de corte. Todo ocurre en tu navegador: la imagen no se sube a ningún servidor. Funciona bien con alto contraste y fondo blanco; las fotos complejas no vectorizan bien.',
@@ -1720,6 +1776,14 @@ try{const preset=decodePresetHash(location.hash);if(preset)applyProjectState(pre
 window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;},otsuThreshold:otsuThreshold,boxBlurData:boxBlurData,simplifyClosed:simplifyClosed,chaikinClosed:chaikinClosed,refinePolys:refinePolys,vecProcess:vecProcess,getVecState:function(){return vecState;},setTemplate:setTemplate,getTemplate:function(){return template;},collectShapes:collectShapes,offsetRing:offsetRing,roundedRectRing:roundedRectRing,pngSize:pngSize,buildPngBlob:buildPngBlob,buildPdf:buildPdf,buildPdfFromShapes:buildPdfFromShapes,binarizeAdaptive:binarizeAdaptive,morphBinary:morphBinary,kerfOffsetRing:kerfOffsetRing,applyKerf:applyKerf,findBridges:findBridges,bridgedPolys:bridgedPolys,smallDetailCount:smallDetailCount,detectIslands:detectIslands,applyBrightnessContrast:applyBrightnessContrast,vectorGeometry:vectorGeometry,getVecEdit:function(){return vecEdit;},setVecEdit:function(v){vecEdit=v;},camProfile:camProfile,parseNameList:parseNameList,nameLines:nameLines,transformItemRings:transformItemRings,dedupePolys:dedupePolys,duplicateSegmentCount:duplicateSegmentCount,diagnosePolys:diagnosePolys,kerfGaugeShapes:kerfGaugeShapes,buildKerfGaugeSvg:buildKerfGaugeSvg,buildKerfGaugeDxf:buildKerfGaugeDxf,copyTextCascade:copyTextCascade,collectProjectState:collectProjectState,applyProjectState:applyProjectState,encodePresetHash:encodePresetHash,decodePresetHash:decodePresetHash,runDiagnose:runDiagnose};
 render();
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(render);}
+</script>
+<script>
+(function(){var b=document.getElementById('themeBtn');function set(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('laserTheme',t)}catch(e){}b.textContent=t==='light'?'☾ Tema oscuro':'☀ Tema claro';}
+var saved='dark';try{saved=localStorage.getItem('laserTheme')||'dark'}catch(e){}set(saved);
+b.addEventListener('click',function(){set(document.documentElement.dataset.theme==='light'?'dark':'light')});
+function lang(l){document.querySelectorAll('[data-es]').forEach(function(el){el.textContent=l==='en'?el.dataset.en:el.dataset.es});}
+var es=document.getElementById('langEs'),en=document.getElementById('langEn');
+if(es)es.addEventListener('click',function(){lang('es')});if(en)en.addEventListener('click',function(){lang('en')});})();
 </script>
 </body>
 </html>
