@@ -70,8 +70,22 @@ input[type=range]{accent-color:var(--accent);padding:0;min-height:44px}
 #namePreview{color:#f0c08a;text-shadow:0 2px 0 rgba(120,66,25,.65);white-space:nowrap;line-height:1.15;max-width:100%}
 html[data-theme=light] #namePreview{color:#8a4b16;text-shadow:none}
 .batch{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;width:100%}
-.batch div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 8px;text-align:center;color:#f0c08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html[data-theme=light] .batch div{color:#8a4b16}
+.batch .batchCard{background:#fffaf0;border:1.5px solid #e8d5ba;border-radius:14px;padding:10px 8px;text-align:center;color:#2b1d12;overflow:hidden}
+.batchFrame{position:relative;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 6px}
+.batchFrame.tpl-esfera,.batchFrame.tpl-monograma,.batchFrame.tpl-split{border:3px solid #c98a4b;border-radius:50%;aspect-ratio:1;min-height:0}
+.batchFrame.tpl-letrero{border:3px solid #c98a4b;border-radius:14px}
+.batchFrame .batchName{line-height:1.15;max-width:100%;overflow-wrap:anywhere}
+.batchFrame .batchInitial{font-size:44px;line-height:1}
+.batchFrame .batchBand{border-top:2px solid currentColor;border-bottom:2px solid currentColor;padding:1px 8px;font-size:15px}
+.batchFrame .batchHole{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:11px;height:11px;border:2.5px solid #c98a4b;border-radius:50%}
+.batchShape{position:absolute;inset:2px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.batchShape svg{max-width:100%;max-height:100%}
+.batch .loose{color:#d92d20;font-weight:700}
+.batchMeta{font-size:11px;color:#8a6a4a;margin-top:6px}
+.ownTplList{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ownTplList button{border:1.5px solid var(--line);background:var(--input);color:var(--text);border-radius:999px;padding:8px 12px;cursor:pointer}
+.ownTplList button.active{border-color:var(--accent);background:rgba(255,150,80,.16)}
+.ownTplList button.tplDel{padding:8px 10px;color:#d92d20}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .stat{background:var(--input);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
 .stat b{display:block;font-size:20px}.stat span{font-size:12px;color:var(--muted)}
@@ -216,6 +230,12 @@ Lucía</textarea>
 <div class="pair"><input type="range" id="arcRange" min="-120" max="120" step="5" value="0" aria-label="Curvatura en arco"><input type="number" id="arcNum" min="-120" max="120" step="5" value="0"></div>
 <p class="note" id="arcNote">Positivo = arco hacia arriba, negativo = hacia abajo. Ideal para esferas, letreros redondos y cake toppers.</p></div>
 <div><p class="note" id="templateNote">Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. Partido: inicial grande con franja y el nombre en la franja. El nombre se ajusta solo para caber.</p></div></div>
+<div id="ownTplBox">
+<label for="ownTplFile" data-es="Tus plantillas propias (SVG, se guardan en este navegador)" data-en="Your own templates (SVG, saved in this browser)">Tus plantillas propias (SVG, se guardan en este navegador)</label>
+<input type="file" id="ownTplFile" accept=".svg,image/svg+xml" multiple>
+<p class="note" id="ownTplNote" data-es="Sube una o varias plantillas .svg: quedan guardadas localmente y puedes aplicarlas a un nombre o a toda la lista. Al aplicar una, se usa como marco de cada pieza (ajusta su ancho abajo en «Ancho del modelo»)." data-en="Upload one or more .svg templates: they are saved locally and can be applied to one name or the whole list. When applied, it frames every piece (adjust its width below in “Model width”).">Sube una o varias plantillas .svg: quedan guardadas localmente y puedes aplicarlas a un nombre o a toda la lista. Al aplicar una, se usa como marco de cada pieza (ajusta su ancho abajo en «Ancho del modelo»).</p>
+<div class="ownTplList" id="ownTplList"></div>
+</div>
 <div id="shapeBox">
 <label for="shapeFile" id="lblShapeFile">O sube tu modelo SVG (forma/marco de las letras, local)</label>
 <input type="file" id="shapeFile" accept=".svg,image/svg+xml">
@@ -495,7 +515,7 @@ function metrics(){
   const shapeOffY=Math.min(200,Math.max(-200,Number($('shapeOffY')&&$('shapeOffY').value)||0));
   const arc=Math.min(120,Math.max(-120,Number($('arcNum')&&$('arcNum').value)||0));
   const shapeBridges=!!($('shapeBridges')&&$('shapeBridges').checked);
-  const shape=customShape?{name:customShape.name,size:shapeSize,layer:shapeLayer,center:shapeCenter,offX:shapeOffX,offY:shapeOffY,aspect:customShape.aspect,h:Math.round(shapeSize*customShape.aspect*100)/100}:null;
+  const shape=(customShape&&!(mode==='list'&&customShape.isDefaultLogo))?{name:customShape.name,size:shapeSize,layer:shapeLayer,center:shapeCenter,offX:shapeOffX,offY:shapeOffY,aspect:customShape.aspect,h:Math.round(shapeSize*customShape.aspect*100)/100}:null;
   if(mode==='list'){
     const names=listNames().length?listNames():['Nombre'];
     return {names,text:names[0],heightMm,price,qty:names.length,total:price*names.length,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,shape,arc,shapeBridges,material:els.material.value,widthMm:shape?shape.size:(template==='letrero'?templateSize:(template!=='none'?templateSize:Math.max.apply(null,names.map(n=>widthMm(n,heightMm)))))};
@@ -504,10 +524,23 @@ function metrics(){
   const qty=Math.min(999,Math.max(1,Math.floor(Number(els.qty.value)||1)));
   return {names:[text],text,heightMm,price,qty,total:price*qty,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,shape,arc,shapeBridges,material:els.material.value,widthMm:shape?shape.size:(template!=='none'?templateSize:widthMm(text,heightMm))};
 }
+function looseCount(text){return [...String(text||'')].filter(ch=>'ijíjáéóúüIJÍÁÉÓÚÜ'.includes(ch)).length;}
+function looseNameHtml(text){return [...String(text||'')].map(ch=>'ijíjáéóúüIJÍÁÉÓÚÜ'.includes(ch)?'<span class="loose" title="pieza suelta">'+esc(ch)+'</span>':esc(ch)).join('');}
 function render(){
   const m=metrics(),box=$('previewBox');box.dataset.template=m.template;
   if(mode==='list'){
-    box.innerHTML='<div class="batch">'+m.names.map(n=>'<div style="font-family:'+esc(els.font.value)+';font-size:'+Math.min(34,Math.max(18,300/Math.max(4,n.length)))+'px">'+nameLines(n).map(esc).join('<br>')+'</div>').join('')+'</div>';
+    box.innerHTML='<div class="batch">'+m.names.map(n=>{
+      const fs=Math.min(34,Math.max(17,300/Math.max(4,n.length)));
+      const shapeSvg=(m.shape&&customShape)?'<div class="batchShape">'+shapePreviewSvg(m)+'</div>':'';
+      const hole=(m.template==='esfera'&&m.hole)?'<span class="batchHole"></span>':'';
+      let inner;
+      if(m.template==='split')inner='<div class="batchInitial" style="font-family:'+esc(els.font.value)+'">'+esc((n.trim()[0]||'A').toUpperCase())+'</div><div class="batchBand" style="font-family:'+esc(els.font.value)+'">'+looseNameHtml(n)+'</div>';
+      else if(m.template==='monograma')inner='<div class="batchInitial" style="font-family:'+esc(els.font.value)+'">'+esc((n.trim()[0]||'A').toUpperCase())+'</div><div class="batchName" style="font-family:'+esc(els.font.value)+';font-size:15px">'+looseNameHtml(n)+'</div>';
+      else inner='<div class="batchName" style="font-family:'+esc(els.font.value)+';font-size:'+fs+'px">'+nameLines(n).map(looseNameHtml).join('<br>')+'</div>';
+      const loose=looseCount(n);
+      const meta='<div class="batchMeta">'+esc(n)+(loose?' · <span class="loose">● '+loose+(lang==='en'?' loose':' suelta(s)')+'</span>':'')+'</div>';
+      return '<div class="batchCard"><div class="batchFrame tpl-'+esc(m.template)+'">'+shapeSvg+hole+inner+'</div>'+meta+'</div>';
+    }).join('')+'</div>';
   }else{
     box.innerHTML='<div id="namePreview"></div>';
     const prev=$('namePreview');prev.style.fontFamily=els.font.value;prev.style.whiteSpace='normal';prev.style.textAlign='center';
@@ -524,7 +557,7 @@ function render(){
   }
   $('w').textContent=m.widthMm;
   $('wLabel').textContent=mode==='list'?'ancho máx. aprox. mm':'ancho aprox. mm';
-  if(m.shape&&customShape){const ov=document.createElement('div');ov.className='shapePreview';ov.innerHTML=shapePreviewSvg(m);box.appendChild(ov);}
+  if(mode!=='list'&&m.shape&&customShape){const ov=document.createElement('div');ov.className='shapePreview';ov.innerHTML=shapePreviewSvg(m);box.appendChild(ov);}
   $('h').textContent=m.shape?Math.round(m.shape.h):(m.template==='letrero'?Math.round(m.templateSize*0.38):(m.template!=='none'?m.templateSize:m.heightMm));
   $('p').textContent='$'+m.total.toLocaleString('es-MX');
   $('pLabel').textContent=mode==='list'?('total del lote · '+m.qty+' nombres'):(m.qty>1?('total estimado · '+m.qty+' piezas'):'precio total estimado');
@@ -2293,7 +2326,56 @@ syncPair('vecCutoff','vecCutoffNum');
 ['vecUseAlpha'].forEach(id=>$(id).addEventListener('input',()=>{if(vecState&&vecState.img)vecProcess();}));
 try{const preset=decodePresetHash(location.hash);if(preset)applyProjectState(preset);}catch(e){}
 
-window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;},otsuThreshold:otsuThreshold,boxBlurData:boxBlurData,simplifyClosed:simplifyClosed,chaikinClosed:chaikinClosed,refinePolys:refinePolys,vecProcess:vecProcess,getVecState:function(){return vecState;},setTemplate:setTemplate,getTemplate:function(){return template;},collectShapes:collectShapes,offsetRing:offsetRing,roundedRectRing:roundedRectRing,pngSize:pngSize,buildPngBlob:buildPngBlob,buildPdf:buildPdf,buildPdfFromShapes:buildPdfFromShapes,binarizeAdaptive:binarizeAdaptive,morphBinary:morphBinary,kerfOffsetRing:kerfOffsetRing,applyKerf:applyKerf,findBridges:findBridges,bridgedPolys:bridgedPolys,smallDetailCount:smallDetailCount,detectIslands:detectIslands,applyBrightnessContrast:applyBrightnessContrast,vectorGeometry:vectorGeometry,getVecEdit:function(){return vecEdit;},setVecEdit:function(v){vecEdit=v;},camProfile:camProfile,parseNameList:parseNameList,nameLines:nameLines,transformItemRings:transformItemRings,dedupePolys:dedupePolys,duplicateSegmentCount:duplicateSegmentCount,diagnosePolys:diagnosePolys,kerfGaugeShapes:kerfGaugeShapes,buildKerfGaugeSvg:buildKerfGaugeSvg,buildKerfGaugeDxf:buildKerfGaugeDxf,copyTextCascade:copyTextCascade,collectProjectState:collectProjectState,applyProjectState:applyProjectState,encodePresetHash:encodePresetHash,decodePresetHash:decodePresetHash,runDiagnose:runDiagnose,parseCustomSvg:parseCustomSvg,buildLbrn2:buildLbrn2,buildLbrn2FromShapes:buildLbrn2FromShapes,buildVectorLbrn2:buildVectorLbrn2,lbrn2OrderInsideOut:lbrn2OrderInsideOut,zhangSuen:zhangSuen,traceSkeleton:traceSkeleton,arcTransformRings:arcTransformRings,setCustomShape:setCustomShape,getCustomShape:function(){return customShape;},shapePlaced:shapePlaced,parseSvgPath:parseSvgPath};
+
+// ---------- Plantillas propias (localStorage) ----------
+let ownTemplates=[];let ownTplActive=-1;
+try{ownTemplates=JSON.parse(localStorage.getItem('gnl_own_templates_v1')||'[]');if(!Array.isArray(ownTemplates))ownTemplates=[];}catch(e){ownTemplates=[];}
+function saveOwnTemplates(){try{localStorage.setItem('gnl_own_templates_v1',JSON.stringify(ownTemplates));}catch(e){}}
+function renderOwnTemplates(){
+  const box=$('ownTplList');if(!box)return;box.innerHTML='';
+  ownTemplates.forEach((tpl,i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent='★ '+tpl.name.replace(/\.svg$/i,'');
+    if(i===ownTplActive)b.classList.add('active');
+    b.title=lang==='en'?'Apply this template':'Aplicar esta plantilla';
+    b.addEventListener('click',()=>applyOwnTemplate(i));box.appendChild(b);
+    const d=document.createElement('button');d.type='button';d.className='tplDel';d.textContent='✕';
+    d.title=lang==='en'?'Delete saved template':'Borrar plantilla guardada';
+    d.addEventListener('click',()=>{ownTemplates.splice(i,1);if(ownTplActive===i){ownTplActive=-1;setCustomShape(null);}else if(ownTplActive>i)ownTplActive--;saveOwnTemplates();renderOwnTemplates();});
+    box.appendChild(d);
+  });
+}
+function applyOwnTemplate(i){
+  const tpl=ownTemplates[i];if(!tpl)return false;
+  try{
+    const shape=parseCustomSvg(tpl.svg,tpl.name);shape.isOwnTemplate=true;
+    ownTplActive=i;setTemplate('none');setCustomShape(shape);renderOwnTemplates();
+    setStatus(lang==='en'?'Your template "'+tpl.name+'" is applied to '+(mode==='list'?'every name in the list.':'this name.'):'Tu plantilla «'+tpl.name+'» está aplicada a '+(mode==='list'?'cada nombre de la lista.':'este nombre.'),'ok');
+    return true;
+  }catch(e){setStatus((lang==='en'?'Could not use that template: ':'No se pudo usar esa plantilla: ')+e.message,'warn');return false;}
+}
+(function(){
+  const inp=$('ownTplFile');if(!inp)return;
+  inp.addEventListener('change',async()=>{
+    const files=[...(inp.files||[])];if(!files.length)return;
+    let last=-1,errors=0;
+    for(const file of files){
+      try{
+        const text=await file.text();
+        if(text.length>500000)throw new Error(lang==='en'?'file over 500 KB':'archivo de más de 500 KB');
+        parseCustomSvg(text,file.name);
+        const ex=ownTemplates.findIndex(t=>t.name===file.name);
+        if(ex>=0){ownTemplates[ex]={name:file.name,svg:text};last=ex;}
+        else{if(ownTemplates.length>=20)throw new Error(lang==='en'?'max 20 saved templates':'máximo 20 plantillas guardadas');ownTemplates.push({name:file.name,svg:text});last=ownTemplates.length-1;}
+      }catch(e){errors++;setStatus((lang==='en'?'Could not save "':'No se pudo guardar «')+file.name+'»: '+e.message,'warn');}
+    }
+    saveOwnTemplates();renderOwnTemplates();inp.value='';
+    if(last>=0)applyOwnTemplate(last);
+    if(errors&&last>=0)setStatus((lang==='en'?'Some templates were saved; ':'Algunas plantillas se guardaron; ')+errors+(lang==='en'?' failed.':' fallaron.'),'warn');
+  });
+  renderOwnTemplates();
+})();
+
+window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;},otsuThreshold:otsuThreshold,boxBlurData:boxBlurData,simplifyClosed:simplifyClosed,chaikinClosed:chaikinClosed,refinePolys:refinePolys,vecProcess:vecProcess,getVecState:function(){return vecState;},setTemplate:setTemplate,getTemplate:function(){return template;},collectShapes:collectShapes,offsetRing:offsetRing,roundedRectRing:roundedRectRing,pngSize:pngSize,buildPngBlob:buildPngBlob,buildPdf:buildPdf,buildPdfFromShapes:buildPdfFromShapes,binarizeAdaptive:binarizeAdaptive,morphBinary:morphBinary,kerfOffsetRing:kerfOffsetRing,applyKerf:applyKerf,findBridges:findBridges,bridgedPolys:bridgedPolys,smallDetailCount:smallDetailCount,detectIslands:detectIslands,applyBrightnessContrast:applyBrightnessContrast,vectorGeometry:vectorGeometry,getVecEdit:function(){return vecEdit;},setVecEdit:function(v){vecEdit=v;},camProfile:camProfile,parseNameList:parseNameList,nameLines:nameLines,transformItemRings:transformItemRings,dedupePolys:dedupePolys,duplicateSegmentCount:duplicateSegmentCount,diagnosePolys:diagnosePolys,kerfGaugeShapes:kerfGaugeShapes,buildKerfGaugeSvg:buildKerfGaugeSvg,buildKerfGaugeDxf:buildKerfGaugeDxf,copyTextCascade:copyTextCascade,collectProjectState:collectProjectState,applyProjectState:applyProjectState,encodePresetHash:encodePresetHash,decodePresetHash:decodePresetHash,runDiagnose:runDiagnose,parseCustomSvg:parseCustomSvg,buildLbrn2:buildLbrn2,buildLbrn2FromShapes:buildLbrn2FromShapes,buildVectorLbrn2:buildVectorLbrn2,lbrn2OrderInsideOut:lbrn2OrderInsideOut,zhangSuen:zhangSuen,traceSkeleton:traceSkeleton,arcTransformRings:arcTransformRings,setCustomShape:setCustomShape,getCustomShape:function(){return customShape;},shapePlaced:shapePlaced,parseSvgPath:parseSvgPath,getOwnTemplates:function(){return ownTemplates;},applyOwnTemplate:applyOwnTemplate,renderOwnTemplates:renderOwnTemplates,looseCount:looseCount,looseNameHtml:looseNameHtml,getMode:function(){return mode;}};
 loadDefaultLogo();
 render();
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(render);}
