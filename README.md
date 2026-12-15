@@ -115,3 +115,7 @@ Si esta herramienta te sirvió en tu taller, apóyame con una ⭐ estrella en es
 ## Licencia
 
 MIT. Úsalo en tu taller, modifícalo y compártelo.
+
+## Interfaz y logo 3Dx77
+
+Interfaz estilo Canva aprobado: tema oscuro cálido, acento naranja, pasos Diseña/Ajusta/Descarga, vista previa crema protagonista y botón grande de descarga. Al abrir se carga como ejemplo el logo/modelo 3Dx77 (marco) en la vista previa; se puede quitar con «Quitar modelo» en el paso 1 o reemplazar subiendo tu propio SVG. Enlace visible a [Facebook 3Dx77](https://www.facebook.com/3Dx77print) en encabezado y pie.
