@@ -183,7 +183,7 @@ main{max-width:1440px}
 </head>
 <body>
 <main>
-<div class="topbar"><span class="badge" id="badge">Nuevo: capas y cuellos corregidos · v8</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
+<div class="topbar"><span class="badge" id="badge">Nuevo: orden grabado-score-corte y DXF métrico · v9</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
 <div class="brandRow"><a class="brandLogo" id="brandLogo" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" aria-label="3Dx77 en Facebook"><svg viewBox="0 0 64 64" role="img" aria-label="3Dx77"><rect width="64" height="64" rx="14" fill="#1E3F32"/><rect x="4.5" y="4.5" width="55" height="55" rx="10.5" fill="none" stroke="#C59B47" stroke-width="1.5"/><text x="32" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#FAF7F2">3Dx</text><line x1="16" y1="35" x2="48" y2="35" stroke="#C59B47" stroke-width="1.2"/><text x="32" y="51" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#C59B47">77</text></svg><span>3Dx77<small data-es="Impresión 3D y corte láser · Jilotepec" data-en="3D printing and laser cutting · Jilotepec">Impresión 3D y corte láser · Jilotepec</small></span></a><a id="fbHeaderLink" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700" data-es="Síguenos en Facebook: 3Dx77" data-en="Follow us on Facebook: 3Dx77">Síguenos en Facebook: 3Dx77</a></div>
 <h1 id="title">Generador de nombres para corte láser</h1>
 <p class="sub" id="subtitle">Gratis · Sin cuenta · Todo en tu navegador</p>
@@ -642,17 +642,26 @@ function render(){
   const ib=$('islandBox');if(ib)ib.style.display=(mode==='list')?'none':'';if(mode!=='list')detectIslands(m);
 }
 function layout(items,sheetW,sheetH,gap){
-  // Nesting por filas en hojas sheetW×sheetH; hojas extra se apilan abajo.
-  let x=gap,y=gap,rowH=0,sheet=0,overflow=0;const pos=new Array(items.length);const order=items.map((it,i)=>i).sort((a,b)=>items[b].h-items[a].h);
-  const sheetGap=20;
+  // Nesting por estantes best-fit en hojas sheetW×sheetH; hojas extra abajo.
+  // Orden alto descendente y cada pieza entra en el estante existente con
+  // menor desperdicio vertical que la acepte; si ninguno, estante nuevo.
+  const pos=new Array(items.length);const order=items.map((it,i)=>i).sort((a,b)=>items[b].h-items[a].h);
+  const sheetGap=20;let overflow=0;const shelves=[]; // {sheet,y,h,x}
   order.forEach(idx=>{const it=items[idx];
     if(it.w>sheetW-2*gap||it.h>sheetH-2*gap)overflow++;
-    if(x>gap&&x+it.w>sheetW-gap){x=gap;y+=rowH+gap;rowH=0;}
-    if(y>gap&&y+it.h>sheetH-gap){sheet++;x=gap;y=gap;rowH=0;}
-    pos[idx]={x:x,y:y+sheet*(sheetH+sheetGap),sheet:sheet};
-    x+=it.w+gap;rowH=Math.max(rowH,it.h);
+    let best=null,bestWaste=1e18;
+    shelves.forEach(sh=>{if(it.h<=sh.h&&sh.x+it.w<=sheetW-gap){const waste=sh.h-it.h;if(waste<bestWaste){bestWaste=waste;best=sh;}}});
+    if(!best){
+      let sheet=shelves.length?Math.max.apply(null,shelves.map(sh=>sh.sheet)):0;
+      let y=gap;const inSheet=shelves.filter(sh=>sh.sheet===sheet);
+      if(inSheet.length)y=Math.max.apply(null,inSheet.map(sh=>sh.y+sh.h))+gap;
+      if(y>gap&&y+it.h>sheetH-gap){sheet++;y=gap;}
+      best={sheet:sheet,y:y,h:it.h,x:gap};shelves.push(best);
+    }
+    pos[idx]={x:best.x,y:best.y+best.sheet*(sheetH+sheetGap),sheet:best.sheet};
+    best.x+=it.w+gap;
   });
-  const sheets=sheet+1;
+  const sheets=shelves.length?Math.max.apply(null,shelves.map(sh=>sh.sheet))+1:1;
   return {pos:pos,width:sheetW,height:sheets*sheetH+(sheets-1)*sheetGap,sheets:sheets,overflow:overflow,sheetW:sheetW,sheetH:sheetH,sheetGap:sheetGap};
 }
 function sheetRects(lay){
@@ -1305,7 +1314,7 @@ async function buildPathsSvg(){
   }
   eng=sh.engravePolys.map(r=>pathEl(r,cam.engrave)).join('')+sh.engraveCircles.map(c=>circEl(c,cam.engrave)).join('');
   const score=($('scoreOutline')&&$('scoreOutline').checked)?'<g id="capa-score" transform="translate('+(g.lay.width/2)+' '+(g.lay.height/2)+') scale(0.98) translate('+(-g.lay.width/2)+' '+(-g.lay.height/2)+')">'+sh.cutPolys.map(r=>pathEl(r,'#00a000')).join('')+'</g>':'';
-  const groups='  <g id="capa-corte">\n'+cut+'  </g>\n'+(eng?'  <g id="capa-grabado">\n'+eng+'  </g>\n':'')+(score?'  <g id="capa-score">\n'+score+'  </g>\n':'');
+  const groups=(eng?'  <g id="capa-grabado" data-operation="engrave">\n'+eng+'  </g>\n':'')+(score?'  <g id="capa-score" data-operation="score">\n'+score+'  </g>\n':'')+'  <g id="capa-corte" data-operation="cut">\n'+cut+'  </g>\n';
   return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+g.lay.width+'mm" height="'+g.lay.height+'mm" viewBox="0 0 '+g.lay.width+' '+g.lay.height+'">\n  <!-- '+esc(m.material)+' · fuente: '+esc(m.fontName)+' · plantilla: '+m.template+' · convertido a curvas, listo para cortar · perfil CAM '+cam.id+' corte='+cam.cut+' grabado='+cam.engrave+' -->\n'+ '<!-- hoja de referencia no incluida en el archivo de corte -->'+groups+'</svg>\n';
 }
 function flattenCommands(commands,dx,dy,steps){
@@ -1324,15 +1333,16 @@ function flattenCommands(commands,dx,dy,steps){
   if(cur&&cur.length>1)polys.push(cur);
   return polys;
 }
-function dxfFromGeometry(polys,circles,heightMm,engravePolys,engraveCircles,cam,openPaths){cam=cam||camProfile();polys=openPaths?(polys||[]):dedupePolys(polys||[]);engravePolys=dedupePolys(engravePolys||[]);
+function dxfFromGeometry(polys,circles,heightMm,engravePolys,engraveCircles,cam,openPaths,scorePolys){cam=cam||camProfile();polys=openPaths?(polys||[]):dedupePolys(polys||[]);engravePolys=dedupePolys(engravePolys||[]);
   // DXF R2000 ASCII, unidades mm ($INSUNITS=4). Y se invierte: DXF crece hacia arriba.
   // Capas: CORTE (rojo, color 1) y GRABADO (azul, color 5), convención LightBurn.
   const f=n=>(+n).toFixed(3);
   let handle=0x100;
-  let out='0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n'
-    +'0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n2\n'
-    +'0\nLAYER\n2\n'+cam.cutLayer+'\n70\n0\n62\n'+cam.cutColor+'\n6\nContinuous\n'
+  let out='0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$INSUNITS\n70\n4\n9\n$MEASUREMENT\n70\n1\n0\nENDSEC\n'
+    +'0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n3\n'
     +'0\nLAYER\n2\n'+cam.engraveLayer+'\n70\n0\n62\n'+cam.engraveColor+'\n6\nContinuous\n'
+    +'0\nLAYER\n2\nSCORE\n70\n0\n62\n3\n6\nContinuous\n'
+    +'0\nLAYER\n2\n'+cam.cutLayer+'\n70\n0\n62\n'+cam.cutColor+'\n6\nContinuous\n'
     +'0\nENDTAB\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n';
   const addPolys=(list,layer,color)=>{
     (list||[]).forEach(poly=>{
@@ -1346,8 +1356,9 @@ function dxfFromGeometry(polys,circles,heightMm,engravePolys,engraveCircles,cam,
       out+='0\nCIRCLE\n5\n'+(handle++).toString(16).toUpperCase()+'\n330\n0\n100\nAcDbEntity\n8\n'+layer+'\n62\n'+color+'\n100\nAcDbCircle\n10\n'+f(c.cx)+'\n20\n'+f(heightMm-c.cy)+'\n30\n0.0\n40\n'+f(c.r)+'\n';
     });
   };
-  addPolys(polys,cam.cutLayer,cam.cutColor);addCircles(circles,cam.cutLayer,cam.cutColor);
   addPolys(engravePolys,cam.engraveLayer,cam.engraveColor);addCircles(engraveCircles,cam.engraveLayer,cam.engraveColor);
+  addPolys(dedupePolys(scorePolys||[]),'SCORE',3);
+  addPolys(polys,cam.cutLayer,cam.cutColor);addCircles(circles,cam.cutLayer,cam.cutColor);
   return out+'0\nENDSEC\n0\nEOF\n';
 }
 // ---------- Proyecto LightBurn .lbrn2 ----------
@@ -1401,6 +1412,7 @@ function buildLbrn2FromShapes(sh,widthMm,heightMm,opts){
   lbrn2OrderInsideOut(sh.engravePolys||[],sh.engraveCircles||[]).forEach(it=>{
     shapes+=it.circle?shapeCircle(it.circle,1):shapePath(it.ring,1,false);
   });
+  (sh.scorePolys||[]).forEach(r=>{shapes+=shapePath(r,3,false);});
   lbrn2OrderInsideOut(sh.cutPolys||[],sh.cutCircles||[]).forEach(it=>{
     shapes+=it.circle?shapeCircle(it.circle,2):shapePath(it.ring,2,!!opts.openCut);
   });
@@ -1409,7 +1421,8 @@ function buildLbrn2FromShapes(sh,widthMm,heightMm,opts){
     +'<LightBurnProject AppVersion="1.7.00" FormatVersion="1" MaterialHeight="3" MirrorX="0" MirrorY="0">\n'
     +'    <UIPrefs>\n        <OptimizeByLayer Value="1"/>\n    </UIPrefs>\n'
     +cutSetting(1,'Grabado',0)
-    +cutSetting(2,'Corte',1)
+    +((sh.scorePolys&&sh.scorePolys.length)?cutSetting(3,'Score',1):'')
+    +cutSetting(2,'Corte',2)
     +shapes
     +'    <Notes ShowOnLoad="1" Notes="'+esc(notes)+'"/>\n'
     +'</LightBurnProject>\n';
@@ -1417,7 +1430,9 @@ function buildLbrn2FromShapes(sh,widthMm,heightMm,opts){
 async function buildLbrn2(){
   const g=await buildGeometry();
   window.__lastGeometry=g;
-  return buildLbrn2FromShapes(collectShapes(g),g.lay.width,g.lay.height);
+  const sh=collectShapes(g);
+  if($('scoreOutline')&&$('scoreOutline').checked)sh.scorePolys=sh.cutPolys.map(r=>r.map(pt=>[g.lay.width/2+(pt[0]-g.lay.width/2)*0.98,g.lay.height/2+(pt[1]-g.lay.height/2)*0.98]));
+  return buildLbrn2FromShapes(sh,g.lay.width,g.lay.height);
 }
 async function buildVectorLbrn2(){
   const g=vectorGeometry(await vectorPolysFinal());if(!g)return '';
@@ -1430,7 +1445,8 @@ async function buildDxf(){
   const g=await buildGeometry();
   window.__lastGeometry=g;
   const sh=collectShapes(g);
-  return dxfFromGeometry(sh.cutPolys,sh.cutCircles,g.lay.height,sh.engravePolys,sh.engraveCircles,g.m.cam);
+  const score=($('scoreOutline')&&$('scoreOutline').checked)?sh.cutPolys.map(r=>r.map(pt=>[g.lay.width/2+(pt[0]-g.lay.width/2)*0.98,g.lay.height/2+(pt[1]-g.lay.height/2)*0.98])):[];
+  return dxfFromGeometry(sh.cutPolys,sh.cutCircles,g.lay.height,sh.engravePolys,sh.engraveCircles,g.m.cam,false,score);
 }
 function pngSize(widthMm,heightMm,dpi){
   dpi=dpi||300;
@@ -1714,7 +1730,7 @@ function removeSmallBlobs(bin,w,h,minSize){
         if(bin[k]&&!seen[k]){seen[k]=1;stack.push(k);}
       });
     }
-    if(comp.length<minSize)comp.forEach(j=>{out[j]=0;});
+    if(comp.length<minSize){let mnx=w,mxx=0,mny=h,mxy=0;comp.forEach(j=>{const x=j%w,y=(j/w)|0;if(x<mnx)mnx=x;if(x>mxx)mxx=x;if(y<mny)mny=y;if(y>mxy)mxy=y;});const bw=mxx-mnx+1,bh=mxy-mny+1;if(Math.max(bw,bh)<=Math.max(3,Math.sqrt(minSize)*2))comp.forEach(j=>{out[j]=0;});}
   }
   return out;
 }
