@@ -176,11 +176,14 @@ main{max-width:1440px}
 .vecPreview{position:relative}
 .vecEmpty{position:absolute;inset:44px 12px auto;height:220px;display:grid;place-items:center;color:#8a6a4a;font-weight:700;pointer-events:none;text-align:center;padding:16px}
 .vecEmpty[hidden]{display:none}
+/* v5: sticky real (la regla .vecPreview{position:relative} lo anulaba) */
+@media(min-width:721px){.vecPreview{position:sticky;top:12px;align-self:start;max-height:calc(100dvh - 24px);overflow-y:auto}.previewCard{position:sticky;top:12px;align-self:start;max-height:calc(100dvh - 24px);overflow-y:auto}}
+@media(max-width:720px){.vecPreview{position:sticky;top:8px;z-index:30}.previewCard{position:sticky;top:8px;z-index:30}}
 </style>
 </head>
 <body>
 <main>
-<div class="topbar"><span class="badge" id="badge">Nuevo: contorno exterior sin relleno · v4</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
+<div class="topbar"><span class="badge" id="badge">Nuevo: trazado optimizado Potrace/VTracer · v5</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
 <div class="brandRow"><a class="brandLogo" id="brandLogo" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" aria-label="3Dx77 en Facebook"><svg viewBox="0 0 64 64" role="img" aria-label="3Dx77"><rect width="64" height="64" rx="14" fill="#1E3F32"/><rect x="4.5" y="4.5" width="55" height="55" rx="10.5" fill="none" stroke="#C59B47" stroke-width="1.5"/><text x="32" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#FAF7F2">3Dx</text><line x1="16" y1="35" x2="48" y2="35" stroke="#C59B47" stroke-width="1.2"/><text x="32" y="51" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#C59B47">77</text></svg><span>3Dx77<small data-es="Impresión 3D y corte láser · Jilotepec" data-en="3D printing and laser cutting · Jilotepec">Impresión 3D y corte láser · Jilotepec</small></span></a><a id="fbHeaderLink" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700" data-es="Síguenos en Facebook: 3Dx77" data-en="Follow us on Facebook: 3Dx77">Síguenos en Facebook: 3Dx77</a></div>
 <h1 id="title">Generador de nombres para corte láser</h1>
 <p class="sub" id="subtitle">Gratis · Sin cuenta · Todo en tu navegador</p>
@@ -467,7 +470,7 @@ Lucía</textarea>
 <select id="vecMode"><option value="normal">Normal (contornos + huecos)</option><option value="outer">Solo contorno exterior (silueta, sin relleno ni sombras internas)</option><option value="lines">Solo líneas (bordes sin relleno, para grabar)</option></select>
 <p class="note" id="vecModeNote">Exterior: rellena huecos y deja solo la silueta de cada pieza, ideal para cortar un personaje sin sombras ni rellenos. Solo líneas: conserva los bordes internos pero sin áreas rellenas.</p>
 <button type="button" class="ghost" id="vecPresetDetail" style="margin-top:8px;padding:8px 12px">Preset personaje: preservar detalle (Mazino)</button>
-<p class="note" id="vecPresetNote">Pone manchas en 5 px, simplificar en 0.4 y morfología en 0 para que no desaparezcan partes al mover parámetros.</p>
+<p class="note" id="vecPresetNote">Pone manchas en 4 px, simplificar en 0.8 y morfología en 0 para que no desaparezcan partes al mover parámetros.</p>
 <label for="vecThreshold" id="lblThreshold">Umbral blanco/negro (0–255)</label>
 <div class="pair"><input type="range" id="vecThreshold" min="0" max="255" step="1" value="140" aria-label="Umbral"><input type="number" id="vecThresholdNum" min="0" max="255" step="1" value="140" aria-label="Umbral numérico"></div>
 <label for="vecCutoff" id="lblCutoff">Cutoff inferior (0–255, doble umbral)</label>
@@ -483,7 +486,7 @@ Lucía</textarea>
 <div class="pair"><input type="range" id="vecMorph" min="-5" max="5" step="1" value="0" aria-label="Morfología"><input type="number" id="vecMorphNum" min="-5" max="5" step="1" value="0"></div>
 <p class="note" id="morphNote">Dilata para engrosar trazos débiles o cerrar huecos; erosiona para adelgazar y separar letras pegadas. Se aplica antes de trazar.</p>
 <label for="vecMinBlob" id="lblMinBlob">Quitar manchas menores de (px)</label>
-<div class="pair"><input type="range" id="vecMinBlobRange" min="0" max="5000" step="10" value="30" aria-label="Manchas"><input type="number" id="vecMinBlob" value="30" min="0" max="5000" step="5"></div>
+<div class="pair"><input type="range" id="vecMinBlobRange" min="0" max="500" step="1" value="30" aria-label="Manchas"><input type="number" id="vecMinBlob" value="30" min="0" max="500" step="1"></div>
 <label for="vecSimplify" id="lblSimplify">Simplificar nodos, tolerancia (px)</label>
 <div class="pair"><input type="range" id="vecSimplify" min="0" max="3" step="0.1" value="1" aria-label="Simplificar"><input type="number" id="vecSimplifyNum" min="0" max="3" step="0.1" value="1"></div>
 <label for="vecSmooth" id="lblSmooth">Suavizado de curvas (0–3)</label>
@@ -1893,7 +1896,7 @@ function traceSkeleton(skel,w,h){
 function refinePolys(polys,simplifyEps,smoothIters){
   return polys.map(poly=>{
     let p=simplifyClosed(poly,simplifyEps);
-    if(smoothIters>0)p=chaikinClosed(p,smoothIters);
+    if(smoothIters>0){p=chaikinClosed(p,smoothIters);p=simplifyClosed(p,Math.max(0.35,simplifyEps*0.6));}
     return p;
   }).filter(p=>p.length>=4);
 }
@@ -2227,7 +2230,7 @@ function vecProcess(){
   const scaleMm=g.designWidthMm/w;
   const small=smallDetailCount(polys.map(poly=>poly.map(pt=>[pt[0]*scaleMm,pt[1]*scaleMm])),minDetail);
   const en=lang==='en';
-  $('vecSize').textContent=(en?'Output ':'Salida ')+g.widthMm+' × '+g.heightMm+' mm · '+(en?'design ':'diseño ')+g.designWidthMm+' mm · kerf '+g.kerf+' mm · '+polys.length+(en?' contours · ':' contornos · ')+nodes+(en?' nodes (raw ':' nodos (bruto ')+rawNodes+')'+
+  $('vecSize').textContent=(en?'Output ':'Salida ')+g.widthMm+' × '+g.heightMm+' mm · '+(en?'design ':'diseño ')+g.designWidthMm+' mm · kerf '+g.kerf+' mm · '+polys.length+(en?' contours · ':' contornos · ')+nodes+(en?' final nodes (raw contour ':' nodos finales (contorno bruto ')+rawNodes+')'+(nodes>20000?(en?' · ⚠ many nodes: raise Simplify to 1–1.5':' · ⚠ muchos nodos: sube Simplificar a 1–1.5'):'')+((Number($('vecThreshold').value)<60||Number($('vecThreshold').value)>210)?(en?' · ⚠ extreme threshold may erase parts':' · ⚠ umbral extremo puede borrar partes'):'')+
     (small?(' · ⚠ '+small+(en?' detail(s) under ':' detalle(s) menores de ')+minDetail+' mm'+(en?' may be lost':' pueden perderse')):'')+
     ((fgBefore-fgAfter)>0?(' · '+(en?'specks removed: ':'manchas quitadas: ')+(fgBefore-fgAfter)+' px'):'')+
     (vecMode!=='normal'?(' · '+(vecMode==='outer'?(en?'outer outline only':'solo contorno exterior'):(en?'lines only, no fill':'solo líneas, sin relleno'))):'');
@@ -2297,14 +2300,14 @@ $('vecAuto').addEventListener('click',()=>{
 (function(){const m=$('vecMode');if(m)m.addEventListener('change',()=>{if(vecState&&vecState.img)vecProcess();});
 const b=$('vecPresetDetail');if(b)b.addEventListener('click',()=>{
   const set=(id,v)=>{const el=$(id);if(el)el.value=v;};
-  set('vecMinBlob',5);set('vecMinBlobRange',5);set('vecSimplify',0.4);set('vecSimplifyNum',0.4);
+  set('vecMinBlob',4);set('vecMinBlobRange',4);set('vecSimplify',0.8);set('vecSimplifyNum',0.8);
   set('vecSmooth',1);set('vecSmoothNum',1);set('vecMorph',0);set('vecMorphNum',0);
   set('vecCutoff',0);set('vecCutoffNum',0);
   ['vecBlur','vecAdaptive'].forEach(id=>{const el=$(id);if(el)el.checked=false;});
   if(vecState&&vecState.img){vecProcess();
     const t=otsuThreshold(vecState.lastData,vecState.w,vecState.h);
     $('vecThreshold').value=t;$('vecThresholdNum').value=t;vecProcess();}
-  $('vecStatus').textContent=lang==='en'?'Detail preset applied: specks 5 px, simplify 0.4, morphology 0, Otsu threshold.':'Preset detalle aplicado: manchas 5 px, simplificar 0.4, morfología 0, umbral Otsu.';
+  $('vecPresetNote').textContent=lang==='en'?'Detail preset applied: specks 4 px, simplify 0.8, morphology 0, Otsu threshold.':'Preset detalle aplicado: manchas 4 px, simplificar 0.8, morfología 0, umbral Otsu.';
 });})();
 $('vecDownloadSvg').addEventListener('click',async()=>{try{save(await buildVectorSvg(),'imagen-vectorizada-laser.svg');}catch(e){$('vecStatus').textContent=(lang==='en'?'Bridge error: ':'Error de puentes: ')+e.message;}});
 $('vecDownloadDxf').addEventListener('click',async()=>{try{save(await buildVectorDxf(),'imagen-vectorizada-laser.dxf');}catch(e){$('vecStatus').textContent=(lang==='en'?'Bridge error: ':'Error de puentes: ')+e.message;}});
