@@ -3,149 +3,360 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generador de nombres para corte láser — SVG gratis</title>
-<meta name="description" content="Genera nombres en SVG para corte láser en MDF, acrílico y madera. Fuentes cursivas, tamaño real en mm, precio estimado y pedido por WhatsApp. Gratis y sin registro.">
+<title>Generador de nombres para corte láser — SVG a curvas gratis</title>
+<meta name="description" content="Genera nombres en SVG para corte láser en MDF, acrílico y madera, convertidos a curvas listos para LightBurn e Inkscape. Fuentes cursivas, tamaño real en mm, lote de nombres y precio estimado. Gratis y sin registro.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
-<meta property="og:title" content="Generador de nombres para corte láser — SVG gratis">
-<meta property="og:description" content="Nombres en SVG para MDF, acrílico y madera con fuentes cursivas, tamaño real en mm y precio estimado. Gratis, sin registro, directo en tu navegador.">
+<meta property="og:title" content="Generador de nombres para corte láser — SVG a curvas gratis">
+<meta property="og:description" content="Nombres en SVG convertidos a curvas para MDF, acrílico y madera, con fuentes cursivas, tamaño real en mm y modo lote. Gratis, sin registro.">
 <meta property="og:url" content="https://nemelesurek.github.io/generador-nombres-laser/">
 <meta property="og:image" content="https://opengraph.githubassets.com/1/NemelesUrek/generador-nombres-laser">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Generador de nombres para corte láser — SVG gratis">
-<meta name="twitter:description" content="Nombres en SVG para corte láser con fuentes cursivas, tamaño real en mm y precio estimado. Gratis y sin registro.">
+<meta name="twitter:title" content="Generador de nombres para corte láser — SVG a curvas gratis">
+<meta name="twitter:description" content="Nombres en SVG a curvas para corte láser, tamaño real en mm y modo lote. Gratis y sin registro.">
 <meta name="twitter:image" content="https://opengraph.githubassets.com/1/NemelesUrek/generador-nombres-laser">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Pacifico&family=Satisfy&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#f0883e;--accent2:#58a6ff}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
-main{max-width:980px;margin:0 auto;padding:24px 16px 48px}h1{font-size:clamp(26px,5vw,42px);margin:8px 0}
-.sub{color:var(--muted);max-width:65ch}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}input,select{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:var(--text);font-size:16px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview{background:repeating-conic-gradient(#1c2128 0 25%,#161b22 0 50%) 0 0/24px 24px;border:1px solid var(--line);border-radius:12px;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px}
+:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#f0883e;--accent2:#58a6ff;--ok:#3fb950}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 420px at 50% -120px,#1d2a3a,var(--bg));color:var(--text)}
+main{max-width:1020px;margin:0 auto;padding:28px 16px 48px}h1{font-size:clamp(27px,5vw,44px);margin:8px 0;letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:68ch;line-height:1.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1117;color:var(--text);font-size:16px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 3px rgba(88,166,255,.25)}
+textarea{min-height:118px;resize:vertical;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.row{grid-template-columns:1fr}}
+.preview{background:repeating-conic-gradient(#1c2128 0 25%,#161b22 0 50%) 0 0/24px 24px;border:1px solid var(--line);border-radius:12px;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px}
 #namePreview{color:#e8c39e;text-shadow:0 2px 0 #8a5a33;white-space:nowrap;line-height:1.1}
+.batch{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;width:100%}
+.batch div{background:rgba(13,17,23,.72);border:1px solid var(--line);border-radius:10px;padding:14px 8px;text-align:center;color:#e8c39e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
 .stat b{display:block;font-size:19px}.stat span{font-size:12px;color:var(--muted)}
-button,a.btn{display:inline-block;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;text-decoration:none;margin:14px 8px 0 0}
-.primary{background:var(--accent);color:#161006}.ghost{background:transparent;color:var(--accent2);border:1px solid var(--accent2)}
-.note{font-size:13px;color:var(--muted)}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.presets button{margin:0;padding:9px 12px;background:#0d1117;color:var(--text);border:1px solid var(--line)}.presets button.active{border-color:var(--accent);color:var(--accent)}.share{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}footer{color:var(--muted);font-size:13px;margin-top:28px}
+button,a.btn{display:inline-block;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;text-decoration:none;margin:14px 8px 0 0;transition:transform .12s,filter .12s,border-color .12s}
+button:hover,a.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}button:focus-visible,a.btn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait;transform:none}
+.primary{background:linear-gradient(180deg,#ffa657,var(--accent));color:#161006}.ghost{background:transparent;color:var(--accent2);border:1px solid var(--accent2)}
+.note{font-size:13px;color:var(--muted);line-height:1.5}.presets,.modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.presets button,.modes button{margin:0;padding:9px 12px;background:#0d1117;color:var(--text);border:1px solid var(--line)}
+.presets button.active,.modes button.active{border-color:var(--accent);color:var(--accent)}
+.share{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}footer{color:var(--muted);font-size:13px;margin-top:28px;line-height:1.6}
+#status{min-height:20px;font-size:14px;margin-top:12px}#status.ok{color:var(--ok)}#status.warn{color:var(--accent)}
+.lang{display:flex;gap:8px;float:right}.lang button{margin:0;padding:7px 12px;background:#0d1117;color:var(--text);border:1px solid var(--line)}.lang button.active{border-color:var(--accent);color:var(--accent)}
+.check{display:flex;align-items:center;gap:9px;color:var(--text);font-size:14px}.check input{width:auto}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:#0d1117;border:1px solid var(--line);border-radius:12px;padding:14px}.step b{color:var(--accent)}
+#vecCanvas{max-width:100%;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.badge{display:inline-block;background:rgba(63,185,80,.15);color:var(--ok);border:1px solid rgba(63,185,80,.4);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
 <main>
-<h1>Generador de nombres para corte láser</h1>
-<p class="sub">Escribe un nombre, elige estilo y tamaño real, descarga el SVG listo para tu software de corte y estima el precio. Gratis, sin registro y todo corre en tu navegador.</p>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div>
+<span class="badge" id="badge">Nuevo: SVG a curvas + DXF + vectorizador</span>
+<h1 id="title">Generador de nombres para corte láser</h1>
+<p class="sub" id="subtitle">Escribe un nombre o pega una lista completa, elige estilo y tamaño real, y descarga el SVG <strong>convertido a curvas</strong>, listo para LightBurn o Inkscape sin depender de tener la fuente instalada. Gratis, sin registro y todo corre en tu navegador.</p>
 <div class="grid">
 <section class="card" aria-label="Controles">
-<label for="name">Nombre o palabra</label>
+<label id="lblMode">Modo</label>
+<div class="modes" role="group" aria-label="Modo">
+<button type="button" id="modeSingle" class="active">Un nombre</button>
+<button type="button" id="modeList">Lista de nombres</button>
+</div>
+<div id="singleBox">
+<label for="name" id="lblName">Nombre o palabra</label>
 <input id="name" value="Valentina" maxlength="24" autocomplete="off">
+</div>
+<div id="listBox" hidden>
+<label for="names" id="lblNames">Nombres, uno por línea</label>
+<textarea id="names" autocomplete="off">Valentina
+Sofía
+Mateo
+Lucía</textarea>
+</div>
 <div class="row">
-<div><label for="font">Estilo</label>
+<div><label for="font" id="lblFont">Estilo</label>
 <select id="font">
-<option value="'Great Vibes',cursive" data-name="Great Vibes">Great Vibes — cursiva de boda</option>
-<option value="'Pacifico',cursive" data-name="Pacifico">Pacifico — retro redonda</option>
-<option value="'Dancing Script',cursive" data-name="Dancing Script">Dancing Script — manuscrita</option>
-<option value="'Satisfy',cursive" data-name="Satisfy">Satisfy — cursiva suave</option>
+<option value="'Great Vibes',cursive" data-name="Great Vibes" data-ttf="https://fonts.gstatic.com/s/greatvibes/v21/RWmMoKWR9v4ksMfaWd_JN-XC.ttf">Great Vibes — cursiva de boda</option>
+<option value="'Pacifico',cursive" data-name="Pacifico" data-ttf="https://fonts.gstatic.com/s/pacifico/v23/FwZY7-Qmy14u9lezJ96A.ttf">Pacifico — retro redonda</option>
+<option value="'Dancing Script',cursive" data-name="Dancing Script" data-ttf="https://fonts.gstatic.com/s/dancingscript/v29/If2cXTr6YS-zF4S-kcSWSVi_sxjsohD9F50Ruu7B7y0HTQ.ttf">Dancing Script — manuscrita</option>
+<option value="'Satisfy',cursive" data-name="Satisfy" data-ttf="https://fonts.gstatic.com/s/satisfy/v22/rP2Hp2yn6lkG50LoOZQ.ttf">Satisfy — cursiva suave</option>
 <option value="'Segoe Script','Brush Script MT',cursive" data-name="Segoe Script">Cursiva elegante (sistema)</option>
 <option value="'Comic Sans MS','Chalkboard SE',cursive" data-name="Comic Sans MS">Redonda amigable</option>
 <option value="Georgia,'Times New Roman',serif" data-name="Georgia">Serif clásica</option>
 <option value="'Arial Black',Arial,sans-serif" data-name="Arial Black">Gruesa moderna</option>
 <option value="'Courier New',monospace" data-name="Courier New">Monoespaciada</option>
 </select></div>
-<div><label for="height">Alto de letra (mm)</label>
+<div><label for="height" id="lblHeight">Alto de letra (mm)</label>
 <input id="height" type="number" value="110" min="20" max="400" step="5"></div>
 </div>
-<label>Tamaños comunes</label>
+<label id="lblPresets">Tamaños comunes</label>
 <div class="presets" role="group" aria-label="Tamaños comunes">
 <button type="button" data-height="110" class="active">Esfera · 110 mm</button>
 <button type="button" data-height="150">Letrero · 150 mm</button>
 <button type="button" data-height="200">Nombre grande · 200 mm</button>
 </div>
 <div class="row">
-<div><label for="material">Material</label>
+<div><label for="material" id="lblMaterial">Material</label>
 <select id="material">
 <option value="MDF 3 mm">MDF 3 mm</option><option value="MDF 6 mm">MDF 6 mm</option>
 <option value="Acrílico 3 mm">Acrílico 3 mm</option><option value="Madera 5 mm">Madera 5 mm</option>
 </select></div>
-<div><label for="price">Precio base por pieza ($)</label>
+<div><label for="price" id="lblPrice">Precio base por pieza ($)</label>
 <input id="price" type="number" value="15" min="0" step="1"></div>
 </div>
-<label for="qty">Cantidad de piezas</label>
+<div id="qtyBox">
+<label for="qty" id="lblQty">Cantidad de piezas</label>
 <input id="qty" type="number" value="1" min="1" max="999" step="1">
-<label for="phone">WhatsApp del taller (opcional, con lada)</label>
+</div>
+<label for="phone" id="lblPhone">WhatsApp del taller (opcional, con lada)</label>
 <input id="phone" inputmode="tel" placeholder="521234567890" autocomplete="off">
-<button class="primary" id="download">Descargar SVG</button>
+<div class="row">
+<div><label class="check"><input type="checkbox" id="hole"> <span id="lblHole">Agujero para colgar</span></label>
+<label for="holeD" id="lblHoleD">Diámetro del agujero (mm)</label>
+<input id="holeD" type="number" value="6" min="2" max="30" step="1"></div>
+<div><label class="check"><input type="checkbox" id="base"> <span id="lblBase">Base / línea de unión bajo el nombre</span></label>
+<p class="note" id="holeNote">El agujero va centrado arriba del nombre, con una pestaña circular para colgarlo. La base une las letras por abajo, ideal para letreros de mesa.</p></div>
+</div>
+<button class="primary" id="download">Descargar SVG a curvas</button>
+<button class="ghost" id="downloadDxf">Descargar DXF</button>
 <a class="btn ghost" id="wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+<p id="status" role="status" aria-live="polite"></p>
 <div class="share">
-<label>Comparte esta herramienta con otro taller</label>
+<label id="lblShare">Comparte esta herramienta con otro taller</label>
 <button type="button" class="ghost" id="copyLink">Copiar enlace</button>
 <a class="btn ghost" id="shareWa" target="_blank" rel="noopener">Compartir por WhatsApp</a>
 <a class="btn ghost" id="shareFb" target="_blank" rel="noopener">Compartir en Facebook</a>
 </div>
-<p class="note">El SVG lleva el texto como texto: en LightBurn o Inkscape conviértelo a curvas/trazados antes de cortar, y verifica que la fuente exista en esa computadora.</p>
+<p class="note">Con las 4 fuentes cursivas de Google Fonts el SVG se descarga convertido a curvas (trazados), sin necesitar la fuente en la computadora de corte. Con fuentes del sistema, o si la conversión falla por red, se descarga el SVG como texto y se te avisa aquí.</p>
 </section>
 <section class="card" aria-label="Vista previa">
-<div class="preview"><div id="namePreview">Valentina</div></div>
+<div class="preview" id="previewBox"><div id="namePreview">Valentina</div></div>
 <div class="stats">
-<div class="stat"><b id="w">–</b><span>ancho aprox. mm</span></div>
+<div class="stat"><b id="w">–</b><span id="wLabel">ancho aprox. mm</span></div>
 <div class="stat"><b id="h">–</b><span>alto mm</span></div>
 <div class="stat"><b id="p">–</b><span id="pLabel">precio total estimado</span></div>
 </div>
-<p class="note">El ancho se estima midiendo la fuente en tu navegador; el tamaño final depende de la fuente instalada al convertir a curvas. El precio es una estimación editable, no una cotización.</p>
+<p class="note">El ancho se estima midiendo la fuente en tu navegador; en el SVG a curvas el alto es exacto y el ancho sale de la fuente real. En modo lista, todos los nombres van en un solo SVG acomodados en filas sin traslaparse, en una hoja de hasta 600 mm de ancho. El precio es una estimación editable, no una cotización.</p>
 </section>
 </div>
+<section class="card" style="margin-top:16px" aria-label="Vectorizador">
+<h2 id="vecTitle" style="margin-top:0">Vectorizar imagen a SVG para corte láser</h2>
+<p class="note" id="vecIntro">Convierte un logo o silueta en trazados de corte. Todo ocurre en tu navegador: la imagen no se sube a ningún servidor. Funciona bien con alto contraste y fondo blanco; las fotos complejas no vectorizan bien.</p>
+<div class="steps">
+<div class="step"><b>1.</b> <span id="vecS1">Sube tu imagen</span><br><input type="file" id="vecFile" accept="image/*" style="margin-top:10px"></div>
+<div class="step"><b>2.</b> <span id="vecS2">Ajusta el umbral</span><br><label for="vecThreshold" id="lblThreshold">Umbral blanco/negro</label><input type="range" id="vecThreshold" min="10" max="245" value="140"><label class="check"><input type="checkbox" id="vecInvert"> <span id="lblInvert">Invertir</span></label><label for="vecMinBlob" id="lblMinBlob">Quitar manchas menores de (px)</label><input type="number" id="vecMinBlob" value="30" min="0" max="5000" step="10"></div>
+<div class="step"><b>3.</b> <span id="vecS3">Tamaño en mm</span><br><label for="vecWidth" id="lblVecWidth">Ancho final (mm)</label><input type="number" id="vecWidth" value="150" min="20" max="600" step="5"><p class="note" id="vecSize">Sin imagen todavía.</p></div>
+<div class="step"><b>4.</b> <span id="vecS4">Descarga</span><br><button class="primary" id="vecDownloadSvg" disabled>SVG</button><button class="ghost" id="vecDownloadDxf" disabled>DXF</button><p class="note" id="vecStatus" role="status" aria-live="polite"></p></div>
+</div>
+<div style="margin-top:14px;text-align:center"><canvas id="vecCanvas" width="480" height="300"></canvas></div>
+<p class="note" id="vecTips">Consejos: usa logos o siluetas con fondo blanco y bordes definidos. Sube el umbral si se pierde detalle claro; bájalo si aparece ruido del fondo. El trazado sigue el contorno de los píxeles, así que imágenes grandes dan curvas más suaves.</p>
+</section>
 <footer>Hecho por <a href="https://github.com/NemelesUrek" style="color:var(--accent2)">NemelesUrek</a> · Impresión 3D y corte láser en Jilotepec, México · MIT<br>¿Te sirvió? Apóyame con una ⭐ <a href="https://github.com/NemelesUrek/generador-nombres-laser" style="color:var(--accent2)">estrella en GitHub</a> y sigue nuestra página de Facebook <a href="https://www.facebook.com/3Dx77print" style="color:var(--accent2)">3Dx77</a>.</footer>
 </main>
 <canvas id="measure" hidden></canvas>
 <script>
 const $=id=>document.getElementById(id);
-const els={name:$('name'),font:$('font'),height:$('height'),material:$('material'),price:$('price'),qty:$('qty'),phone:$('phone')};
+const els={name:$('name'),names:$('names'),font:$('font'),height:$('height'),material:$('material'),price:$('price'),qty:$('qty'),phone:$('phone')};
 const DEMO='https://nemelesurek.github.io/generador-nombres-laser/';
+let mode='single';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function fontOpt(){return els.font.selectedOptions&&els.font.selectedOptions[0];}
+function listNames(){return els.names.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,200);}
+function widthMm(text,heightMm){
+  const fontPx=200,ctx=$('measure').getContext('2d');
+  if(ctx){ctx.font=fontPx+'px '+els.font.value;return Math.max(10,Math.round(ctx.measureText(text).width/fontPx*heightMm*0.72));}
+  return Math.max(10,Math.round(text.length*heightMm*0.45));
+}
 function metrics(){
-  const text=(els.name.value||'Nombre').trim()||'Nombre';
   const heightMm=Math.min(400,Math.max(20,Number(els.height.value)||110));
-  const fontPx=200, ctx=$('measure').getContext('2d');
-  let widthMm;
-  if(ctx){ctx.font=fontPx+'px '+els.font.value;widthMm=Math.round(ctx.measureText(text).width/fontPx*heightMm*0.72);}
-  else{widthMm=Math.round(text.length*heightMm*0.45);}
   const price=Math.max(0,Number(els.price.value)||0);
-  const qty=Math.min(999,Math.max(1,Math.floor(Number(els.qty.value)||1)));
-  const opt=els.font.selectedOptions&&els.font.selectedOptions[0];
+  const opt=fontOpt();
   const fontName=(opt&&opt.dataset&&opt.dataset.name)||els.font.value;
-  return {text,heightMm,widthMm,price,qty,total:price*qty,fontName,material:els.material.value};
+  const ttf=(opt&&opt.dataset&&opt.dataset.ttf)||'';
+  const hole=$('hole')&&$('hole').checked,holeD=Math.min(30,Math.max(2,Number($('holeD')&&$('holeD').value)||6)),base=$('base')&&$('base').checked;
+  if(mode==='list'){
+    const names=listNames().length?listNames():['Nombre'];
+    return {names,text:names[0],heightMm,price,qty:names.length,total:price*names.length,fontName,ttf,hole,holeD,base,material:els.material.value,widthMm:Math.max.apply(null,names.map(n=>widthMm(n,heightMm)))};
+  }
+  const text=(els.name.value||'Nombre').trim()||'Nombre';
+  const qty=Math.min(999,Math.max(1,Math.floor(Number(els.qty.value)||1)));
+  return {names:[text],text,heightMm,price,qty,total:price*qty,fontName,ttf,hole,holeD,base,material:els.material.value,widthMm:widthMm(text,heightMm)};
 }
 function render(){
-  const m=metrics(), prev=$('namePreview');
-  prev.textContent=m.text; prev.style.fontFamily=els.font.value;
-  prev.style.fontSize=Math.min(120,Math.max(34,420/Math.max(4,m.text.length)))+'px';
-  $('w').textContent=m.widthMm; $('h').textContent=m.heightMm;
+  const m=metrics(),box=$('previewBox');
+  if(mode==='list'){
+    box.innerHTML='<div class="batch">'+m.names.map(n=>'<div style="font-family:'+esc(els.font.value)+';font-size:'+Math.min(34,Math.max(18,300/Math.max(4,n.length)))+'px">'+esc(n)+'</div>').join('')+'</div>';
+  }else{
+    box.innerHTML='<div id="namePreview"></div>';
+    const prev=$('namePreview');prev.textContent=m.text;prev.style.fontFamily=els.font.value;
+    prev.style.fontSize=Math.min(120,Math.max(34,420/Math.max(4,m.text.length)))+'px';
+  }
+  $('w').textContent=m.widthMm;
+  $('wLabel').textContent=mode==='list'?'ancho máx. aprox. mm':'ancho aprox. mm';
+  $('h').textContent=m.heightMm;
   $('p').textContent='$'+m.total.toLocaleString('es-MX');
-  $('pLabel').textContent=m.qty>1?('total estimado · '+m.qty+' piezas'):'precio total estimado';
+  $('pLabel').textContent=mode==='list'?('total del lote · '+m.qty+' nombres'):(m.qty>1?('total estimado · '+m.qty+' piezas'):'precio total estimado');
   document.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('active',Number(b.dataset.height)===m.heightMm));
-  const msg='Hola, quiero cotizar '+m.qty+' pieza(s) del nombre "'+m.text+'" en '+m.material+', fuente '+m.fontName+', '+m.heightMm+' mm de alto (ancho aprox. '+m.widthMm+' mm).';
-  const phone=els.phone.value.replace(/\D/g,'');
-  $('wa').href='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
-  const shareText='Mira esta herramienta gratis para talleres de corte láser: genera nombres en SVG con fuentes cursivas, tamaño real en mm y precio estimado 👉 '+DEMO;
+  const msg=mode==='list'
+    ?'Hola, quiero cotizar '+m.qty+' nombres ('+m.names.join(', ')+') en '+m.material+', fuente '+m.fontName+', '+m.heightMm+' mm de alto.'
+    :'Hola, quiero cotizar '+m.qty+' pieza(s) del nombre "'+m.text+'" en '+m.material+', fuente '+m.fontName+', '+m.heightMm+' mm de alto (ancho aprox. '+m.widthMm+' mm).';
+  $('wa').href='https://wa.me/'+els.phone.value.replace(/\D/g,'')+'?text='+encodeURIComponent(msg);
+  const shareText='Mira esta herramienta gratis para talleres de corte láser: nombres en SVG convertidos a curvas, tamaño real en mm y modo lote 👉 '+DEMO;
   $('shareWa').href='https://wa.me/?text='+encodeURIComponent(shareText);
   $('shareFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(DEMO);
 }
-function buildSvg(){
-  const m=metrics(), pad=10, w=m.widthMm+pad*2, h=m.heightMm+pad*2;
-  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+w+' '+h+'">\n  <!-- '+esc(m.material)+' · fuente: '+esc(m.fontName)+' · alto de letra '+m.heightMm+' mm · convertir texto a curvas antes de cortar -->\n  <text x="'+(w/2)+'" y="'+(h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+m.heightMm+'" fill="none" stroke="#ff0000" stroke-width="0.1">'+esc(m.text)+'</text>\n</svg>\n';
+function layout(items,maxW,gap){
+  // items: [{w,h}] -> posiciones sin traslape en filas, hoja de maxW de ancho
+  let x=gap,y=gap,rowH=0,sheetW=0;const pos=[];
+  items.forEach(it=>{
+    if(x>gap&&x+it.w>maxW-gap){x=gap;y+=rowH+gap;rowH=0;}
+    pos.push({x:x,y:y});x+=it.w+gap;rowH=Math.max(rowH,it.h);sheetW=Math.max(sheetW,x);
+  });
+  return {pos:pos,width:Math.ceil(sheetW),height:Math.ceil(y+rowH+gap)};
 }
-function downloadSvg(){
+function buildTextSvg(){
+  const m=metrics(),gap=10;
+  const items=m.names.map(n=>({n:n,w:widthMm(n,m.heightMm),h:m.heightMm}));
+  const lay=layout(items,600,gap);
+  const extras=items.map((it,i)=>{let e='';const x=lay.pos[i].x,y=lay.pos[i].y;
+    if(m.hole){const cx=x+it.w/2,cy=y-m.holeD*0.9;e+='  <circle cx="'+cx+'" cy="'+cy+'" r="'+(m.holeD*1.5)+'" fill="none" stroke="#ff0000" stroke-width="0.1"/>\n  <circle cx="'+cx+'" cy="'+cy+'" r="'+(m.holeD/2)+'" fill="none" stroke="#ff0000" stroke-width="0.1"/>\n';}
+    if(m.base){e+='  <rect x="'+x+'" y="'+(y+it.h-Math.max(4,it.h*0.08))+'" width="'+it.w+'" height="'+Math.max(4,it.h*0.08)+'" fill="none" stroke="#ff0000" stroke-width="0.1"/>\n';}
+    return e;}).join('');
+  const body=extras+items.map((it,i)=>'  <text x="'+(lay.pos[i].x+it.w/2)+'" y="'+(lay.pos[i].y+it.h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+m.heightMm+'" fill="none" stroke="#ff0000" stroke-width="0.1">'+esc(it.n)+'</text>').join('\n');
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+lay.width+'mm" height="'+lay.height+'mm" viewBox="0 0 '+lay.width+' '+lay.height+'">\n  <!-- '+esc(m.material)+' · fuente: '+esc(m.fontName)+' · alto de letra '+m.heightMm+' mm · TEXTO: convertir a curvas antes de cortar -->\n'+body+'\n</svg>\n';
+}
+let otPromise=null;const fontCache={};
+function loadOpentype(){
+  if(window.opentype)return Promise.resolve(window.opentype);
+  if(!otPromise)otPromise=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js';
+    s.onload=()=>window.opentype?resolve(window.opentype):reject(new Error('opentype no cargó'));
+    s.onerror=()=>reject(new Error('sin red para opentype.js'));
+    document.head.appendChild(s);
+  });
+  return otPromise;
+}
+async function loadFont(url){
+  if(fontCache[url])return fontCache[url];
+  const ot=await loadOpentype();
+  const res=await fetch(url);
+  if(!res.ok)throw new Error('fuente HTTP '+res.status);
+  const font=ot.parse(await res.arrayBuffer());
+  fontCache[url]=font;return font;
+}
+async function buildGeometry(){
   const m=metrics();
+  if(!m.ttf)throw new Error('fuente del sistema sin archivo descargable');
+  const font=await loadFont(m.ttf);
+  const gap=10,tab=m.hole?Math.max(14,m.holeD*2.6):0;
+  const items=m.names.map(n=>{
+    const probe=font.getPath(n,0,0,1000),bb0=probe.getBoundingBox();
+    const scale=m.heightMm/Math.max(1,(bb0.y2-bb0.y1));
+    const path=font.getPath(n,0,0,1000*scale),b=path.getBoundingBox();
+    return {n:n,d:path.toPathData(2),commands:path.commands,bb:b,gw:Math.ceil(b.x2-b.x1),gh:Math.ceil(b.y2-b.y1),
+      w:Math.ceil(b.x2-b.x1),h:Math.ceil(b.y2-b.y1)+tab};
+  });
+  const lay=layout(items,600,gap);
+  items.forEach((it,i)=>{
+    it.dx=lay.pos[i].x-it.bb.x1; it.dy=lay.pos[i].y+tab-it.bb.y1;
+    it.x=lay.pos[i].x; it.y=lay.pos[i].y;
+    it.circles=[]; it.rects=[];
+    if(m.hole){
+      const cx=it.x+it.gw/2,cy=it.y+tab*0.52;
+      it.circles.push({cx:cx,cy:cy,r:tab*0.58});
+      it.circles.push({cx:cx,cy:cy,r:m.holeD/2});
+    }
+    if(m.base){
+      const bh=Math.max(4,it.gh*0.08);
+      it.rects.push({x:it.x,y:it.y+tab+it.gh-bh,w:it.gw,h:bh});
+    }
+  });
+  return {m:m,items:items,lay:lay,tab:tab};
+}
+async function buildPathsSvg(){
+  const g=await buildGeometry(),m=g.m;
+  const body=g.items.map(it=>{
+    let e='  <!-- '+esc(it.n)+' -->\n  <path transform="translate('+it.dx.toFixed(2)+','+it.dy.toFixed(2)+')" d="'+it.d+'" fill="none" stroke="#ff0000" stroke-width="0.1"/>\n';
+    it.circles.forEach(c=>{e+='  <circle cx="'+c.cx.toFixed(2)+'" cy="'+c.cy.toFixed(2)+'" r="'+c.r.toFixed(2)+'" fill="none" stroke="#ff0000" stroke-width="0.1"/>\n';});
+    it.rects.forEach(r=>{e+='  <rect x="'+r.x.toFixed(2)+'" y="'+r.y.toFixed(2)+'" width="'+r.w.toFixed(2)+'" height="'+r.h.toFixed(2)+'" fill="none" stroke="#ff0000" stroke-width="0.1"/>\n';});
+    return e;
+  }).join('');
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+g.lay.width+'mm" height="'+g.lay.height+'mm" viewBox="0 0 '+g.lay.width+' '+g.lay.height+'">\n  <!-- '+esc(m.material)+' · fuente: '+esc(m.fontName)+' · alto de letra '+m.heightMm+' mm · convertido a curvas, listo para cortar -->\n'+body+'</svg>\n';
+}
+function flattenCommands(commands,dx,dy,steps){
+  steps=steps||14;const polys=[];let cur=null,px=0,py=0,sx=0,sy=0;
+  const pt=(x,y)=>[+(x+dx).toFixed(3),+(y+dy).toFixed(3)];
+  commands.forEach(c=>{
+    if(c.type==='M'){if(cur&&cur.length>1)polys.push(cur);cur=[pt(c.x,c.y)];px=sx=c.x;py=sy=c.y;}
+    else if(c.type==='L'){cur.push(pt(c.x,c.y));px=c.x;py=c.y;}
+    else if(c.type==='C'){for(let i=1;i<=steps;i++){const t=i/steps,u=1-t;
+      cur.push(pt(u*u*u*px+3*u*u*t*c.x1+3*u*t*t*c.x2+t*t*t*c.x, u*u*u*py+3*u*u*t*c.y1+3*u*t*t*c.y2+t*t*t*c.y));}px=c.x;py=c.y;}
+    else if(c.type==='Q'){for(let i=1;i<=steps;i++){const t=i/steps,u=1-t;
+      cur.push(pt(u*u*px+2*u*t*c.x1+t*t*c.x, u*u*py+2*u*t*c.y1+t*t*c.y));}px=c.x;py=c.y;}
+    else if(c.type==='Z'){if(cur){cur.push(pt(sx,sy));polys.push(cur);cur=null;}}
+  });
+  if(cur&&cur.length>1)polys.push(cur);
+  return polys;
+}
+function dxfFromGeometry(polys,circles,heightMm){
+  // DXF R2000 ASCII, unidades mm ($INSUNITS=4). Y se invierte: DXF crece hacia arriba.
+  const f=n=>(+n).toFixed(3);
+  let handle=0x100;
+  let out='0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n';
+  polys.forEach(poly=>{
+    if(poly.length<2)return;
+    out+='0\nLWPOLYLINE\n5\n'+(handle++).toString(16).toUpperCase()+'\n330\n0\n100\nAcDbEntity\n8\nCORTE\n100\nAcDbPolyline\n90\n'+poly.length+'\n70\n1\n';
+    poly.forEach(pt=>{out+='10\n'+f(pt[0])+'\n20\n'+f(heightMm-pt[1])+'\n';});
+  });
+  (circles||[]).forEach(c=>{
+    out+='0\nCIRCLE\n5\n'+(handle++).toString(16).toUpperCase()+'\n330\n0\n100\nAcDbEntity\n8\nCORTE\n100\nAcDbCircle\n10\n'+f(c.cx)+'\n20\n'+f(heightMm-c.cy)+'\n30\n0.0\n40\n'+f(c.r)+'\n';
+  });
+  return out+'0\nENDSEC\n0\nEOF\n';
+}
+async function buildDxf(){
+  const g=await buildGeometry();let polys=[],circles=[];
+  g.items.forEach(it=>{
+    polys=polys.concat(flattenCommands(it.commands,it.dx,it.dy));
+    circles=circles.concat(it.circles);
+    it.rects.forEach(r=>polys.push([[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h],[r.x,r.y]]));
+  });
+  return dxfFromGeometry(polys,circles,g.lay.height);
+}
+function save(svg,filename){
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([buildSvg()],{type:'image/svg+xml'}));
-  a.download=m.text.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi,'-')+'-laser.svg';
-  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  a.href=URL.createObjectURL(new Blob([svg],{type:filename.endsWith('.dxf')?'application/dxf':'image/svg+xml'}));
+  a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function setStatus(text,cls){const s=$('status');s.textContent=text;s.className=cls||'';}
+async function downloadSvg(){
+  const m=metrics(),btn=$('download');
+  const base=mode==='list'?'nombres-lote':m.text.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi,'-');
+  btn.disabled=true;setStatus('Convirtiendo a curvas…','');
+  try{
+    const svg=await buildPathsSvg();
+    save(svg,base+'-curvas-laser.svg');
+    setStatus('Listo: SVG convertido a curvas, sin depender de la fuente.','ok');
+  }catch(e){
+    save(buildTextSvg(),base+'-texto-laser.svg');
+    setStatus('No se pudo convertir a curvas ('+e.message+'). Se descargó el SVG como texto: conviértelo a curvas en tu software de corte.','warn');
+  }finally{btn.disabled=false;}
+}
+function setMode(next){
+  mode=next;
+  $('modeSingle').classList.toggle('active',mode==='single');
+  $('modeList').classList.toggle('active',mode==='list');
+  $('singleBox').hidden=mode!=='single';
+  $('listBox').hidden=mode!=='list';
+  $('qtyBox').hidden=mode==='list';
+  render();
 }
 Object.values(els).forEach(el=>el.addEventListener('input',render));
 document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{els.height.value=b.dataset.height;render();}));
+$('modeSingle').addEventListener('click',()=>setMode('single'));
+$('modeList').addEventListener('click',()=>setMode('list'));
 $('copyLink').addEventListener('click',async()=>{
   const btn=$('copyLink');
   try{await navigator.clipboard.writeText(DEMO);btn.textContent='¡Enlace copiado!';}
@@ -153,6 +364,191 @@ $('copyLink').addEventListener('click',async()=>{
   setTimeout(()=>{btn.textContent='Copiar enlace';},2500);
 });
 $('download').addEventListener('click',downloadSvg);
+$('downloadDxf').addEventListener('click',async()=>{
+  const m=metrics(),btn=$('downloadDxf');
+  const base=mode==='list'?'nombres-lote':m.text.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi,'-');
+  btn.disabled=true;setStatus(t('converting'),'');
+  try{save(await buildDxf(),base+'-curvas-laser.dxf');setStatus(t('dxfOk'),'ok');}
+  catch(e){setStatus(t('dxfFail')+' ('+e.message+')','warn');}
+  finally{btn.disabled=false;}
+});
+['hole','holeD','base'].forEach(id=>$(id).addEventListener('input',render));
+
+// ---------- i18n ES/EN ----------
+let lang='es';
+const I18N={
+es:{badge:'Nuevo: SVG a curvas + DXF + vectorizador',title:'Generador de nombres para corte láser',
+subtitle:'Escribe un nombre o pega una lista completa, elige estilo y tamaño real, y descarga el SVG o DXF <strong>convertido a curvas</strong>, listo para LightBurn o Inkscape sin depender de tener la fuente instalada. Gratis, sin registro y todo corre en tu navegador.',
+lblMode:'Modo',modeSingle:'Un nombre',modeList:'Lista de nombres',lblName:'Nombre o palabra',lblNames:'Nombres, uno por línea',
+lblFont:'Estilo',lblHeight:'Alto de letra (mm)',lblPresets:'Tamaños comunes',lblMaterial:'Material',lblPrice:'Precio base por pieza ($)',
+lblQty:'Cantidad de piezas',lblPhone:'WhatsApp del taller (opcional, con lada)',download:'Descargar SVG a curvas',downloadDxf:'Descargar DXF',
+wa:'Pedir por WhatsApp',lblShare:'Comparte esta herramienta con otro taller',copyLink:'Copiar enlace',shareWa:'Compartir por WhatsApp',shareFb:'Compartir en Facebook',
+lblHole:'Agujero para colgar',lblHoleD:'Diámetro del agujero (mm)',lblBase:'Base / línea de unión bajo el nombre',
+holeNote:'El agujero va centrado arriba del nombre, con una pestaña circular para colgarlo. La base une las letras por abajo, ideal para letreros de mesa.',
+converting:'Convirtiendo a curvas…',dxfOk:'Listo: DXF en mm con los trazados a curvas.',dxfFail:'No se pudo generar el DXF',
+vecTitle:'Vectorizar imagen a SVG para corte láser',
+vecIntro:'Convierte un logo o silueta en trazados de corte. Todo ocurre en tu navegador: la imagen no se sube a ningún servidor. Funciona bien con alto contraste y fondo blanco; las fotos complejas no vectorizan bien.',
+vecS1:'Sube tu imagen',vecS2:'Ajusta el umbral',vecS3:'Tamaño en mm',vecS4:'Descarga',lblThreshold:'Umbral blanco/negro',lblInvert:'Invertir',
+lblMinBlob:'Quitar manchas menores de (px)',lblVecWidth:'Ancho final (mm)',vecNone:'Sin imagen todavía.',
+vecTips:'Consejos: usa logos o siluetas con fondo blanco y bordes definidos. Sube el umbral si se pierde detalle claro; bájalo si aparece ruido del fondo. El trazado sigue el contorno de los píxeles, así que imágenes grandes dan curvas más suaves.'},
+en:{badge:'New: outlined SVG + DXF + image vectorizer',title:'Laser-cut name generator',
+subtitle:'Type a name or paste a whole list, pick a style and real size, and download an SVG or DXF <strong>converted to outlines</strong>, ready for LightBurn or Inkscape without needing the font installed. Free, no sign-up, everything runs in your browser.',
+lblMode:'Mode',modeSingle:'Single name',modeList:'List of names',lblName:'Name or word',lblNames:'Names, one per line',
+lblFont:'Style',lblHeight:'Letter height (mm)',lblPresets:'Common sizes',lblMaterial:'Material',lblPrice:'Base price per piece ($)',
+lblQty:'Quantity',lblPhone:'Workshop WhatsApp (optional, with country code)',download:'Download outlined SVG',downloadDxf:'Download DXF',
+wa:'Order via WhatsApp',lblShare:'Share this tool with another workshop',copyLink:'Copy link',shareWa:'Share via WhatsApp',shareFb:'Share on Facebook',
+lblHole:'Hanging hole',lblHoleD:'Hole diameter (mm)',lblBase:'Base / joining line under the name',
+holeNote:'The hole sits centered above the name on a round tab for hanging. The base joins the letters at the bottom, great for table signs.',
+converting:'Converting to outlines…',dxfOk:'Done: DXF in mm with outlined paths.',dxfFail:'Could not generate the DXF',
+vecTitle:'Vectorize an image to SVG for laser cutting',
+vecIntro:'Turn a logo or silhouette into cut paths. Everything happens in your browser: the image is never uploaded. Works best with high contrast and a white background; complex photos do not vectorize well.',
+vecS1:'Upload your image',vecS2:'Adjust the threshold',vecS3:'Size in mm',vecS4:'Download',lblThreshold:'Black/white threshold',lblInvert:'Invert',
+lblMinBlob:'Remove specks smaller than (px)',lblVecWidth:'Final width (mm)',vecNone:'No image yet.',
+vecTips:'Tips: use logos or silhouettes with a white background and sharp edges. Raise the threshold if light detail is lost; lower it if background noise appears. Tracing follows pixel contours, so larger images give smoother curves.'}};
+function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.es[k]||k;}
+function applyLang(next){
+  lang=next;document.documentElement.lang=next;
+  $('langEs').classList.toggle('active',next==='es');
+  $('langEn').classList.toggle('active',next==='en');
+  ['badge','title','lblMode','modeSingle','modeList','lblName','lblNames','lblFont','lblHeight','lblPresets','lblMaterial','lblPrice','lblQty','lblPhone','download','downloadDxf','wa','lblShare','copyLink','shareWa','shareFb','lblHole','lblHoleD','lblBase','holeNote','vecTitle','vecIntro','vecS1','vecS2','vecS3','vecS4','lblThreshold','lblInvert','lblMinBlob','lblVecWidth','vecTips'].forEach(id=>{const el=$(id);if(el)el.textContent=t(id);});
+  $('subtitle').innerHTML=t('subtitle');
+  if(!vecState) $('vecSize').textContent=t('vecNone');
+  render();
+}
+$('langEs').addEventListener('click',()=>applyLang('es'));
+$('langEn').addEventListener('click',()=>applyLang('en'));
+
+// ---------- Vectorizador de imagen ----------
+let vecState=null; // {binary,w,h,polys}
+function binarize(data,w,h,threshold,invert){
+  const bin=new Uint8Array(w*h);
+  for(let i=0;i<w*h;i++){
+    const r=data[i*4],g=data[i*4+1],b=data[i*4+2],a=data[i*4+3];
+    const lum=a<128?255:(0.299*r+0.587*g+0.114*b);
+    let fg=lum<threshold?1:0;
+    if(invert)fg=fg?0:1;
+    bin[i]=fg;
+  }
+  return bin;
+}
+function removeSmallBlobs(bin,w,h,minSize){
+  if(!minSize||minSize<=1)return bin;
+  const seen=new Uint8Array(w*h),out=Uint8Array.from(bin);
+  for(let i=0;i<w*h;i++){
+    if(!bin[i]||seen[i])continue;
+    const stack=[i],comp=[];seen[i]=1;
+    while(stack.length){
+      const j=stack.pop();comp.push(j);
+      const x=j%w,y=(j/w)|0;
+      [[x+1,y],[x-1,y],[x,y+1],[x,y-1]].forEach(([nx,ny])=>{
+        if(nx<0||ny<0||nx>=w||ny>=h)return;
+        const k=ny*w+nx;
+        if(bin[k]&&!seen[k]){seen[k]=1;stack.push(k);}
+      });
+    }
+    if(comp.length<minSize)comp.forEach(j=>{out[j]=0;});
+  }
+  return out;
+}
+function traceContours(bin,w,h){
+  // Aristas entre píxel lleno y vacío, unidas en lazos cerrados (contorno exacto).
+  const edges=new Map(); // "x,y" -> lista de [x2,y2]
+  const add=(x1,y1,x2,y2)=>{
+    const k=x1+','+y1;
+    if(!edges.has(k))edges.set(k,[]);
+    edges.get(k).push([x2,y2]);
+  };
+  const filled=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&bin[y*w+x]===1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(!filled(x,y))continue;
+    if(!filled(x,y-1))add(x,y,x+1,y);       // arriba
+    if(!filled(x+1,y))add(x+1,y,x+1,y+1);   // derecha
+    if(!filled(x,y+1))add(x+1,y+1,x,y+1);   // abajo
+    if(!filled(x-1,y))add(x,y+1,x,y);       // izquierda
+  }
+  const polys=[];
+  edges.forEach((list,start)=>{
+    while(list.length){
+      const [sx,sy]=start.split(',').map(Number);
+      const poly=[[sx,sy]];let cx=sx,cy=sy,guard=0;
+      while(guard++<1000000){
+        const outs=edges.get(cx+','+cy);
+        if(!outs||!outs.length)break;
+        const [nx,ny]=outs.pop();
+        poly.push([nx,ny]);cx=nx;cy=ny;
+        if(cx===sx&&cy===sy)break;
+      }
+      if(poly.length>3)polys.push(simplifyCollinear(poly));
+    }
+  });
+  return polys;
+}
+function simplifyCollinear(poly){
+  if(poly.length<4)return poly;
+  const out=[poly[0]];
+  for(let i=1;i<poly.length-1;i++){
+    const [x0,y0]=out[out.length-1],[x1,y1]=poly[i],[x2,y2]=poly[i+1];
+    if((x1-x0)*(y2-y1)!==(y1-y0)*(x2-x1))out.push(poly[i]);
+  }
+  out.push(poly[poly.length-1]);
+  return out;
+}
+function vectorGeometry(){
+  if(!vecState)return null;
+  const widthMm=Math.min(600,Math.max(20,Number($('vecWidth').value)||150));
+  const scale=widthMm/vecState.w;
+  const heightMm=+(vecState.h*scale).toFixed(2);
+  const polys=vecState.polys.map(poly=>poly.map(([x,y])=>[+(x*scale).toFixed(3),+(y*scale).toFixed(3)]));
+  return {polys:polys,widthMm:widthMm,heightMm:heightMm};
+}
+function buildVectorSvg(){
+  const g=vectorGeometry();if(!g)return '';
+  const body=g.polys.map(poly=>'  <path d="M'+poly.map(pt=>pt[0]+' '+pt[1]).join(' L')+' Z" fill="none" stroke="#ff0000" stroke-width="0.1"/>').join('\n');
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+g.widthMm+'mm" height="'+g.heightMm+'mm" viewBox="0 0 '+g.widthMm+' '+g.heightMm+'">\n  <!-- vectorizado local · ancho '+g.widthMm+' mm · trazo rojo = corte -->\n'+body+'\n</svg>\n';
+}
+function buildVectorDxf(){
+  const g=vectorGeometry();if(!g)return '';
+  return dxfFromGeometry(g.polys,[],g.heightMm);
+}
+function vecProcess(){
+  const img=vecState&&vecState.img;
+  if(!img)return;
+  const maxSide=900,scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+  const w=Math.max(2,Math.round(img.naturalWidth*scale)),h=Math.max(2,Math.round(img.naturalHeight*scale));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+  const data=ctx.getImageData(0,0,w,h).data;
+  let bin=binarize(data,w,h,Number($('vecThreshold').value)||140,$('vecInvert').checked);
+  bin=removeSmallBlobs(bin,w,h,Number($('vecMinBlob').value)||0);
+  const polys=traceContours(bin,w,h);
+  vecState={img:img,binary:bin,w:w,h:h,polys:polys};
+  const out=$('vecCanvas');out.width=w;out.height=h;
+  const octx=out.getContext('2d'),imgData=octx.createImageData(w,h);
+  for(let i=0;i<w*h;i++){
+    const v=bin[i]?30:255;
+    imgData.data[i*4]=v;imgData.data[i*4+1]=v;imgData.data[i*4+2]=v;imgData.data[i*4+3]=255;
+  }
+  octx.putImageData(imgData,0,0);
+  const g=vectorGeometry();
+  $('vecSize').textContent=g.widthMm+' × '+g.heightMm+' mm · '+polys.length+(lang==='en'?' closed paths':' trazados cerrados');
+  $('vecDownloadSvg').disabled=!polys.length;
+  $('vecDownloadDxf').disabled=!polys.length;
+  $('vecStatus').textContent=polys.length?(lang==='en'?'Ready to download.':'Listo para descargar.'):(lang==='en'?'No shapes found: adjust the threshold.':'No se encontraron formas: ajusta el umbral.');
+}
+$('vecFile').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  const img=new Image();
+  img.onload=()=>{vecState={img:img};vecProcess();};
+  img.onerror=()=>{$('vecStatus').textContent=lang==='en'?'Could not read that image.':'No se pudo leer esa imagen.';};
+  img.src=URL.createObjectURL(file);
+});
+['vecThreshold','vecInvert','vecMinBlob','vecWidth'].forEach(id=>$(id).addEventListener('input',()=>{if(vecState&&vecState.img)vecProcess();}));
+$('vecDownloadSvg').addEventListener('click',()=>save(buildVectorSvg(),'imagen-vectorizada-laser.svg'));
+$('vecDownloadDxf').addEventListener('click',()=>save(buildVectorDxf(),'imagen-vectorizada-laser.dxf'));
+
+window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;}};
 render();
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(render);}
 </script>
