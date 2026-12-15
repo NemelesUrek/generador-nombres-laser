@@ -192,10 +192,14 @@ Lucía</textarea>
 <button type="button" data-template="esfera" id="tplEsfera"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7"/><path d="M12 7V4M9 4h6"/></svg>Esfera navideña</button>
 <button type="button" data-template="letrero" id="tplLetrero"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h10"/></svg>Letrero</button>
 <button type="button" data-template="monograma" id="tplMonograma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 16V8l6 8V8"/></svg>Monograma</button>
+<button type="button" data-template="split" id="tplSplit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M9 17V7l6 10V7"/></svg>Monograma partido</button>
 </div>
 <div class="row"><div><label for="templateSize" id="lblTemplateSize">Tamaño de plantilla (mm)</label>
 <input id="templateSize" type="number" value="100" min="40" max="900" step="5"></div>
-<div><p class="note" id="templateNote">Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. El nombre se ajusta solo para caber.</p></div></div>
+<div><label for="arcRange" id="lblArc">Texto en arco (curvatura °, 0 = recto)</label>
+<div class="pair"><input type="range" id="arcRange" min="-120" max="120" step="5" value="0" aria-label="Curvatura en arco"><input type="number" id="arcNum" min="-120" max="120" step="5" value="0"></div>
+<p class="note" id="arcNote">Positivo = arco hacia arriba, negativo = hacia abajo. Ideal para esferas, letreros redondos y cake toppers.</p></div>
+<div><p class="note" id="templateNote">Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. Partido: inicial grande con franja y el nombre en la franja. El nombre se ajusta solo para caber.</p></div></div>
 <div id="shapeBox">
 <label for="shapeFile" id="lblShapeFile">O sube tu modelo SVG (forma/marco de las letras, local)</label>
 <input type="file" id="shapeFile" accept=".svg,image/svg+xml">
@@ -209,6 +213,8 @@ Lucía</textarea>
 <label id="lblShapeOffset">Desplazamiento del nombre X / Y (mm)</label>
 <div class="pair"><input type="range" id="shapeOffXRange" min="-200" max="200" step="1" value="0" aria-label="Desplazamiento X"><input type="number" id="shapeOffX" min="-200" max="200" step="1" value="0"></div>
 <div class="pair"><input type="range" id="shapeOffYRange" min="-200" max="200" step="1" value="0" aria-label="Desplazamiento Y"><input type="number" id="shapeOffY" min="-200" max="200" step="1" value="0"></div>
+<label class="check"><input type="checkbox" id="shapeBridges"> <span id="lblShapeBridges">SVG Doctor: puentes para islas internas del modelo</span></label>
+<p class="note" id="shapeDoctor" role="status" aria-live="polite"></p>
 <button type="button" class="ghost" id="shapeRemove" hidden>Quitar modelo</button></div>
 </div>
 </div>
@@ -309,6 +315,7 @@ Lucía</textarea>
 <button class="ghost" id="downloadDxf">Descargar DXF</button>
 <button class="ghost" id="downloadPng">PNG 300 dpi</button>
 <button class="ghost" id="downloadPdf">PDF en mm</button>
+<button class="ghost" id="downloadLbrn2">Proyecto LightBurn .lbrn2</button>
 <a class="btn ghost" id="wa" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
 <p id="status" role="status" aria-live="polite"></p>
 <div class="share">
@@ -392,12 +399,14 @@ Lucía</textarea>
 <label class="check"><input type="checkbox" id="vecBridges"> <span id="lblBridges">Puentes stencil para centros flotantes</span></label>
 <label for="vecBridgeW" id="lblBridgeW">Ancho del puente (mm)</label>
 <div class="pair"><input type="range" id="vecBridgeW" min="0.5" max="5" step="0.1" value="2" aria-label="Puente"><input type="number" id="vecBridgeWNum" min="0.5" max="5" step="0.1" value="2"></div>
+<label class="check"><input type="checkbox" id="vecCenterline"> <span id="lblCenterline">Línea central (esqueleto) para grabado fino</span></label>
+<p class="note" id="centerlineNote">En vez del contorno, traza el centro del trazo: ideal para grabar firmas, dibujos y texto fino en una sola pasada. No sirve para cortar piezas.</p>
 <p class="note" id="bridgeNote">Une centros encerrados (centro de la O, a, e) con el resto de la pieza para que no se caigan al cortar. Mínimo útil ~1.5 mm en madera/acrílico.</p>
 </div>
 <div class="step"><b>4.</b> <span id="vecS4">Descarga</span><br>
 <label for="flatTol" id="lblFlatTol">Tolerancia de aplanado Bézier (mm)</label>
 <div class="pair"><input type="range" id="flatTol" min="0.01" max="1" step="0.01" value="0.1" aria-label="Tolerancia"><input type="number" id="flatTolNum" min="0.01" max="1" step="0.01" value="0.1"></div>
-<p class="note" id="flatTolNote">Menor = curvas del nombre más fieles y archivo más pesado. 0.1 mm es buen equilibrio.</p><button class="primary" id="vecDownloadSvg" disabled>SVG</button><button class="ghost" id="vecDownloadDxf" disabled>DXF</button><p class="note" id="vecStatus" role="status" aria-live="polite"></p></div>
+<p class="note" id="flatTolNote">Menor = curvas del nombre más fieles y archivo más pesado. 0.1 mm es buen equilibrio.</p><button class="primary" id="vecDownloadSvg" disabled>SVG</button><button class="ghost" id="vecDownloadDxf" disabled>DXF</button><button class="ghost" id="vecDownloadLbrn2" disabled>.lbrn2</button><p class="note" id="vecStatus" role="status" aria-live="polite"></p></div>
 </div>
 <div style="margin-top:14px;text-align:center"><canvas id="vecCanvas" width="480" height="300"></canvas></div>
 <p class="note" id="vecTips">Consejos: usa logos o siluetas con fondo blanco y bordes definidos. Sube el umbral si se pierde detalle claro; bájalo si aparece ruido del fondo. El trazado sigue el contorno de los píxeles, así que imágenes grandes dan curvas más suaves.</p>
@@ -468,14 +477,16 @@ function metrics(){
   const shapeCenter=!($('shapeCenter'))||$('shapeCenter').checked;
   const shapeOffX=Math.min(200,Math.max(-200,Number($('shapeOffX')&&$('shapeOffX').value)||0));
   const shapeOffY=Math.min(200,Math.max(-200,Number($('shapeOffY')&&$('shapeOffY').value)||0));
+  const arc=Math.min(120,Math.max(-120,Number($('arcNum')&&$('arcNum').value)||0));
+  const shapeBridges=!!($('shapeBridges')&&$('shapeBridges').checked);
   const shape=customShape?{name:customShape.name,size:shapeSize,layer:shapeLayer,center:shapeCenter,offX:shapeOffX,offY:shapeOffY,aspect:customShape.aspect,h:Math.round(shapeSize*customShape.aspect*100)/100}:null;
   if(mode==='list'){
     const names=listNames().length?listNames():['Nombre'];
-    return {names,text:names[0],heightMm,price,qty:names.length,total:price*names.length,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,shape,material:els.material.value,widthMm:shape?shape.size:(template==='letrero'?templateSize:(template!=='none'?templateSize:Math.max.apply(null,names.map(n=>widthMm(n,heightMm)))))};
+    return {names,text:names[0],heightMm,price,qty:names.length,total:price*names.length,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,shape,arc,shapeBridges,material:els.material.value,widthMm:shape?shape.size:(template==='letrero'?templateSize:(template!=='none'?templateSize:Math.max.apply(null,names.map(n=>widthMm(n,heightMm)))))};
   }
   const text=(els.name.value||'Nombre').trim()||'Nombre';
   const qty=Math.min(999,Math.max(1,Math.floor(Number(els.qty.value)||1)));
-  return {names:[text],text,heightMm,price,qty,total:price*qty,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,shape,material:els.material.value,widthMm:shape?shape.size:(template!=='none'?templateSize:widthMm(text,heightMm))};
+  return {names:[text],text,heightMm,price,qty,total:price*qty,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,shape,arc,shapeBridges,material:els.material.value,widthMm:shape?shape.size:(template!=='none'?templateSize:widthMm(text,heightMm))};
 }
 function render(){
   const m=metrics(),box=$('previewBox');box.dataset.template=m.template;
@@ -483,8 +494,17 @@ function render(){
     box.innerHTML='<div class="batch">'+m.names.map(n=>'<div style="font-family:'+esc(els.font.value)+';font-size:'+Math.min(34,Math.max(18,300/Math.max(4,n.length)))+'px">'+nameLines(n).map(esc).join('<br>')+'</div>').join('')+'</div>';
   }else{
     box.innerHTML='<div id="namePreview"></div>';
-    const prev=$('namePreview');prev.innerHTML=nameLines(m.text).map(esc).join('<br>');prev.style.fontFamily=els.font.value;prev.style.whiteSpace='normal';prev.style.textAlign='center';
+    const prev=$('namePreview');prev.style.fontFamily=els.font.value;prev.style.whiteSpace='normal';prev.style.textAlign='center';
     prev.style.fontSize=Math.min(120,Math.max(34,420/Math.max(4,m.text.length)))+'px';
+    if(m.template==='split'){
+      prev.innerHTML='<span style="font-size:1.5em">'+esc((m.text.trim()[0]||'A').toUpperCase())+'</span><div style="font-size:.32em;border-top:2px solid currentColor;border-bottom:2px solid currentColor;padding:.05em .4em">'+esc(m.text)+'</div>';
+    }else if(m.arc){
+      const chars=[...m.text],n=Math.max(1,chars.length-1);
+      prev.innerHTML=chars.map((ch,i)=>{const f=n?i/n-0.5:0;const rot=f*m.arc;const dy=Math.abs(m.arc)*0.35*(4*f*f);const y=m.arc>0?dy:-dy;
+        return '<span style="display:inline-block;transform:translateY('+y.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg)">'+esc(ch===' '?'\u00a0':ch)+'</span>';}).join('');
+    }else{
+      prev.innerHTML=nameLines(m.text).map(esc).join('<br>');
+    }
   }
   $('w').textContent=m.widthMm;
   $('wLabel').textContent=mode==='list'?'ancho máx. aprox. mm':'ancho aprox. mm';
@@ -638,12 +658,42 @@ function parseCustomSvg(text,name){
   };
   walk(root,[1,0,0,1,0,0]);
   if(!polys.length&&!circles.length)throw new Error(lang==='en'?'no usable shapes (path/circle/rect/polygon) in that SVG':'sin formas utilizables (path/círculo/rectángulo/polígono) en ese SVG');
+  // --- SVG Doctor: limpieza automática ---
+  const doctor={closed:0,duplicatesRemoved:0,tinyRemoved:0,islands:0,openLines:0};
+  let cleanPolys=[];
+  polys.forEach(r=>{
+    const pts=[];
+    r.forEach(pt=>{if(!pts.length||Math.hypot(pt[0]-pts[pts.length-1][0],pt[1]-pts[pts.length-1][1])>0.0005)pts.push(pt);});
+    if(pts.length>2){
+      const gap=Math.hypot(pts[0][0]-pts[pts.length-1][0],pts[0][1]-pts[pts.length-1][1]);
+      if(gap>0.0005){pts.push(pts[0].slice());doctor.closed++;}
+      if(Math.abs(ringArea(pts))<0.01){doctor.tinyRemoved++;return;}
+    }else if(pts.length===2){doctor.openLines++;}
+    if(pts.length>1)cleanPolys.push(pts);
+  });
+  const seenRings=new Set();const deduped=[];
+  cleanPolys.forEach(r=>{
+    const key=r.map(pt=>pt.join(',')).join(';');
+    const rev=r.slice().reverse().map(pt=>pt.join(',')).join(';');
+    if(seenRings.has(key)||seenRings.has(rev)){doctor.duplicatesRemoved++;return;}
+    seenRings.add(key);deduped.push(r);
+  });
+  cleanPolys=deduped;
+  // Islas internas: contornos/círculos con profundidad >=2 (centros que caerían)
+  const allRings=cleanPolys.filter(r=>r.length>2)
+    .concat(circles.map(c=>circleRing(c.cx,c.cy,c.r,36)));
+  allRings.forEach(r=>{
+    let depth=0;
+    allRings.forEach(o=>{if(o!==r&&pointInRing(r[0],o))depth++;});
+    if(depth>=2)doctor.islands++;
+  });
+  polys.length=0;cleanPolys.forEach(r=>polys.push(r));
   let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
   polys.forEach(r=>r.forEach(pt=>{x1=Math.min(x1,pt[0]);y1=Math.min(y1,pt[1]);x2=Math.max(x2,pt[0]);y2=Math.max(y2,pt[1]);}));
   circles.forEach(c=>{x1=Math.min(x1,c.cx-c.r);y1=Math.min(y1,c.cy-c.r);x2=Math.max(x2,c.cx+c.r);y2=Math.max(y2,c.cy+c.r);});
   const w=x2-x1,h=y2-y1;
   if(!(w>0&&h>0))throw new Error(lang==='en'?'that SVG has zero size':'ese SVG tiene tamaño cero');
-  return {name:name||'modelo.svg',polys:polys,circles:circles,bbox:{x1:x1,y1:y1,x2:x2,y2:y2,w:w,h:h},aspect:h/w,ignored:ignored};
+  return {name:name||'modelo.svg',polys:polys,circles:circles,bbox:{x1:x1,y1:y1,x2:x2,y2:y2,w:w,h:h},aspect:h/w,ignored:ignored,doctor:doctor};
 }
 function shapePlaced(m,ox,oy){
   if(!customShape||!m.shape)return {polys:[],circles:[]};
@@ -670,13 +720,25 @@ function setCustomShape(shape){
     if(shape)note.textContent=(lang==='en'?'Using your model: ':'Usando tu modelo: ')+shape.name+' · '+shape.polys.length+(lang==='en'?' outline(s), ':' contorno(s), ')+shape.circles.length+(lang==='en'?' circle(s)':' círculo(s)')+(shape.ignored?(lang==='en'?'. Ignored for safety: '+shape.ignored+' element(s) (scripts/images/external refs).':'. Ignorados por seguridad: '+shape.ignored+' elemento(s) (scripts/imágenes/referencias externas).'):'')+(lang==='en'?' Local only, never uploaded.':' Solo local, nunca se sube.');
     else note.textContent=t('shapeNote');
   }
+  const doc=$('shapeDoctor');
+  if(doc){
+    if(shape&&shape.doctor){
+      const d=shape.doctor,en=lang==='en',parts=[];
+      if(d.closed)parts.push(en?('closed '+d.closed+' open outline(s)'):('cerré '+d.closed+' contorno(s) abierto(s)'));
+      if(d.duplicatesRemoved)parts.push(en?('removed '+d.duplicatesRemoved+' duplicate(s)'):('quité '+d.duplicatesRemoved+' duplicado(s)'));
+      if(d.tinyRemoved)parts.push(en?('removed '+d.tinyRemoved+' tiny speck(s)'):('quité '+d.tinyRemoved+' manchita(s)'));
+      if(d.islands)parts.push(en?('found '+d.islands+' inner island(s) that would fall out — turn on bridges below to hold them'):('encontré '+d.islands+' isla(s) interna(s) que se caerían al cortar: activa los puentes abajo para sujetarlas'));
+      if(d.openLines)parts.push(en?(d.openLines+' open line(s) kept as score/engrave lines'):(d.openLines+' línea(s) abierta(s) se quedan como línea de grabado'));
+      doc.textContent='🩺 SVG Doctor: '+(parts.length?parts.join(' · ')+'.':(en?'your file was already clean.':'tu archivo ya estaba limpio.'));
+    }else doc.textContent='';
+  }
   render();
 }
 function buildTextSvg(){
   const m=metrics(),gap=m.gap,off=m.backing?m.backingOff:0,cam=m.cam;
   const piece=m.shape?{w:m.shape.size,h:m.shape.h}:(m.template==='letrero'?{w:m.templateSize,h:Math.round(m.templateSize*0.38)}:(m.template!=='none'?{w:m.templateSize,h:m.templateSize}:null));
   const items=m.names.map(n=>{
-    const label=m.template==='monograma'?(n.trim()[0]||'A').toUpperCase():n;
+    const label=(m.template==='monograma'||m.template==='split')?(n.trim()[0]||'A').toUpperCase():n;
     const w0=widthMm(label,m.heightMm);
     const linesN=nameLines(label).length;let w=piece?piece.w+2*off:w0+2*off;const h=piece?piece.h+2*off:m.heightMm*linesN+2*off;if(m.maxWidth&&w>m.maxWidth)w=m.maxWidth;
     return {n:n,label:label,w:w,h:h};
@@ -687,7 +749,7 @@ function buildTextSvg(){
     const x=lay.pos[i].x+off,y=lay.pos[i].y+off;
     const pw=it.w-2*off,ph=it.h-2*off;
     if(m.backing)cut+='  <rect x="'+(x-off)+'" y="'+(y-off)+'" width="'+it.w+'" height="'+it.h+'" rx="'+Math.min(24,off*2)+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/><!-- backing aproximado -->\n';
-    if(m.template==='esfera'||m.template==='monograma'){
+    if(m.template==='esfera'||m.template==='monograma'||m.template==='split'){
       cut+='  <circle cx="'+(x+pw/2)+'" cy="'+(y+ph/2)+'" r="'+(pw/2)+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>\n';
       eng+='  <circle cx="'+(x+pw/2)+'" cy="'+(y+ph/2)+'" r="'+(pw*0.46)+'" fill="none" stroke="'+cam.engrave+'" stroke-width="0.1"/>\n';
       if(m.hole)cut+='  <circle cx="'+(x+pw/2)+'" cy="'+(y+pw*0.11)+'" r="'+(m.holeD/2)+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>\n';
@@ -700,11 +762,14 @@ function buildTextSvg(){
       if(m.base)cut+='  <rect x="'+x+'" y="'+(y+ph-Math.max(4,ph*0.08))+'" width="'+pw+'" height="'+Math.max(4,ph*0.08)+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>\n';
     }
     if(m.shape){const sp=shapePlaced(m,x,y);const col=m.shape.layer==='engrave'?cam.engrave:cam.cut;const els=sp.polys.map(r=>'  <path d="M'+r.map(pt=>pt[0].toFixed(2)+' '+pt[1].toFixed(2)).join(' L')+'" fill="none" stroke="'+col+'" stroke-width="0.1"/><!-- modelo SVG propio -->\n').join('')+sp.circles.map(c=>'  <circle cx="'+c.cx.toFixed(2)+'" cy="'+c.cy.toFixed(2)+'" r="'+c.r.toFixed(2)+'" fill="none" stroke="'+col+'" stroke-width="0.1"/>\n').join('');if(m.shape.layer==='engrave')eng+=els;else cut+=els;}
-    const fs=m.shape&&m.shape.center?Math.min(m.heightMm,pw*0.82/Math.max(1,nameLines(it.label).join('').length*0.45),ph*0.55):(m.template==='esfera'?Math.min(m.heightMm,pw*0.3):(m.template==='monograma'?pw*0.5:(m.template==='letrero'?Math.min(m.heightMm,ph*0.6):m.heightMm)));
+    const fs=m.shape&&m.shape.center?Math.min(m.heightMm,pw*0.82/Math.max(1,nameLines(it.label).join('').length*0.45),ph*0.55):(m.template==='esfera'?Math.min(m.heightMm,pw*0.3):(m.template==='monograma'?pw*0.5:(m.template==='split'?pw*0.62:(m.template==='letrero'?Math.min(m.heightMm,ph*0.6):m.heightMm))));
     const ty=y+ph/2+(m.template==='esfera'?pw*0.05:0)+(m.shape?m.shape.offY:0);
     const tspans=nameLines(it.label).map((line,li)=>'<tspan x="'+(x+pw/2+(m.shape?m.shape.offX:0))+'" dy="'+(li===0?(-(nameLines(it.label).length-1)*fs*0.55):fs*1.1)+'">'+esc(line)+'</tspan>').join('');
     cut+='  <text x="'+(x+pw/2+(m.shape?m.shape.offX:0))+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+fs+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1">'+tspans+'</text>\n';
     if(m.engrave)eng+='  <text x="'+(x+pw/2+(m.shape?m.shape.offX:0))+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+(fs*0.9)+'" fill="none" stroke="'+cam.engrave+'" stroke-width="0.1">'+tspans+'</text>\n';
+    if(m.template==='split'){const bandH=ph*0.2,bandY=y+ph/2-bandH/2;
+      eng+='  <rect x="'+(x+pw*0.04)+'" y="'+bandY+'" width="'+(pw*0.92)+'" height="'+bandH+'" fill="none" stroke="'+cam.engrave+'" stroke-width="0.1"/>\n';
+      cut+='  <text x="'+(x+pw/2)+'" y="'+(y+ph/2)+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+(bandH*0.62)+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1">'+esc(it.n)+'</text>\n';}
   });
   const witnessSvg=m.witness?'  <rect x="10" y="'+(lay.height+10)+'" width="20" height="20" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/><!-- cuadro testigo 20x20 mm -->\n':'';
   const outH=lay.height+(m.witness?40:0);
@@ -739,7 +804,7 @@ async function buildGeometry(){
   const gap=m.gap,off=m.backing?m.backingOff:0;
   const tab=(m.template==='none'&&!m.shape&&m.hole)?Math.max(14,m.holeD*2.6):0;
   const items=m.names.map(n=>{
-    const label=m.template==='monograma'?(n.trim()[0]||'A').toUpperCase():n;
+    const label=(m.template==='monograma'||m.template==='split')?(n.trim()[0]||'A').toUpperCase():n;
     const lines=nameLines(label);
     const probes=lines.map(line=>{const pr=font.getPath(line,0,0,1000);return {line:line,bb:pr.getBoundingBox()};});
     const maxLineH=Math.max.apply(null,probes.map(x=>x.bb.y2-x.bb.y1));
@@ -751,6 +816,7 @@ async function buildGeometry(){
     if(m.shape){pieceW=m.shape.size;pieceH=m.shape.h;if(m.shape.center){const f=Math.min(1,(pieceW*0.82)/gw0,(pieceH*0.55)/gh0);scale*=f;gw0*=f;gh0*=f;}}
     else if(m.template==='esfera'){const D=m.templateSize;const f=Math.min(1,(D*0.8)/gw0,(D*0.34)/gh0);scale*=f;gw0*=f;gh0*=f;pieceW=D;pieceH=D;}
     else if(m.template==='monograma'){const D=m.templateSize;const f=Math.min(1,(D*0.52)/gw0,(D*0.52)/gh0);scale*=f;gw0*=f;gh0*=f;pieceW=D;pieceH=D;}
+    else if(m.template==='split'){const D=m.templateSize;const f=Math.min(1,(D*0.62)/gw0,(D*0.72)/gh0);scale*=f;gw0*=f;gh0*=f;pieceW=D;pieceH=D;}
     else if(m.template==='letrero'){const W=m.templateSize,H=Math.round(W*0.38);const f=Math.min(1,(W*0.86)/gw0,(H*0.62)/gh0);scale*=f;gw0*=f;gh0*=f;pieceW=W;pieceH=H;}
     else{pieceW=Math.ceil(gw0);pieceH=Math.ceil(gh0)+tab+(m.topper?m.topperLen:0)+(m.slotBase?15+10+40:0);}
     const lineH=m.heightMm*scale*1000/Math.max(1,maxLineH)*1.1; // aprox: alto de línea escalado
@@ -770,7 +836,7 @@ async function buildGeometry(){
       maxX=Math.max(maxX,gw0);maxY=Math.max(maxY,li*actualLineH+(b.y2-b.y1));
     });
     const b={x1:minX,y1:minY,x2:maxX,y2:maxY};
-    return {n:n,label:label,d:paths[0].d,paths:paths,commands:commands,bb:b,
+    return {n:n,label:label,splitName:m.template==='split'?n:'',fontRef:font,scaleRef:scale,d:paths[0].d,paths:paths,commands:commands,bb:b,
       gw:Math.ceil(b.x2-b.x1),gh:Math.ceil(b.y2-b.y1),pieceW:pieceW,pieceH:pieceH,
       w:pieceW+2*off,h:pieceH+2*off};
   });
@@ -782,11 +848,23 @@ async function buildGeometry(){
     else{it.dx=ox+(it.pieceW-it.gw)/2-it.bb.x1;it.dy=oy+(it.pieceH-it.gh)/2+(m.template==='esfera'?it.pieceH*0.05:0)-it.bb.y1;}
     if(m.shape){it.dx+=m.shape.offX;it.dy+=m.shape.offY;const sp=shapePlaced(m,ox,oy);it.shapePolys=sp.polys;it.shapeCircles=sp.circles;}else{it.shapePolys=[];it.shapeCircles=[];}
     it.circles=[];it.rects=[];it.templatePolys=[];it.templateCircles=[];it.engraveCircles=[];it.engravePolys=[];it.tabCircle=false;
-    if(m.template==='esfera'||m.template==='monograma'){
+    if(m.template==='esfera'||m.template==='monograma'||m.template==='split'){
       const D=it.pieceW,cx=ox+D/2,cy=oy+D/2;
       it.templateCircles.push({cx:cx,cy:cy,r:D/2});
       it.engraveCircles.push({cx:cx,cy:cy,r:D*0.46});
       if(m.hole)it.circles.push({cx:cx,cy:oy+D*0.11,r:m.holeD/2});
+      if(m.template==='split'){
+        const bandH=D*0.2,bandY=cy-bandH/2,bandW=D*0.92;
+        it.engravePolys.push([[cx-bandW/2,bandY],[cx+bandW/2,bandY],[cx+bandW/2,bandY+bandH],[cx-bandW/2,bandY+bandH],[cx-bandW/2,bandY]]);
+        try{
+          const nameText=nameLines(it.splitName).join(' ');
+          const probe=it.fontRef.getPath(nameText,0,0,1000),pb=probe.getBoundingBox();
+          const sc=Math.min((bandW*0.9)/Math.max(1,pb.x2-pb.x1),(bandH*0.72)/Math.max(1,pb.y2-pb.y1));
+          const path=it.fontRef.getPath(nameText,0,0,1000*sc),b2=path.getBoundingBox();
+          const dx=cx-(b2.x2-b2.x1)/2-b2.x1,dy=cy-(b2.y2-b2.y1)/2-b2.y1;
+          it.extraRings=flattenCommands(path.commands,dx,dy,10);
+        }catch(e){it.extraRings=[];}
+      }
     }else if(m.template==='letrero'){
       it.templatePolys.push(roundedRectRing(ox,oy,it.pieceW,it.pieceH,12));
       it.engravePolys.push(roundedRectRing(ox+8,oy+8,it.pieceW-16,it.pieceH-16,8));
@@ -825,6 +903,15 @@ async function buildGeometry(){
   items.forEach(it=>{try{it.rings=transformItemRings(pc,it,m);}catch(e){it.rings=flattenCommands(it.commands,it.dx,it.dy,10);weldError=e.message;}});
   if(m.weld&&pc)items.forEach(it=>{try{it.welded=weldItem(pc,it);}catch(e){it.welded=null;weldError=e.message;}});
   else items.forEach(it=>{it.welded=null;});
+  if(m.shapeBridges&&m.shape){
+    for(const it of items){
+      try{
+        const rings=it.shapePolys.concat((it.shapeCircles||[]).map(c=>circleRing(c.cx,c.cy,c.r,48)));
+        const res=await bridgedPolys(rings,2);
+        it.shapePolys=res.polys;it.shapeCircles=[];it.shapeBridged=res.islands;
+      }catch(e){/* sin puentes si falla la unión */}
+    }
+  }
   if(m.backing){
     items.forEach(it=>{
       try{
@@ -877,7 +964,7 @@ function offsetRing(ring,d){
 }
 function backingForItem(pc,it,m,off){
   let sourceRings;
-  if(m.template==='esfera'||m.template==='monograma'){
+  if(m.template==='esfera'||m.template==='monograma'||m.template==='split'){
     sourceRings=[circleRing(it.ox+it.pieceW/2,it.oy+it.pieceH/2,it.pieceW/2,64)];
   }else if(m.template==='letrero'){
     sourceRings=it.templatePolys;
@@ -905,6 +992,7 @@ function collectShapes(g){
     it.rects.forEach(r=>{if(!it.welded)cutPolys.push([[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h],[r.x,r.y]]);});
     it.circles.slice(it.welded&&it.tabCircle?1:0).forEach(c=>cutCircles.push(c));
     if(it.shapePolys){if(g.m.shape&&g.m.shape.layer==='engrave'){it.shapePolys.forEach(r=>engravePolys.push(r));it.shapeCircles.forEach(c=>engraveCircles.push(c));}else{it.shapePolys.forEach(r=>cutPolys.push(r));it.shapeCircles.forEach(c=>cutCircles.push(c));}}
+    if(it.extraRings)it.extraRings.forEach(r=>cutPolys.push(r));
     it.engravePolys.forEach(r=>engravePolys.push(r));
     it.engraveCircles.forEach(c=>engraveCircles.push(c));
   });
@@ -960,10 +1048,21 @@ function ringBBox(r){const xs=r.map(p=>p[0]),ys=r.map(p=>p[1]);return {x1:Math.m
 function polysBBox(polys){let b={x1:Infinity,y1:Infinity,x2:-Infinity,y2:-Infinity};polys.forEach(poly=>poly.forEach(r=>{const rb=ringBBox(r);b.x1=Math.min(b.x1,rb.x1);b.y1=Math.min(b.y1,rb.y1);b.x2=Math.max(b.x2,rb.x2);b.y2=Math.max(b.y2,rb.y2);}));return b;}
 function bboxOverlap(a,b,pad){pad=pad||0;return a.x1<=b.x2+pad&&a.x2>=b.x1-pad&&a.y1<=b.y2+pad&&a.y2>=b.y1-pad;}
 function shiftPoly(poly,dx,dy){return poly.map(r=>r.map(pt=>[+(pt[0]+dx).toFixed(3),+(pt[1]+dy).toFixed(3)]));}
+function arcTransformRings(rings,it,m){
+  const deg=m.arc||0;if(!deg)return rings;
+  const cx=it.ox+it.pieceW/2,cy=it.dy+it.bb.y1+it.gh/2;
+  const width=Math.max(10,it.gw);
+  const R=width/(deg*Math.PI/180); // radio con signo: + arco arriba, - abajo
+  return rings.map(ring=>ring.map(pt=>{
+    const theta=(pt[0]-cx)/R;
+    const radius=R-(pt[1]-cy);
+    return [+(cx+radius*Math.sin(theta)).toFixed(3),+(cy+R-radius*Math.cos(theta)).toFixed(3)];
+  }));
+}
 function transformItemRings(pc,it,m){
   let rings=flattenCommands(it.commands,it.dx,it.dy,10);
   if(m.thicken)rings=applyKerf(rings,m.thicken);
-  if(!m.autoAccent)return rings;
+  if(!m.autoAccent)return arcTransformRings(rings,it,m);
   const polys=contoursToPolygons(rings);
   if(polys.length<2)return rings;
   const areas=polys.map(poly=>Math.abs(ringArea(poly[0])));
@@ -988,7 +1087,7 @@ function transformItemRings(pc,it,m){
   });
   it.autoMoved=moved;
   const flat=[];out.forEach(poly=>poly.forEach(r=>flat.push(r)));
-  return flat;
+  return arcTransformRings(flat,it,m);
 }
 function dedupeRing(ring){
   const out=[];
@@ -1075,7 +1174,7 @@ async function buildPathsSvg(){
   const circEl=(c,color)=>'  <circle cx="'+c.cx.toFixed(2)+'" cy="'+c.cy.toFixed(2)+'" r="'+c.r.toFixed(2)+'" fill="none" stroke="'+color+'" stroke-width="0.1"/>\n';
   let cut='',eng='';
   // Nombre sin soldar: conserva curvas Bézier originales en vez de polilíneas.
-  const weldedAll=g.items.every(it=>it.welded);
+  const weldedAll=g.items.every(it=>it.welded)||!!g.m.arc||g.m.template==='split';
   if(weldedAll||m.template!=='none'||m.backing||m.shape){
     cut=sh.cutPolys.map(r=>pathEl(r,cam.cut)).join('')+sh.cutCircles.map(c=>circEl(c,cam.cut)).join('');
   }else{
@@ -1103,7 +1202,7 @@ function flattenCommands(commands,dx,dy,steps){
   if(cur&&cur.length>1)polys.push(cur);
   return polys;
 }
-function dxfFromGeometry(polys,circles,heightMm,engravePolys,engraveCircles,cam){cam=cam||camProfile();polys=dedupePolys(polys||[]);engravePolys=dedupePolys(engravePolys||[]);
+function dxfFromGeometry(polys,circles,heightMm,engravePolys,engraveCircles,cam,openPaths){cam=cam||camProfile();polys=openPaths?(polys||[]):dedupePolys(polys||[]);engravePolys=dedupePolys(engravePolys||[]);
   // DXF R2000 ASCII, unidades mm ($INSUNITS=4). Y se invierte: DXF crece hacia arriba.
   // Capas: CORTE (rojo, color 1) y GRABADO (azul, color 5), convención LightBurn.
   const f=n=>(+n).toFixed(3);
@@ -1116,7 +1215,7 @@ function dxfFromGeometry(polys,circles,heightMm,engravePolys,engraveCircles,cam)
   const addPolys=(list,layer,color)=>{
     (list||[]).forEach(poly=>{
       if(poly.length<2)return;
-      out+='0\nLWPOLYLINE\n5\n'+(handle++).toString(16).toUpperCase()+'\n330\n0\n100\nAcDbEntity\n8\n'+layer+'\n62\n'+color+'\n100\nAcDbPolyline\n90\n'+poly.length+'\n70\n1\n';
+      out+='0\nLWPOLYLINE\n5\n'+(handle++).toString(16).toUpperCase()+'\n330\n0\n100\nAcDbEntity\n8\n'+layer+'\n62\n'+color+'\n100\nAcDbPolyline\n90\n'+poly.length+'\n70\n'+(openPaths&&layer===cam.cutLayer?'0':'1')+'\n';
       poly.forEach(pt=>{out+='10\n'+f(pt[0])+'\n20\n'+f(heightMm-pt[1])+'\n';});
     });
   };
@@ -1128,6 +1227,82 @@ function dxfFromGeometry(polys,circles,heightMm,engravePolys,engraveCircles,cam)
   addPolys(polys,cam.cutLayer,cam.cutColor);addCircles(circles,cam.cutLayer,cam.cutColor);
   addPolys(engravePolys,cam.engraveLayer,cam.engraveColor);addCircles(engraveCircles,cam.engraveLayer,cam.engraveColor);
   return out+'0\nENDSEC\n0\nEOF\n';
+}
+// ---------- Proyecto LightBurn .lbrn2 ----------
+// Formato XML no documentado oficialmente; estructura según notas públicas de
+// interoperabilidad (rdominelli/lightburn-mcp docs/FORMAT.md, foro LightBurn):
+// LightBurnProject > CutSetting (index = capa) + Shape Type=Path con
+// VertList/PrimList, coordenadas mm con Y hacia arriba.
+function lbrn2OrderInsideOut(polys,circles){
+  const items=[];
+  (polys||[]).forEach(ring=>{
+    let depth=0;
+    (polys||[]).forEach(o=>{if(o!==ring&&o.length>2&&pointInRing(ring[0],o))depth++;});
+    items.push({ring:ring,depth:depth,area:Math.abs(ringArea(ring))});
+  });
+  (circles||[]).forEach(c=>{
+    let depth=0;
+    (polys||[]).forEach(o=>{if(o.length>2&&pointInRing([c.cx,c.cy],o))depth++;});
+    items.push({circle:c,depth:depth+0.5,area:Math.PI*c.r*c.r});
+  });
+  // Interiores primero (mayor profundidad, menor área), perímetro al final.
+  items.sort((a,b)=>(b.depth-a.depth)||(a.area-b.area));
+  return items;
+}
+function buildLbrn2FromShapes(sh,widthMm,heightMm,opts){
+  opts=opts||{};
+  const f=n=>(+n).toFixed(3);
+  const shapePath=(ring,cutIndex,open)=>{
+    const pts=open?ring:dedupeRing(ring);
+    if(pts.length<2)return '';
+    const verts=pts.map(pt=>'V'+f(pt[0])+' '+f(heightMm-pt[1])).join(' ');
+    let prims='';
+    const n=open?pts.length-1:pts.length;
+    for(let i=0;i<n;i++)prims+='L'+i+' '+((i+1)%pts.length)+' ';
+    return '    <Shape Type="Path" CutIndex="'+cutIndex+'">\n      <XForm>1 0 0 1 0 0</XForm>\n      <VertList>'+verts+'</VertList>\n      <PrimList>'+prims.trim()+'</PrimList>\n    </Shape>\n';
+  };
+  const shapeCircle=(c,cutIndex)=>{
+    // Elipse centrada en el origen de su XForm (mm, Y hacia arriba).
+    return '    <Shape Type="Ellipse" CutIndex="'+cutIndex+'" Rx="'+f(c.r)+'" Ry="'+f(c.r)+'">\n      <XForm>1 0 0 1 '+f(c.cx)+' '+f(heightMm-c.cy)+'</XForm>\n    </Shape>\n';
+  };
+  const cutSetting=(index,name,priority)=>{
+    return '    <CutSetting type="Cut">\n'
+      +'      <index Value="'+index+'"/>\n'
+      +'      <name Value="'+esc(name)+'"/>\n'
+      +'      <priority Value="'+priority+'"/>\n'
+      +'      <doOutput Value="1"/>\n'
+      +'      <hide Value="0"/>\n'
+      +'    </CutSetting>\n';
+  };
+  // Capas LightBurn: C01 azul = grabado (corre primero), C02 rojo = corte (al final).
+  let shapes='';
+  lbrn2OrderInsideOut(sh.engravePolys||[],sh.engraveCircles||[]).forEach(it=>{
+    shapes+=it.circle?shapeCircle(it.circle,1):shapePath(it.ring,1,false);
+  });
+  lbrn2OrderInsideOut(sh.cutPolys||[],sh.cutCircles||[]).forEach(it=>{
+    shapes+=it.circle?shapeCircle(it.circle,2):shapePath(it.ring,2,!!opts.openCut);
+  });
+  const notes=opts.notes||'Generado con el generador gratuito de nombres para corte láser. Revisa velocidad/potencia de cada capa en LightBurn antes de cortar: el archivo no fija parámetros de máquina.';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'
+    +'<LightBurnProject AppVersion="1.7.00" FormatVersion="1" MaterialHeight="3" MirrorX="0" MirrorY="0">\n'
+    +'    <UIPrefs>\n        <OptimizeByLayer Value="1"/>\n    </UIPrefs>\n'
+    +cutSetting(1,'Grabado',0)
+    +cutSetting(2,'Corte',1)
+    +shapes
+    +'    <Notes ShowOnLoad="1" Notes="'+esc(notes)+'"/>\n'
+    +'</LightBurnProject>\n';
+}
+async function buildLbrn2(){
+  const g=await buildGeometry();
+  window.__lastGeometry=g;
+  return buildLbrn2FromShapes(collectShapes(g),g.lay.width,g.lay.height);
+}
+async function buildVectorLbrn2(){
+  const g=vectorGeometry(await vectorPolysFinal());if(!g)return '';
+  const witness=$('witness')&&$('witness').checked;
+  const polys=witness?g.polys.concat([[[10,g.heightMm+10],[30,g.heightMm+10],[30,g.heightMm+30],[10,g.heightMm+30],[10,g.heightMm+10]]]):g.polys;
+  return buildLbrn2FromShapes({cutPolys:polys,cutCircles:[],engravePolys:[],engraveCircles:[]},
+    g.widthMm,g.heightMm+(witness?40:0),{openCut:!!vecState.centerline});
 }
 async function buildDxf(){
   const g=await buildGeometry();
@@ -1204,7 +1379,7 @@ async function buildPdf(){
 }
 function save(data,filename){
   const a=document.createElement('a');
-  const blob=data instanceof Blob?data:new Blob([data],{type:filename.endsWith('.dxf')?'application/dxf':(filename.endsWith('.pdf')?'application/pdf':'image/svg+xml')});
+  const blob=data instanceof Blob?data:new Blob([data],{type:filename.endsWith('.dxf')?'application/dxf':(filename.endsWith('.pdf')?'application/pdf':(filename.endsWith('.lbrn2')?'application/xml':'image/svg+xml'))});
   a.href=URL.createObjectURL(blob);
   a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
@@ -1260,7 +1435,8 @@ $('downloadDxf').addEventListener('click',async()=>{
   catch(e){setStatus(t('dxfFail')+' ('+e.message+')','warn');}
   finally{btn.disabled=false;}
 });
-['hole','holeD','base','weld','sheetW','sheetH','templateSize','engrave','backing','topper','topperLen','topperW','slotBase','matThick','slotKerf'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',render);});
+['hole','holeD','base','weld','sheetW','sheetH','templateSize','engrave','backing','topper','topperLen','topperW','slotBase','matThick','slotKerf','shapeBridges'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',render);});
+(function(){const r=$('arcRange'),n=$('arcNum');if(r&&n){r.addEventListener('input',()=>{n.value=r.value;render();});n.addEventListener('input',()=>{r.value=Math.min(120,Math.max(-120,Number(n.value)||0));render();});}})();
 (function(){const r=$('topperLenRange'),n=$('topperLen');if(r&&n){r.addEventListener('input',()=>{n.value=r.value;render();});n.addEventListener('input',()=>{r.value=Math.min(250,Math.max(30,Number(n.value)||120));render();});}})();
 (function(){const r=$('backingOffRange'),n=$('backingOff');r.addEventListener('input',()=>{n.value=r.value;render();});n.addEventListener('input',()=>{r.value=Math.min(30,Math.max(2,Number(n.value)||8));render();});})();
 function setTemplate(next){
@@ -1269,6 +1445,7 @@ function setTemplate(next){
   if(next==='esfera'){els.height.value=32;$('templateSize').value=100;$('hole').checked=true;$('holeD').value=5;$('base').checked=false;}
   else if(next==='letrero'){els.height.value=70;$('templateSize').value=300;$('hole').checked=false;$('base').checked=false;}
   else if(next==='monograma'){els.height.value=60;$('templateSize').value=100;$('hole').checked=false;$('base').checked=false;}
+  else if(next==='split'){els.height.value=70;$('templateSize').value=120;$('hole').checked=false;$('base').checked=false;}
   render();
 }
 document.querySelectorAll('#templateBtns button').forEach(b=>b.addEventListener('click',()=>setTemplate(b.dataset.template)));
@@ -1278,6 +1455,12 @@ $('downloadPng').addEventListener('click',async()=>{
   try{const r=await buildPngBlob();save(r.blob,baseName()+'-300dpi.png');
     setStatus(geoStatus((lang==='en'?'Done: PNG ':'Listo: PNG ')+r.size.w+'×'+r.size.h+' px ('+r.size.dpi+' dpi'+(r.size.capped?(lang==='en'?', capped for size':', limitado por tamaño'):'')+').'),'ok');}
   catch(e){setStatus((lang==='en'?'Could not generate PNG: ':'No se pudo generar el PNG: ')+e.message,'warn');}
+  finally{btn.disabled=false;}
+});
+$('downloadLbrn2').addEventListener('click',async()=>{
+  const btn=$('downloadLbrn2');btn.disabled=true;setStatus(t('converting'),'');
+  try{save(await buildLbrn2(),baseName()+'-laser.lbrn2');setStatus(geoStatus(lang==='en'?'Done: LightBurn project (.lbrn2), engrave layer first, cut last, inside-out. Set speed/power per layer in LightBurn.':'Listo: proyecto LightBurn (.lbrn2), grabado primero y corte al final, de adentro hacia afuera. Ajusta velocidad/potencia por capa en LightBurn.'),'ok');}
+  catch(e){setStatus((lang==='en'?'Could not generate .lbrn2: ':'No se pudo generar el .lbrn2: ')+e.message,'warn');}
   finally{btn.disabled=false;}
 });
 $('downloadPdf').addEventListener('click',async()=>{
@@ -1341,13 +1524,13 @@ lblQty:'Cantidad de piezas',lblPhone:'WhatsApp del taller (opcional, con lada)',
 wa:'Pedir por WhatsApp',lblShare:'Comparte esta herramienta con otro taller',copyLink:'Copiar enlace',shareWa:'Compartir por WhatsApp',shareFb:'Compartir en Facebook',
 lblFontFile:'O sube tu fuente (.ttf/.otf, local)',fontFileNote:'La fuente se lee en tu navegador, no se sube a ningún servidor.',lblWeld:'Soldar letras en una pieza',weldNote:'Une los contornos que se tocan en un solo contorno exterior, para cortar el nombre como una sola pieza. Gratis e ilimitado.',lblSheet:'Hoja de material (modo lista)',lblGap:'Separación entre piezas (mm)',lblHole:'Agujero para colgar',lblHoleD:'Diámetro del agujero (mm)',lblBase:'Base / línea de unión bajo el nombre',
 holeNote:'El agujero va centrado arriba del nombre, con una pestaña circular para colgarlo. La base une las letras por abajo, ideal para letreros de mesa.',
-lblShapeFile:'O sube tu modelo SVG (forma/marco de las letras, local)',shapeNote:'Sube una silueta, marco, esfera, letrero o adorno en .svg: se lee en tu navegador, sin servidor. Se usan sus trazos (path, círculo, rectángulo, polígono); scripts, imágenes y referencias externas se ignoran por seguridad.',lblShapeLayer:'Capa del modelo',lblShapeCenter:'Centrar el nombre dentro y ajustar para caber',lblShapeSize:'Ancho del modelo (mm)',lblShapeOffset:'Desplazamiento del nombre X / Y (mm)',shapeRemove:'Quitar modelo',lblTemplate:'Plantilla',tplNone:'Sin plantilla',tplEsfera:'Esfera navideña',tplLetrero:'Letrero',tplMonograma:'Monograma',lblTemplateSize:'Tamaño de plantilla (mm)',templateNote:'Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. El nombre se ajusta solo para caber.',lblEngrave:'Capa de grabado (azul)',engraveNote:'Añade el contorno interior del nombre en azul, capa GRABADO en el DXF, además del corte rojo: convención de LightBurn (rojo = corte, azul = grabado).',lblBacking:'Placa trasera / offset (backing)',lblBackingOff:'Margen del offset (mm)',backingNote:'Contorno exterior desplazado alrededor del nombre soldado, para cortar una placa trasera de otro color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF en mm',
+lblShapeFile:'O sube tu modelo SVG (forma/marco de las letras, local)',shapeNote:'Sube una silueta, marco, esfera, letrero o adorno en .svg: se lee en tu navegador, sin servidor. Se usan sus trazos (path, círculo, rectángulo, polígono); scripts, imágenes y referencias externas se ignoran por seguridad.',lblShapeLayer:'Capa del modelo',lblShapeCenter:'Centrar el nombre dentro y ajustar para caber',lblShapeSize:'Ancho del modelo (mm)',lblShapeOffset:'Desplazamiento del nombre X / Y (mm)',shapeRemove:'Quitar modelo',lblTemplate:'Plantilla',tplNone:'Sin plantilla',tplEsfera:'Esfera navideña',tplLetrero:'Letrero',tplMonograma:'Monograma',lblTemplateSize:'Tamaño de plantilla (mm)',templateNote:'Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. Partido: inicial grande con franja y el nombre en la franja. El nombre se ajusta solo para caber.',lblEngrave:'Capa de grabado (azul)',engraveNote:'Añade el contorno interior del nombre en azul, capa GRABADO en el DXF, además del corte rojo: convención de LightBurn (rojo = corte, azul = grabado).',lblBacking:'Placa trasera / offset (backing)',lblBackingOff:'Margen del offset (mm)',backingNote:'Contorno exterior desplazado alrededor del nombre soldado, para cortar una placa trasera de otro color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF en mm',
 converting:'Convirtiendo a curvas…',dxfOk:'Listo: DXF en mm con los trazados a curvas.',dxfFail:'No se pudo generar el DXF',
 vecTitle:'Vectorizar imagen a SVG para corte láser',
 vecIntro:'Convierte un logo o silueta en trazados de corte. Todo ocurre en tu navegador: la imagen no se sube a ningún servidor. Funciona bien con alto contraste y fondo blanco; las fotos complejas no vectorizan bien.',
 vecS1:'Sube tu imagen',vecS2:'Ajusta el umbral',vecS3:'Tamaño en mm',vecS4:'Descarga',lblThreshold:'Umbral blanco/negro',lblInvert:'Invertir',
 lblMinBlob:'Quitar manchas menores de (px)',lblVecWidth:'Ancho final (mm)',vecNone:'Sin imagen todavía.',vecAuto:'Umbral automático (Otsu)',lblBlur:'Desenfoque previo (quita ruido JPEG)',lblSimplify:'Simplificar nodos, tolerancia (px)',lblSmooth:'Suavizado de curvas (0–3)',lblThreshold:'Umbral blanco/negro (0–255)',
-lblTopper:'Cake topper (palito inferior)',lblTopperLen:'Largo del palito (mm)',lblTopperW:'Ancho del palito (mm)',lblSlotBase:'Base ranurada (pestañas + placa)',lblMatThick:'Espesor del material (mm)',lblSlotKerf:'Kerf para la ranura (mm)',slotNote:'Genera dos pestañas bajo el nombre y una placa base con ranuras de espesor + kerf, para ensamblar sin pegamento. Prueba el ajuste en un recorte.',lblAdaptive:'Umbral adaptativo (Bradley-Roth, para fotos con sombras)',lblAdaptT:'Sensibilidad adaptativa (%)',lblMorph:'Morfología: erosión (−) / dilatación (+), px',morphNote:'Dilata para engrosar trazos débiles o cerrar huecos; erosiona para adelgazar y separar letras pegadas. Se aplica antes de trazar.',vecEditTitle:'Editor previo (sobre la imagen): recorta al logo, endereza, ajusta luz y borra manchas con el pincel antes de vectorizar.',lblCrop:'Recorte % (izq / arriba / der / abajo)',vecRotate:'Rotar 90°',lblAngle:'Enderezar (°)',lblBright:'Brillo',lblContrast:'Contraste',lblBrush:'Pincel sobre el lienzo',brushNone:'Sin pincel',brushWhite:'Borrar (pintar blanco)',brushBlack:'Rellenar (pintar negro)',lblBrushSize:'Tamaño del pincel (px)',vecUndo:'Deshacer',vecResetEdit:'Restablecer edición',lblKerf:'Compensación de kerf (mm, 0 = sin compensar)',kerfNote:'Desplaza el contorno kerf/2 hacia afuera (huecos hacia adentro), como el Kerf Offset de LightBurn. Típico 0.1–0.2 mm en MDF/acrílico 3 mm. No lo actives si ya compensas en LightBurn.',lblMinDetail:'Avisar detalles menores de (mm)',lblBridges:'Puentes stencil para centros flotantes',lblBridgeW:'Ancho del puente (mm)',bridgeNote:'Une centros encerrados (centro de la O, a, e) con el resto de la pieza para que no se caigan al cortar. Mínimo útil ~1.5 mm en madera/acrílico.',lblFlatTol:'Tolerancia de aplanado Bézier (mm)',flatTolNote:'Menor = curvas del nombre más fieles y archivo más pesado. 0.1 mm es buen equilibrio.',lblCamProfile:'Perfil CAM de exportación',lblWitness:'Cuadro testigo 20×20 mm en la exportación',lblKerfProfile:'Perfil de kerf por material (editable)',lblNameKerf:'Kerf aplicado a nombres/vector (mm)',kerfProfileNote:'Valores de partida: mide tu máquina con la galga y ajusta el número. No dupliques si tu CAM ya compensa kerf.',downloadKerfGauge:'Galga de kerf SVG',downloadKerfGaugeDxf:'Galga DXF',lblAutoAccent:'Auto-unir acentos y puntos i/j',autoAccentNote:'Desplaza piezas pequeñas flotantes hacia abajo hasta solape mínimo con la letra principal antes de soldar.',lblThicken:'Engrosar trazo / Thicken (mm)',lblMaxWidth:'Ancho máximo por pieza (mm, 0 = sin límite)',copySvg:'Copiar SVG para LightBurn',diagnose:'Semáforo de Corte',listHelp:'Acepta lista pegada o CSV (usa la primera columna). Usa | dentro de un nombre para partirlo en dos líneas, p. ej. María|José.',lblCsvFile:'Importar CSV de nombres (local)',saveProject:'Guardar proyecto .json',lblProjectFile:'Cargar proyecto',copyPresetLink:'Copiar preset por URL',lblCutoff:'Cutoff inferior (0–255, doble umbral)',lblUseAlpha:'Usar canal alfa (transparente = fondo)',vecTips:'Consejos: recorta la imagen al logo, usa fondo blanco y alto contraste. Umbral alto = trazos más gruesos y huecos que se cierran; umbral bajo = fondo más limpio pero se pierde detalle claro. Prueba el automático (Otsu) como punto de partida. Sube «quitar manchas» hasta que desaparezca el polvo, simplifica nodos (1 px suele bastar) para un corte más suave y rápido, y usa suavizado 1–2 en curvas; 0 si el logo tiene esquinas rectas importantes. Revisa que el conteo de contornos tenga sentido antes de cortar.'},
+lblTopper:'Cake topper (palito inferior)',lblTopperLen:'Largo del palito (mm)',lblTopperW:'Ancho del palito (mm)',lblSlotBase:'Base ranurada (pestañas + placa)',lblMatThick:'Espesor del material (mm)',lblSlotKerf:'Kerf para la ranura (mm)',slotNote:'Genera dos pestañas bajo el nombre y una placa base con ranuras de espesor + kerf, para ensamblar sin pegamento. Prueba el ajuste en un recorte.',lblAdaptive:'Umbral adaptativo (Bradley-Roth, para fotos con sombras)',lblAdaptT:'Sensibilidad adaptativa (%)',lblMorph:'Morfología: erosión (−) / dilatación (+), px',morphNote:'Dilata para engrosar trazos débiles o cerrar huecos; erosiona para adelgazar y separar letras pegadas. Se aplica antes de trazar.',vecEditTitle:'Editor previo (sobre la imagen): recorta al logo, endereza, ajusta luz y borra manchas con el pincel antes de vectorizar.',lblCrop:'Recorte % (izq / arriba / der / abajo)',vecRotate:'Rotar 90°',lblAngle:'Enderezar (°)',lblBright:'Brillo',lblContrast:'Contraste',lblBrush:'Pincel sobre el lienzo',brushNone:'Sin pincel',brushWhite:'Borrar (pintar blanco)',brushBlack:'Rellenar (pintar negro)',lblBrushSize:'Tamaño del pincel (px)',vecUndo:'Deshacer',vecResetEdit:'Restablecer edición',lblKerf:'Compensación de kerf (mm, 0 = sin compensar)',kerfNote:'Desplaza el contorno kerf/2 hacia afuera (huecos hacia adentro), como el Kerf Offset de LightBurn. Típico 0.1–0.2 mm en MDF/acrílico 3 mm. No lo actives si ya compensas en LightBurn.',lblMinDetail:'Avisar detalles menores de (mm)',lblBridges:'Puentes stencil para centros flotantes',lblBridgeW:'Ancho del puente (mm)',bridgeNote:'Une centros encerrados (centro de la O, a, e) con el resto de la pieza para que no se caigan al cortar. Mínimo útil ~1.5 mm en madera/acrílico.',lblFlatTol:'Tolerancia de aplanado Bézier (mm)',flatTolNote:'Menor = curvas del nombre más fieles y archivo más pesado. 0.1 mm es buen equilibrio.',lblCamProfile:'Perfil CAM de exportación',lblWitness:'Cuadro testigo 20×20 mm en la exportación',lblKerfProfile:'Perfil de kerf por material (editable)',lblNameKerf:'Kerf aplicado a nombres/vector (mm)',kerfProfileNote:'Valores de partida: mide tu máquina con la galga y ajusta el número. No dupliques si tu CAM ya compensa kerf.',downloadKerfGauge:'Galga de kerf SVG',downloadKerfGaugeDxf:'Galga DXF',lblAutoAccent:'Auto-unir acentos y puntos i/j',autoAccentNote:'Desplaza piezas pequeñas flotantes hacia abajo hasta solape mínimo con la letra principal antes de soldar.',lblThicken:'Engrosar trazo / Thicken (mm)',lblMaxWidth:'Ancho máximo por pieza (mm, 0 = sin límite)',copySvg:'Copiar SVG para LightBurn',diagnose:'Semáforo de Corte',listHelp:'Acepta lista pegada o CSV (usa la primera columna). Usa | dentro de un nombre para partirlo en dos líneas, p. ej. María|José.',lblCsvFile:'Importar CSV de nombres (local)',saveProject:'Guardar proyecto .json',lblProjectFile:'Cargar proyecto',copyPresetLink:'Copiar preset por URL',lblCutoff:'Cutoff inferior (0–255, doble umbral)',lblUseAlpha:'Usar canal alfa (transparente = fondo)',tplSplit:'Monograma partido',lblArc:'Texto en arco (curvatura °, 0 = recto)',arcNote:'Positivo = arco hacia arriba, negativo = hacia abajo. Ideal para esferas, letreros redondos y cake toppers.',lblShapeBridges:'SVG Doctor: puentes para islas internas del modelo',downloadLbrn2:'Proyecto LightBurn .lbrn2',lblCenterline:'Línea central (esqueleto) para grabado fino',centerlineNote:'En vez del contorno, traza el centro del trazo: ideal para grabar firmas, dibujos y texto fino en una sola pasada. No sirve para cortar piezas.',vecTips:'Consejos: recorta la imagen al logo, usa fondo blanco y alto contraste. Umbral alto = trazos más gruesos y huecos que se cierran; umbral bajo = fondo más limpio pero se pierde detalle claro. Prueba el automático (Otsu) como punto de partida. Sube «quitar manchas» hasta que desaparezca el polvo, simplifica nodos (1 px suele bastar) para un corte más suave y rápido, y usa suavizado 1–2 en curvas; 0 si el logo tiene esquinas rectas importantes. Revisa que el conteo de contornos tenga sentido antes de cortar.'},
 en:{badge:'New: templates, backing, engrave layer, PNG/PDF',title:'Laser-cut name generator',
 subtitle:'Type a name or paste a whole list, pick a style and real size, and download an SVG or DXF <strong>converted to outlines</strong>, ready for LightBurn or Inkscape without needing the font installed. Free, no sign-up, everything runs in your browser.',
 lblMode:'Mode',modeSingle:'Single name',modeList:'List of names',lblName:'Name or word',lblNames:'Names, one per line',
@@ -1356,19 +1539,19 @@ lblQty:'Quantity',lblPhone:'Workshop WhatsApp (optional, with country code)',dow
 wa:'Order via WhatsApp',lblShare:'Share this tool with another workshop',copyLink:'Copy link',shareWa:'Share via WhatsApp',shareFb:'Share on Facebook',
 lblFontFile:'Or upload your own font (.ttf/.otf, local)',fontFileNote:'The font is read in your browser, never uploaded to a server.',lblWeld:'Weld letters into one piece',weldNote:'Merges touching outlines into a single outer contour so the name cuts as one piece. Free and unlimited.',lblSheet:'Material sheet (list mode)',lblGap:'Gap between pieces (mm)',lblHole:'Hanging hole',lblHoleD:'Hole diameter (mm)',lblBase:'Base / joining line under the name',
 holeNote:'The hole sits centered above the name on a round tab for hanging. The base joins the letters at the bottom, great for table signs.',
-lblShapeFile:'Or upload your own SVG model (letter shape/frame, local)',shapeNote:'Upload a silhouette, frame, ornament, sign or decoration as .svg: it is read in your browser, no server. Its outlines are used (path, circle, rect, polygon); scripts, images and external references are ignored for safety.',lblShapeLayer:'Model layer',lblShapeCenter:'Center the name inside and auto-fit',lblShapeSize:'Model width (mm)',lblShapeOffset:'Name offset X / Y (mm)',shapeRemove:'Remove model',lblTemplate:'Template',tplNone:'No template',tplEsfera:'🎄 Christmas ornament',tplLetrero:'Sign',tplMonograma:'Monogram',lblTemplateSize:'Template size (mm)',templateNote:'Ornament: circle with the name inside and a hanging hole. Sign: rectangular plate. Monogram: circle with the initial. The name auto-fits.',lblEngrave:'Engrave layer (blue)',engraveNote:'Adds the inner name outline in blue, GRABADO layer in the DXF, on top of the red cut: LightBurn convention (red = cut, blue = engrave).',lblBacking:'Backing plate / offset',lblBackingOff:'Offset margin (mm)',backingNote:'Outer contour offset around the welded name, to cut a backing plate in another color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF in mm',
+lblShapeFile:'Or upload your own SVG model (letter shape/frame, local)',shapeNote:'Upload a silhouette, frame, ornament, sign or decoration as .svg: it is read in your browser, no server. Its outlines are used (path, circle, rect, polygon); scripts, images and external references are ignored for safety.',lblShapeLayer:'Model layer',lblShapeCenter:'Center the name inside and auto-fit',lblShapeSize:'Model width (mm)',lblShapeOffset:'Name offset X / Y (mm)',shapeRemove:'Remove model',lblTemplate:'Template',tplNone:'No template',tplEsfera:'🎄 Christmas ornament',tplLetrero:'Sign',tplMonograma:'Monogram',lblTemplateSize:'Template size (mm)',templateNote:'Ornament: circle with the name inside and a hanging hole. Sign: rectangular plate. Monogram: circle with the initial. Split: big initial with a band and the name inside the band. The name auto-fits.',lblEngrave:'Engrave layer (blue)',engraveNote:'Adds the inner name outline in blue, GRABADO layer in the DXF, on top of the red cut: LightBurn convention (red = cut, blue = engrave).',lblBacking:'Backing plate / offset',lblBackingOff:'Offset margin (mm)',backingNote:'Outer contour offset around the welded name, to cut a backing plate in another color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF in mm',
 converting:'Converting to outlines…',dxfOk:'Done: DXF in mm with outlined paths.',dxfFail:'Could not generate the DXF',
 vecTitle:'Vectorize an image to SVG for laser cutting',
 vecIntro:'Turn a logo or silhouette into cut paths. Everything happens in your browser: the image is never uploaded. Works best with high contrast and a white background; complex photos do not vectorize well.',
 vecS1:'Upload your image',vecS2:'Adjust the threshold',vecS3:'Size in mm',vecS4:'Download',lblThreshold:'Black/white threshold',lblInvert:'Invert',
 lblMinBlob:'Remove specks smaller than (px)',lblVecWidth:'Final width (mm)',vecNone:'No image yet.',vecAuto:'Auto threshold (Otsu)',lblBlur:'Pre-blur (removes JPEG noise)',lblSimplify:'Simplify nodes, tolerance (px)',lblSmooth:'Curve smoothing (0–3)',lblThreshold:'Black/white threshold (0–255)',
-lblTopper:'Cake topper (bottom stick)',lblTopperLen:'Stick length (mm)',lblTopperW:'Stick width (mm)',lblSlotBase:'Slotted base (tabs + plate)',lblMatThick:'Material thickness (mm)',lblSlotKerf:'Slot kerf (mm)',slotNote:'Generates two tabs under the name and a base plate with thickness + kerf slots, to assemble without glue. Test the fit on scrap first.',lblAdaptive:'Adaptive threshold (Bradley-Roth, for photos with shadows)',lblAdaptT:'Adaptive sensitivity (%)',lblMorph:'Morphology: erosion (−) / dilation (+), px',morphNote:'Dilate to thicken weak strokes or close gaps; erode to thin and separate stuck letters. Applied before tracing.',vecEditTitle:'Pre-editor (on the image itself): crop to the logo, straighten, adjust light and erase specks with the brush before vectorizing.',lblCrop:'Crop % (left / top / right / bottom)',vecRotate:'Rotate 90°',lblAngle:'Straighten (°)',lblBright:'Brightness',lblContrast:'Contrast',lblBrush:'Brush on the canvas',brushNone:'No brush',brushWhite:'Erase (paint white)',brushBlack:'Fill (paint black)',lblBrushSize:'Brush size (px)',vecUndo:'Undo',vecResetEdit:'Reset edits',lblKerf:'Kerf compensation (mm, 0 = off)',kerfNote:'Offsets the contour kerf/2 outward (holes inward), like LightBurn Kerf Offset. Typical 0.1–0.2 mm on 3 mm MDF/acrylic. Do not enable if you already compensate in LightBurn.',lblMinDetail:'Warn about details smaller than (mm)',lblBridges:'Stencil bridges for floating centers',lblBridgeW:'Bridge width (mm)',bridgeNote:'Joins enclosed centers (middle of O, a, e) to the rest of the piece so they do not fall out when cut. Useful minimum ~1.5 mm on wood/acrylic.',lblFlatTol:'Bézier flattening tolerance (mm)',flatTolNote:'Lower = truer name curves and a heavier file. 0.1 mm is a good balance.',lblCamProfile:'CAM export profile',lblWitness:'20×20 mm witness square in export',lblKerfProfile:'Kerf profile by material (editable)',lblNameKerf:'Kerf applied to names/vector (mm)',kerfProfileNote:'Starting values: measure your machine with the gauge and adjust. Do not double-compensate if your CAM already applies kerf.',downloadKerfGauge:'Kerf gauge SVG',downloadKerfGaugeDxf:'Gauge DXF',lblAutoAccent:'Auto-join accents and i/j dots',autoAccentNote:'Shifts small floating pieces down until minimal overlap with the main letter before welding.',lblThicken:'Thicken stroke (mm)',lblMaxWidth:'Max width per piece (mm, 0 = unlimited)',copySvg:'Copy SVG for LightBurn',diagnose:'Cut Traffic Light',listHelp:'Accepts a pasted list or CSV (first column). Use | inside a name to split it into two lines, e.g. Maria|Jose.',lblCsvFile:'Import names CSV (local)',saveProject:'Save project .json',lblProjectFile:'Load project',copyPresetLink:'Copy preset URL',lblCutoff:'Lower cutoff (0–255, dual threshold)',lblUseAlpha:'Use alpha channel (transparent = background)',vecTips:'Tips: crop tight to the logo, use a white background and high contrast. High threshold = thicker strokes and closing gaps; low threshold = cleaner background but light detail is lost. Try auto (Otsu) as a starting point. Raise speck removal until dust disappears, simplify nodes (1 px is usually enough) for a smoother, faster cut, and use smoothing 1–2 on curves; 0 if the logo has important sharp corners. Check the contour count makes sense before cutting.'}};
+lblTopper:'Cake topper (bottom stick)',lblTopperLen:'Stick length (mm)',lblTopperW:'Stick width (mm)',lblSlotBase:'Slotted base (tabs + plate)',lblMatThick:'Material thickness (mm)',lblSlotKerf:'Slot kerf (mm)',slotNote:'Generates two tabs under the name and a base plate with thickness + kerf slots, to assemble without glue. Test the fit on scrap first.',lblAdaptive:'Adaptive threshold (Bradley-Roth, for photos with shadows)',lblAdaptT:'Adaptive sensitivity (%)',lblMorph:'Morphology: erosion (−) / dilation (+), px',morphNote:'Dilate to thicken weak strokes or close gaps; erode to thin and separate stuck letters. Applied before tracing.',vecEditTitle:'Pre-editor (on the image itself): crop to the logo, straighten, adjust light and erase specks with the brush before vectorizing.',lblCrop:'Crop % (left / top / right / bottom)',vecRotate:'Rotate 90°',lblAngle:'Straighten (°)',lblBright:'Brightness',lblContrast:'Contrast',lblBrush:'Brush on the canvas',brushNone:'No brush',brushWhite:'Erase (paint white)',brushBlack:'Fill (paint black)',lblBrushSize:'Brush size (px)',vecUndo:'Undo',vecResetEdit:'Reset edits',lblKerf:'Kerf compensation (mm, 0 = off)',kerfNote:'Offsets the contour kerf/2 outward (holes inward), like LightBurn Kerf Offset. Typical 0.1–0.2 mm on 3 mm MDF/acrylic. Do not enable if you already compensate in LightBurn.',lblMinDetail:'Warn about details smaller than (mm)',lblBridges:'Stencil bridges for floating centers',lblBridgeW:'Bridge width (mm)',bridgeNote:'Joins enclosed centers (middle of O, a, e) to the rest of the piece so they do not fall out when cut. Useful minimum ~1.5 mm on wood/acrylic.',lblFlatTol:'Bézier flattening tolerance (mm)',flatTolNote:'Lower = truer name curves and a heavier file. 0.1 mm is a good balance.',lblCamProfile:'CAM export profile',lblWitness:'20×20 mm witness square in export',lblKerfProfile:'Kerf profile by material (editable)',lblNameKerf:'Kerf applied to names/vector (mm)',kerfProfileNote:'Starting values: measure your machine with the gauge and adjust. Do not double-compensate if your CAM already applies kerf.',downloadKerfGauge:'Kerf gauge SVG',downloadKerfGaugeDxf:'Gauge DXF',lblAutoAccent:'Auto-join accents and i/j dots',autoAccentNote:'Shifts small floating pieces down until minimal overlap with the main letter before welding.',lblThicken:'Thicken stroke (mm)',lblMaxWidth:'Max width per piece (mm, 0 = unlimited)',copySvg:'Copy SVG for LightBurn',diagnose:'Cut Traffic Light',listHelp:'Accepts a pasted list or CSV (first column). Use | inside a name to split it into two lines, e.g. Maria|Jose.',lblCsvFile:'Import names CSV (local)',saveProject:'Save project .json',lblProjectFile:'Load project',copyPresetLink:'Copy preset URL',lblCutoff:'Lower cutoff (0–255, dual threshold)',lblUseAlpha:'Use alpha channel (transparent = background)',tplSplit:'Split monogram',lblArc:'Arched text (curvature °, 0 = straight)',arcNote:'Positive = arch up, negative = arch down. Great for ornaments, round signs and cake toppers.',lblShapeBridges:'SVG Doctor: bridges for inner islands in the model',downloadLbrn2:'LightBurn project .lbrn2',lblCenterline:'Centerline (skeleton) for fine engraving',centerlineNote:'Traces the middle of the stroke instead of the outline: great for engraving signatures, drawings and fine text in one pass. Not for cutting pieces out.',vecTips:'Tips: crop tight to the logo, use a white background and high contrast. High threshold = thicker strokes and closing gaps; low threshold = cleaner background but light detail is lost. Try auto (Otsu) as a starting point. Raise speck removal until dust disappears, simplify nodes (1 px is usually enough) for a smoother, faster cut, and use smoothing 1–2 on curves; 0 if the logo has important sharp corners. Check the contour count makes sense before cutting.'}};
 function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.es[k]||k;}
 function applyLang(next){
   lang=next;document.documentElement.lang=next;
   $('langEs').classList.toggle('active',next==='es');
   $('langEn').classList.toggle('active',next==='en');
-  ['badge','title','lblMode','modeSingle','modeList','lblName','lblNames','lblFont','lblHeight','lblPresets','lblMaterial','lblPrice','lblQty','lblPhone','download','downloadDxf','wa','lblShare','copyLink','shareWa','shareFb','lblHole','lblHoleD','lblBase','holeNote','lblFontFile','lblWeld','weldNote','lblSheet','lblGap','lblShapeFile','lblShapeLayer','lblShapeCenter','lblShapeSize','lblShapeOffset','shapeRemove','lblTemplate','tplNone','tplEsfera','tplLetrero','tplMonograma','lblTemplateSize','templateNote','lblEngrave','engraveNote','lblBacking','lblBackingOff','backingNote','downloadPng','downloadPdf','vecTitle','vecIntro','vecS1','vecS2','vecS3','vecS4','lblThreshold','lblInvert','lblMinBlob','lblVecWidth','vecTips','vecAuto','lblBlur','lblSimplify','lblSmooth','vecEditTitle','lblCrop','vecRotate','lblAngle','lblBright','lblContrast','lblBrush','brushNone','brushWhite','brushBlack','lblBrushSize','vecUndo','vecResetEdit','lblKerf','kerfNote','lblMinDetail','lblBridges','lblBridgeW','bridgeNote','lblFlatTol','flatTolNote','lblTopper','lblTopperLen','lblTopperW','lblSlotBase','lblMatThick','lblSlotKerf','slotNote','lblAdaptive','lblAdaptT','lblMorph','morphNote','lblCamProfile','lblWitness','lblKerfProfile','lblNameKerf','kerfProfileNote','downloadKerfGauge','downloadKerfGaugeDxf','lblAutoAccent','autoAccentNote','lblThicken','lblMaxWidth','copySvg','diagnose','listHelp','lblCsvFile','saveProject','lblProjectFile','copyPresetLink','lblCutoff','lblUseAlpha'].forEach(id=>{const el=$(id);if(el)el.textContent=t(id);});
+  ['badge','title','lblMode','modeSingle','modeList','lblName','lblNames','lblFont','lblHeight','lblPresets','lblMaterial','lblPrice','lblQty','lblPhone','download','downloadDxf','wa','lblShare','copyLink','shareWa','shareFb','lblHole','lblHoleD','lblBase','holeNote','lblFontFile','lblWeld','weldNote','lblSheet','lblGap','lblShapeFile','lblShapeLayer','lblShapeCenter','lblShapeSize','lblShapeOffset','shapeRemove','lblTemplate','tplNone','tplEsfera','tplLetrero','tplMonograma','lblTemplateSize','templateNote','lblEngrave','engraveNote','lblBacking','lblBackingOff','backingNote','downloadPng','downloadPdf','vecTitle','vecIntro','vecS1','vecS2','vecS3','vecS4','lblThreshold','lblInvert','lblMinBlob','lblVecWidth','vecTips','vecAuto','lblBlur','lblSimplify','lblSmooth','vecEditTitle','lblCrop','vecRotate','lblAngle','lblBright','lblContrast','lblBrush','brushNone','brushWhite','brushBlack','lblBrushSize','vecUndo','vecResetEdit','lblKerf','kerfNote','lblMinDetail','lblBridges','lblBridgeW','bridgeNote','lblFlatTol','flatTolNote','lblTopper','lblTopperLen','lblTopperW','lblSlotBase','lblMatThick','lblSlotKerf','slotNote','lblAdaptive','lblAdaptT','lblMorph','morphNote','lblCamProfile','lblWitness','lblKerfProfile','lblNameKerf','kerfProfileNote','downloadKerfGauge','downloadKerfGaugeDxf','lblAutoAccent','autoAccentNote','lblThicken','lblMaxWidth','copySvg','diagnose','listHelp','lblCsvFile','saveProject','lblProjectFile','copyPresetLink','lblCutoff','lblUseAlpha','tplSplit','lblArc','arcNote','lblShapeBridges','downloadLbrn2','lblCenterline','centerlineNote'].forEach(id=>{const el=$(id);if(el)el.textContent=t(id);});
   $('subtitle').innerHTML=t('subtitle');
   if(!customFont)$('fontFileNote').textContent=t('fontFileNote');
   if(!customShape&&$('shapeNote'))$('shapeNote').textContent=t('shapeNote');
@@ -1523,6 +1706,74 @@ function chaikinClosed(poly,iterations){
   pts.push(pts[0].slice());
   return pts;
 }
+function zhangSuen(bin,w,h){
+  // Adelgazamiento Zhang-Suen: esqueleto de 1 px (línea central).
+  const img=Uint8Array.from(bin);
+  const P=(x,y)=>(x<0||y<0||x>=w||y>=h)?0:img[y*w+x];
+  let changed=true,guard=0;
+  while(changed&&guard++<500){
+    changed=false;
+    for(let step=0;step<2;step++){
+      const del=[];
+      for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+        if(!img[y*w+x])continue;
+        const p2=P(x,y-1),p3=P(x+1,y-1),p4=P(x+1,y),p5=P(x+1,y+1),p6=P(x,y+1),p7=P(x-1,y+1),p8=P(x-1,y),p9=P(x-1,y-1);
+        const nb=[p2,p3,p4,p5,p6,p7,p8,p9];
+        const B=nb.reduce((a,v)=>a+v,0);
+        if(B<2||B>6)continue;
+        let A=0;for(let i=0;i<8;i++)if(nb[i]===0&&nb[(i+1)%8]===1)A++;
+        if(A!==1)continue;
+        if(step===0){if(p2*p4*p6!==0||p4*p6*p8!==0)continue;}
+        else{if(p2*p4*p8!==0||p2*p6*p8!==0)continue;}
+        del.push(y*w+x);
+      }
+      if(del.length){changed=true;del.forEach(i=>{img[i]=0;});}
+    }
+  }
+  return img;
+}
+function traceSkeleton(skel,w,h){
+  // Recorre el esqueleto como grafo: polilíneas abiertas entre extremos/ramas.
+  const idx=(x,y)=>y*w+x;
+  const neigh=(x,y)=>{const out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;
+    if(nx<0||ny<0||nx>=w||ny>=h)continue;
+    if(skel[idx(nx,ny)])out.push([nx,ny]);}return out;};
+  const used=new Set();const lines=[];
+  const key=(a,b)=>a[0]+','+a[1]+'>'+b[0]+','+b[1];
+  const walk=(start,next)=>{
+    const line=[start,next];used.add(key(start,next));used.add(key(next,start));
+    let prev=start,cur=next;
+    while(true){
+      const ns=neigh(cur[0],cur[1]).filter(n=>!(n[0]===prev[0]&&n[1]===prev[1])&&!used.has(key(cur,n)));
+      if(!ns.length)break;
+      if(ns.length>1&&neigh(cur[0],cur[1]).length>2)break; // rama: parar
+      // Preferir seguir recto (evita zigzag diagonal)
+      const dx=cur[0]-prev[0],dy=cur[1]-prev[1];
+      ns.sort((a,b)=>((b[0]-cur[0])*dx+(b[1]-cur[1])*dy)-((a[0]-cur[0])*dx+(a[1]-cur[1])*dy));
+      const nx=ns[0];used.add(key(cur,nx));used.add(key(nx,cur));
+      line.push(nx);prev=cur;cur=nx;
+    }
+    return line;
+  };
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(!skel[idx(x,y)])continue;
+    const ns=neigh(x,y);
+    if(ns.length===1||ns.length>2){
+      ns.forEach(n=>{if(!used.has(key([x,y],n)))lines.push(walk([x,y],n));});
+    }
+  }
+  // Lazos sin extremos (círculos): recorrer lo que quede
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(!skel[idx(x,y)])continue;
+    const ns=neigh(x,y).filter(n=>!used.has(key([x,y],n)));
+    if(ns.length)lines.push(walk([x,y],ns[0]));
+  }
+  // Podar espolones cortos de ruido (<=3 px con un extremo libre)
+  const deg=pt=>neigh(pt[0],pt[1]).length;
+  return lines.filter(l=>l.length>2&&!(l.length<=3&&(deg(l[0])<=2||deg(l[l.length-1])<=2)))
+    .map(l=>l.map(pt=>[pt[0]+0.5,pt[1]+0.5]));
+}
 function refinePolys(polys,simplifyEps,smoothIters){
   return polys.map(poly=>{
     let p=simplifyClosed(poly,simplifyEps);
@@ -1676,7 +1927,7 @@ function detectIslands(m){
     const W=600,H=120,ctx=cv.getContext('2d');
     if(!ctx){warn.textContent='';return;}
     ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
-    const text=m.template==='monograma'?(m.text.trim()[0]||'A').toUpperCase():m.text;
+    const text=(m.template==='monograma'||m.template==='split')?(m.text.trim()[0]||'A').toUpperCase():m.text;
     let fs=84;ctx.font=fs+'px '+els.font.value;
     while(ctx.measureText(text).width>W-30&&fs>20){fs-=4;ctx.font=fs+'px '+els.font.value;}
     ctx.fillStyle='#000';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -1729,7 +1980,7 @@ function vectorGeometry(sourcePolys){
   const scale=widthMm/vecState.w;
   const kerf=Math.min(0.5,Math.max(-0.5,Number($('vecKerf')&&$('vecKerf').value)||0));
   let polys=(sourcePolys||vecState.polys).map(poly=>poly.map(([x,y])=>[+(x*scale).toFixed(3),+(y*scale).toFixed(3)]));
-  polys=applyKerf(polys,kerf);
+  if(!vecState.centerline)polys=applyKerf(polys,kerf);
   // Verificación de dimensiones reales: bbox de salida, desplazado a origen positivo.
   let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
   polys.forEach(poly=>poly.forEach(pt=>{minX=Math.min(minX,pt[0]);minY=Math.min(minY,pt[1]);maxX=Math.max(maxX,pt[0]);maxY=Math.max(maxY,pt[1]);}));
@@ -1742,7 +1993,7 @@ function vectorGeometry(sourcePolys){
     bboxW:+(maxX-minX).toFixed(2),bboxH:+(maxY-minY).toFixed(2)};
 }
 async function vectorPolysFinal(){
-  if($('vecBridges')&&$('vecBridges').checked){
+  if(!vecState.centerline&&$('vecBridges')&&$('vecBridges').checked){
     const widthMm=Math.min(600,Math.max(20,Number($('vecWidth').value)||150));
     const scale=widthMm/vecState.w;
     const bridgeWpx=(Number($('vecBridgeW')&&$('vecBridgeW').value)||2)/scale;
@@ -1756,7 +2007,7 @@ async function buildVectorSvg(){
   const g=vectorGeometry(await vectorPolysFinal());if(!g)return '';
   const cam=camProfile(),witness=$('witness')&&$('witness').checked;
   const outH=g.heightMm+(witness?40:0);
-  const body=g.polys.map(poly=>'  <path d="M'+poly.map(pt=>pt[0]+' '+pt[1]).join(' L')+' Z" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>').join('\n');
+  const body=g.polys.map(poly=>'  <path d="M'+poly.map(pt=>pt[0]+' '+pt[1]).join(' L')+(vecState.centerline?'':' Z')+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>').join('\n');
   const wit=witness?'\n  <rect x="10" y="'+(g.heightMm+10)+'" width="20" height="20" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/><!-- cuadro testigo 20x20 mm -->':'';
   return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+g.widthMm+'mm" height="'+outH+'mm" viewBox="0 0 '+g.widthMm+' '+outH+'">\n  <!-- vectorizado local · salida '+g.widthMm+'x'+outH+' mm · diseño '+g.designWidthMm+' mm · kerf '+g.kerf+' mm · perfil CAM '+cam.id+' corte='+cam.cut+' -->\n'+body+wit+'\n</svg>\n';
 }
@@ -1764,7 +2015,7 @@ async function buildVectorDxf(){
   const g=vectorGeometry(await vectorPolysFinal());if(!g)return '';
   const witness=$('witness')&&$('witness').checked;
   const polys=witness?g.polys.concat([[[10,g.heightMm+10],[30,g.heightMm+10],[30,g.heightMm+30],[10,g.heightMm+30],[10,g.heightMm+10]]]):g.polys;
-  return dxfFromGeometry(polys,[],g.heightMm+(witness?40:0),[],[],camProfile());
+  return dxfFromGeometry(polys,[],g.heightMm+(witness?40:0),[],[],camProfile(),!!vecState.centerline);
 }
 function vecProcess(){
   const img=vecState&&vecState.img;
@@ -1806,11 +2057,19 @@ function vecProcess(){
     :binarize(data,w,h,Number($('vecThreshold').value)||140,invert,Number($('vecCutoff').value)||0,$('vecUseAlpha').checked);
   bin=morphBinary(bin,w,h,Math.round(Number($('vecMorph').value)||0));
   bin=removeSmallBlobs(bin,w,h,Number($('vecMinBlob').value)||0);
-  const rawPolys=traceContours(bin,w,h);
+  const centerline=!!($('vecCenterline')&&$('vecCenterline').checked);
+  let rawPolys,polys;
+  if(centerline){
+    rawPolys=traceSkeleton(zhangSuen(bin,w,h),w,h);
+    const eps=Number($('vecSimplify').value)||0;
+    polys=rawPolys.map(l=>eps>0?douglasPeucker(l,eps):l).filter(l=>l.length>1);
+  }else{
+    rawPolys=traceContours(bin,w,h);
+    polys=refinePolys(rawPolys,Number($('vecSimplify').value)||0,Math.round(Number($('vecSmooth').value)||0));
+  }
   const rawNodes=rawPolys.reduce((a,p)=>a+p.length-1,0);
-  const polys=refinePolys(rawPolys,Number($('vecSimplify').value)||0,Math.round(Number($('vecSmooth').value)||0));
   const nodes=polys.reduce((a,p)=>a+p.length-1,0);
-  vecState={img:img,binary:bin,w:w,h:h,polys:polys,rawPolys:rawPolys,lastData:data};
+  vecState={img:img,binary:bin,w:w,h:h,polys:polys,rawPolys:rawPolys,lastData:data,centerline:centerline};
   const out=$('vecCanvas');out.width=w;out.height=h;
   const octx=out.getContext('2d'),imgData=octx.createImageData(w,h);
   for(let i=0;i<w*h;i++){
@@ -1830,6 +2089,7 @@ function vecProcess(){
     (small?(' · ⚠ '+small+(en?' detail(s) under ':' detalle(s) menores de ')+minDetail+' mm'+(en?' may be lost':' pueden perderse')):'');
   $('vecDownloadSvg').disabled=!polys.length;
   $('vecDownloadDxf').disabled=!polys.length;
+  const lb=$('vecDownloadLbrn2');if(lb)lb.disabled=!polys.length;
   $('vecStatus').textContent=polys.length?(en?'Ready to download. Check output size above.':'Listo para descargar. Verifica el tamaño de salida arriba.'):(en?'No shapes found: adjust the threshold.':'No se encontraron formas: ajusta el umbral.');
 }
 $('vecFile').addEventListener('change',e=>{
@@ -1856,7 +2116,7 @@ syncPair('vecAngle','vecAngleNum');syncPair('vecBright','vecBrightNum');syncPair
 syncPair('vecBrushSize','vecBrushSizeNum');syncPair('vecAdaptT','vecAdaptTNum');syncPair('vecMorph','vecMorphNum');
 syncPair('vecKerf','vecKerfNum');syncPair('vecBridgeW','vecBridgeWNum');syncPair('flatTol','flatTolNum');
 ['cropL','cropT','cropR','cropB'].forEach(id=>$(id).addEventListener('change',()=>{if(vecState&&vecState.img)vecProcess();}));
-['vecAdaptive','vecBridges','vecMinDetail'].forEach(id=>$(id).addEventListener('input',()=>{if(vecState&&vecState.img)vecProcess();}));
+['vecAdaptive','vecBridges','vecMinDetail','vecCenterline'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{if(vecState&&vecState.img)vecProcess();});});
 $('vecRotate').addEventListener('click',()=>{vecPushUndo();vecEdit.rot=(vecEdit.rot+90)%360;if(vecState&&vecState.img)vecProcess();});
 $('vecUndo').addEventListener('click',()=>{const snap=vecUndoStack.pop();if(snap)vecRestore(snap);});
 $('vecResetEdit').addEventListener('click',()=>{vecPushUndo();vecEdit={rot:0,strokes:[]};
@@ -1892,6 +2152,7 @@ $('vecAuto').addEventListener('click',()=>{
 ['vecInvert','vecBlur','vecWidth'].forEach(id=>$(id).addEventListener('input',()=>{if(vecState&&vecState.img)vecProcess();}));
 $('vecDownloadSvg').addEventListener('click',async()=>{try{save(await buildVectorSvg(),'imagen-vectorizada-laser.svg');}catch(e){$('vecStatus').textContent=(lang==='en'?'Bridge error: ':'Error de puentes: ')+e.message;}});
 $('vecDownloadDxf').addEventListener('click',async()=>{try{save(await buildVectorDxf(),'imagen-vectorizada-laser.dxf');}catch(e){$('vecStatus').textContent=(lang==='en'?'Bridge error: ':'Error de puentes: ')+e.message;}});
+(function(){const b=$('vecDownloadLbrn2');if(b)b.addEventListener('click',async()=>{try{save(await buildVectorLbrn2(),'imagen-vectorizada-laser.lbrn2');$('vecStatus').textContent=lang==='en'?'Done: LightBurn project. Set speed/power per layer.':'Listo: proyecto LightBurn. Ajusta velocidad/potencia por capa.';}catch(e){$('vecStatus').textContent=(lang==='en'?'Error: ':'Error: ')+e.message;}});})();
 
 
 // ---------- P0/P1/P2: CAM, semáforo, portapapeles, proyecto ----------
@@ -2012,7 +2273,7 @@ syncPair('vecCutoff','vecCutoffNum');
 ['vecUseAlpha'].forEach(id=>$(id).addEventListener('input',()=>{if(vecState&&vecState.img)vecProcess();}));
 try{const preset=decodePresetHash(location.hash);if(preset)applyProjectState(preset);}catch(e){}
 
-window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;},otsuThreshold:otsuThreshold,boxBlurData:boxBlurData,simplifyClosed:simplifyClosed,chaikinClosed:chaikinClosed,refinePolys:refinePolys,vecProcess:vecProcess,getVecState:function(){return vecState;},setTemplate:setTemplate,getTemplate:function(){return template;},collectShapes:collectShapes,offsetRing:offsetRing,roundedRectRing:roundedRectRing,pngSize:pngSize,buildPngBlob:buildPngBlob,buildPdf:buildPdf,buildPdfFromShapes:buildPdfFromShapes,binarizeAdaptive:binarizeAdaptive,morphBinary:morphBinary,kerfOffsetRing:kerfOffsetRing,applyKerf:applyKerf,findBridges:findBridges,bridgedPolys:bridgedPolys,smallDetailCount:smallDetailCount,detectIslands:detectIslands,applyBrightnessContrast:applyBrightnessContrast,vectorGeometry:vectorGeometry,getVecEdit:function(){return vecEdit;},setVecEdit:function(v){vecEdit=v;},camProfile:camProfile,parseNameList:parseNameList,nameLines:nameLines,transformItemRings:transformItemRings,dedupePolys:dedupePolys,duplicateSegmentCount:duplicateSegmentCount,diagnosePolys:diagnosePolys,kerfGaugeShapes:kerfGaugeShapes,buildKerfGaugeSvg:buildKerfGaugeSvg,buildKerfGaugeDxf:buildKerfGaugeDxf,copyTextCascade:copyTextCascade,collectProjectState:collectProjectState,applyProjectState:applyProjectState,encodePresetHash:encodePresetHash,decodePresetHash:decodePresetHash,runDiagnose:runDiagnose,parseCustomSvg:parseCustomSvg,setCustomShape:setCustomShape,getCustomShape:function(){return customShape;},shapePlaced:shapePlaced,parseSvgPath:parseSvgPath};
+window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;},otsuThreshold:otsuThreshold,boxBlurData:boxBlurData,simplifyClosed:simplifyClosed,chaikinClosed:chaikinClosed,refinePolys:refinePolys,vecProcess:vecProcess,getVecState:function(){return vecState;},setTemplate:setTemplate,getTemplate:function(){return template;},collectShapes:collectShapes,offsetRing:offsetRing,roundedRectRing:roundedRectRing,pngSize:pngSize,buildPngBlob:buildPngBlob,buildPdf:buildPdf,buildPdfFromShapes:buildPdfFromShapes,binarizeAdaptive:binarizeAdaptive,morphBinary:morphBinary,kerfOffsetRing:kerfOffsetRing,applyKerf:applyKerf,findBridges:findBridges,bridgedPolys:bridgedPolys,smallDetailCount:smallDetailCount,detectIslands:detectIslands,applyBrightnessContrast:applyBrightnessContrast,vectorGeometry:vectorGeometry,getVecEdit:function(){return vecEdit;},setVecEdit:function(v){vecEdit=v;},camProfile:camProfile,parseNameList:parseNameList,nameLines:nameLines,transformItemRings:transformItemRings,dedupePolys:dedupePolys,duplicateSegmentCount:duplicateSegmentCount,diagnosePolys:diagnosePolys,kerfGaugeShapes:kerfGaugeShapes,buildKerfGaugeSvg:buildKerfGaugeSvg,buildKerfGaugeDxf:buildKerfGaugeDxf,copyTextCascade:copyTextCascade,collectProjectState:collectProjectState,applyProjectState:applyProjectState,encodePresetHash:encodePresetHash,decodePresetHash:decodePresetHash,runDiagnose:runDiagnose,parseCustomSvg:parseCustomSvg,buildLbrn2:buildLbrn2,buildLbrn2FromShapes:buildLbrn2FromShapes,buildVectorLbrn2:buildVectorLbrn2,lbrn2OrderInsideOut:lbrn2OrderInsideOut,zhangSuen:zhangSuen,traceSkeleton:traceSkeleton,arcTransformRings:arcTransformRings,setCustomShape:setCustomShape,getCustomShape:function(){return customShape;},shapePlaced:shapePlaced,parseSvgPath:parseSvgPath};
 render();
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(render);}
 </script>
