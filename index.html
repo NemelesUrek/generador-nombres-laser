@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generador de nombres para corte láser — SVG gratis</title>
-<meta name="description" content="Genera nombres en SVG para corte láser en MDF, acrílico y madera. Calcula tamaño real en mm, estima precio y pide por WhatsApp. Gratis y sin registro.">
+<meta name="description" content="Genera nombres en SVG para corte láser en MDF, acrílico y madera. Fuentes cursivas, tamaño real en mm, precio estimado y pedido por WhatsApp. Gratis y sin registro.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Generador de nombres para corte láser — SVG gratis">
+<meta property="og:description" content="Nombres en SVG para MDF, acrílico y madera con fuentes cursivas, tamaño real en mm y precio estimado. Gratis, sin registro, directo en tu navegador.">
+<meta property="og:url" content="https://nemelesurek.github.io/generador-nombres-laser/">
+<meta property="og:image" content="https://opengraph.githubassets.com/1/NemelesUrek/generador-nombres-laser">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Generador de nombres para corte láser — SVG gratis">
+<meta name="twitter:description" content="Nombres en SVG para corte láser con fuentes cursivas, tamaño real en mm y precio estimado. Gratis y sin registro.">
+<meta name="twitter:image" content="https://opengraph.githubassets.com/1/NemelesUrek/generador-nombres-laser">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Pacifico&family=Satisfy&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#f0883e;--accent2:#58a6ff}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
@@ -18,7 +31,7 @@ label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}input,se
 .stat b{display:block;font-size:19px}.stat span{font-size:12px;color:var(--muted)}
 button,a.btn{display:inline-block;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;text-decoration:none;margin:14px 8px 0 0}
 .primary{background:var(--accent);color:#161006}.ghost{background:transparent;color:var(--accent2);border:1px solid var(--accent2)}
-.note{font-size:13px;color:var(--muted)}footer{color:var(--muted);font-size:13px;margin-top:28px}
+.note{font-size:13px;color:var(--muted)}.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.presets button{margin:0;padding:9px 12px;background:#0d1117;color:var(--text);border:1px solid var(--line)}.presets button.active{border-color:var(--accent);color:var(--accent)}.share{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}footer{color:var(--muted);font-size:13px;margin-top:28px}
 </style>
 </head>
 <body>
@@ -32,14 +45,24 @@ button,a.btn{display:inline-block;border:0;border-radius:10px;padding:12px 16px;
 <div class="row">
 <div><label for="font">Estilo</label>
 <select id="font">
-<option value="'Segoe Script','Brush Script MT',cursive">Cursiva elegante</option>
-<option value="'Comic Sans MS','Chalkboard SE',cursive">Redonda amigable</option>
-<option value="Georgia,'Times New Roman',serif">Serif clásica</option>
-<option value="'Arial Black',Arial,sans-serif">Gruesa moderna</option>
-<option value="'Courier New',monospace">Monoespaciada</option>
+<option value="'Great Vibes',cursive" data-name="Great Vibes">Great Vibes — cursiva de boda</option>
+<option value="'Pacifico',cursive" data-name="Pacifico">Pacifico — retro redonda</option>
+<option value="'Dancing Script',cursive" data-name="Dancing Script">Dancing Script — manuscrita</option>
+<option value="'Satisfy',cursive" data-name="Satisfy">Satisfy — cursiva suave</option>
+<option value="'Segoe Script','Brush Script MT',cursive" data-name="Segoe Script">Cursiva elegante (sistema)</option>
+<option value="'Comic Sans MS','Chalkboard SE',cursive" data-name="Comic Sans MS">Redonda amigable</option>
+<option value="Georgia,'Times New Roman',serif" data-name="Georgia">Serif clásica</option>
+<option value="'Arial Black',Arial,sans-serif" data-name="Arial Black">Gruesa moderna</option>
+<option value="'Courier New',monospace" data-name="Courier New">Monoespaciada</option>
 </select></div>
 <div><label for="height">Alto de letra (mm)</label>
 <input id="height" type="number" value="110" min="20" max="400" step="5"></div>
+</div>
+<label>Tamaños comunes</label>
+<div class="presets" role="group" aria-label="Tamaños comunes">
+<button type="button" data-height="110" class="active">Esfera · 110 mm</button>
+<button type="button" data-height="150">Letrero · 150 mm</button>
+<button type="button" data-height="200">Nombre grande · 200 mm</button>
 </div>
 <div class="row">
 <div><label for="material">Material</label>
@@ -50,10 +73,18 @@ button,a.btn{display:inline-block;border:0;border-radius:10px;padding:12px 16px;
 <div><label for="price">Precio base por pieza ($)</label>
 <input id="price" type="number" value="15" min="0" step="1"></div>
 </div>
+<label for="qty">Cantidad de piezas</label>
+<input id="qty" type="number" value="1" min="1" max="999" step="1">
 <label for="phone">WhatsApp del taller (opcional, con lada)</label>
 <input id="phone" inputmode="tel" placeholder="521234567890" autocomplete="off">
 <button class="primary" id="download">Descargar SVG</button>
 <a class="btn ghost" id="wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+<div class="share">
+<label>Comparte esta herramienta con otro taller</label>
+<button type="button" class="ghost" id="copyLink">Copiar enlace</button>
+<a class="btn ghost" id="shareWa" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+<a class="btn ghost" id="shareFb" target="_blank" rel="noopener">Compartir en Facebook</a>
+</div>
 <p class="note">El SVG lleva el texto como texto: en LightBurn o Inkscape conviértelo a curvas/trazados antes de cortar, y verifica que la fuente exista en esa computadora.</p>
 </section>
 <section class="card" aria-label="Vista previa">
@@ -61,7 +92,7 @@ button,a.btn{display:inline-block;border:0;border-radius:10px;padding:12px 16px;
 <div class="stats">
 <div class="stat"><b id="w">–</b><span>ancho aprox. mm</span></div>
 <div class="stat"><b id="h">–</b><span>alto mm</span></div>
-<div class="stat"><b id="p">–</b><span>precio estimado</span></div>
+<div class="stat"><b id="p">–</b><span id="pLabel">precio total estimado</span></div>
 </div>
 <p class="note">El ancho se estima midiendo la fuente en tu navegador; el tamaño final depende de la fuente instalada al convertir a curvas. El precio es una estimación editable, no una cotización.</p>
 </section>
@@ -71,7 +102,8 @@ button,a.btn{display:inline-block;border:0;border-radius:10px;padding:12px 16px;
 <canvas id="measure" hidden></canvas>
 <script>
 const $=id=>document.getElementById(id);
-const els={name:$('name'),font:$('font'),height:$('height'),material:$('material'),price:$('price'),phone:$('phone')};
+const els={name:$('name'),font:$('font'),height:$('height'),material:$('material'),price:$('price'),qty:$('qty'),phone:$('phone')};
+const DEMO='https://nemelesurek.github.io/generador-nombres-laser/';
 function metrics(){
   const text=(els.name.value||'Nombre').trim()||'Nombre';
   const heightMm=Math.min(400,Math.max(20,Number(els.height.value)||110));
@@ -80,22 +112,30 @@ function metrics(){
   if(ctx){ctx.font=fontPx+'px '+els.font.value;widthMm=Math.round(ctx.measureText(text).width/fontPx*heightMm*0.72);}
   else{widthMm=Math.round(text.length*heightMm*0.45);}
   const price=Math.max(0,Number(els.price.value)||0);
-  return {text,heightMm,widthMm,price,material:els.material.value};
+  const qty=Math.min(999,Math.max(1,Math.floor(Number(els.qty.value)||1)));
+  const opt=els.font.selectedOptions&&els.font.selectedOptions[0];
+  const fontName=(opt&&opt.dataset&&opt.dataset.name)||els.font.value;
+  return {text,heightMm,widthMm,price,qty,total:price*qty,fontName,material:els.material.value};
 }
 function render(){
   const m=metrics(), prev=$('namePreview');
   prev.textContent=m.text; prev.style.fontFamily=els.font.value;
   prev.style.fontSize=Math.min(120,Math.max(34,420/Math.max(4,m.text.length)))+'px';
   $('w').textContent=m.widthMm; $('h').textContent=m.heightMm;
-  $('p').textContent='$'+m.price.toLocaleString('es-MX');
-  const msg='Hola, quiero cotizar el nombre "'+m.text+'" en '+m.material+', '+m.heightMm+' mm de alto (ancho aprox. '+m.widthMm+' mm).';
+  $('p').textContent='$'+m.total.toLocaleString('es-MX');
+  $('pLabel').textContent=m.qty>1?('total estimado · '+m.qty+' piezas'):'precio total estimado';
+  document.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('active',Number(b.dataset.height)===m.heightMm));
+  const msg='Hola, quiero cotizar '+m.qty+' pieza(s) del nombre "'+m.text+'" en '+m.material+', fuente '+m.fontName+', '+m.heightMm+' mm de alto (ancho aprox. '+m.widthMm+' mm).';
   const phone=els.phone.value.replace(/\D/g,'');
   $('wa').href='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
+  const shareText='Mira esta herramienta gratis para talleres de corte láser: genera nombres en SVG con fuentes cursivas, tamaño real en mm y precio estimado 👉 '+DEMO;
+  $('shareWa').href='https://wa.me/?text='+encodeURIComponent(shareText);
+  $('shareFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(DEMO);
 }
 function buildSvg(){
   const m=metrics(), pad=10, w=m.widthMm+pad*2, h=m.heightMm+pad*2;
   const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+w+' '+h+'">\n  <!-- '+esc(m.material)+' · alto de letra '+m.heightMm+' mm · convertir texto a curvas antes de cortar -->\n  <text x="'+(w/2)+'" y="'+(h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+m.heightMm+'" fill="none" stroke="#ff0000" stroke-width="0.1">'+esc(m.text)+'</text>\n</svg>\n';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'mm" height="'+h+'mm" viewBox="0 0 '+w+' '+h+'">\n  <!-- '+esc(m.material)+' · fuente: '+esc(m.fontName)+' · alto de letra '+m.heightMm+' mm · convertir texto a curvas antes de cortar -->\n  <text x="'+(w/2)+'" y="'+(h/2)+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+m.heightMm+'" fill="none" stroke="#ff0000" stroke-width="0.1">'+esc(m.text)+'</text>\n</svg>\n';
 }
 function downloadSvg(){
   const m=metrics();
@@ -105,8 +145,16 @@ function downloadSvg(){
   a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 Object.values(els).forEach(el=>el.addEventListener('input',render));
+document.querySelectorAll('.presets button').forEach(b=>b.addEventListener('click',()=>{els.height.value=b.dataset.height;render();}));
+$('copyLink').addEventListener('click',async()=>{
+  const btn=$('copyLink');
+  try{await navigator.clipboard.writeText(DEMO);btn.textContent='¡Enlace copiado!';}
+  catch(e){btn.textContent=DEMO;}
+  setTimeout(()=>{btn.textContent='Copiar enlace';},2500);
+});
 $('download').addEventListener('click',downloadSvg);
 render();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(render);}
 </script>
 </body>
 </html>
