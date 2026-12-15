@@ -28,6 +28,10 @@ Abre `index.html` en cualquier navegador. No necesita instalación ni internet.
 
 Free single-file web tool that generates laser-cutting name SVGs at real millimeter size, with live preview, width estimation, a price estimator and a WhatsApp order link. Open `index.html` in any browser; convert text to outlines in LightBurn/Inkscape before cutting.
 
+## Apoya el proyecto
+
+Si esta herramienta te sirvió en tu taller, apóyame con una ⭐ estrella en este repositorio y siguiendo nuestra página de Facebook [3Dx77](https://www.facebook.com/3Dx77print), donde subimos productos personalizados en impresión 3D y corte láser, ideas y promociones. ¡Gracias!
+
 ## Autor
 
 [NemelesUrek](https://github.com/NemelesUrek) — impresión 3D, corte láser y desarrollo de software en Jilotepec, México.
