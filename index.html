@@ -183,7 +183,7 @@ main{max-width:1440px}
 </head>
 <body>
 <main>
-<div class="topbar"><span class="badge" id="badge">Nuevo: ancho exacto, score y cuellos débiles · v7</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
+<div class="topbar"><span class="badge" id="badge">Nuevo: capas y cuellos corregidos · v8</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
 <div class="brandRow"><a class="brandLogo" id="brandLogo" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" aria-label="3Dx77 en Facebook"><svg viewBox="0 0 64 64" role="img" aria-label="3Dx77"><rect width="64" height="64" rx="14" fill="#1E3F32"/><rect x="4.5" y="4.5" width="55" height="55" rx="10.5" fill="none" stroke="#C59B47" stroke-width="1.5"/><text x="32" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#FAF7F2">3Dx</text><line x1="16" y1="35" x2="48" y2="35" stroke="#C59B47" stroke-width="1.2"/><text x="32" y="51" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#C59B47">77</text></svg><span>3Dx77<small data-es="Impresión 3D y corte láser · Jilotepec" data-en="3D printing and laser cutting · Jilotepec">Impresión 3D y corte láser · Jilotepec</small></span></a><a id="fbHeaderLink" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700" data-es="Síguenos en Facebook: 3Dx77" data-en="Follow us on Facebook: 3Dx77">Síguenos en Facebook: 3Dx77</a></div>
 <h1 id="title">Generador de nombres para corte láser</h1>
 <p class="sub" id="subtitle">Gratis · Sin cuenta · Todo en tu navegador</p>
@@ -363,8 +363,8 @@ Lucía</textarea>
 <div class="pair"><input type="range" id="thickenRange" min="0" max="3" step="0.1" value="0" aria-label="Thicken"><input type="number" id="thicken" min="0" max="3" step="0.1" value="0"></div>
 <label for="maxWidth" id="lblMaxWidth">Ancho máximo por pieza (mm, 0 = sin límite)</label>
 <input type="number" id="maxWidth" value="0" min="0" max="3000" step="5"></div>
-<div><label for="targetWidth">Ancho exacto objetivo (mm, 0 = no)</label><div class="pair"><input type="number" id="targetWidth" value="0" min="0" max="3000" step="5"><button type="button" class="ghost" id="fitWidth">Ajustar alto</button></div><p class="note">Como WeldWords: fija el ancho final y recalcula el alto proporcional.</p></div>
-<div><label class="check"><input type="checkbox" id="scoreOutline"> Capa score (marcado) del contorno en SVG</label><p class="note">Copia azul del corte para marcar sin cortar, capa separada como en LightBurn/WeldWords.</p></div>
+<div><label for="targetWidth">Ancho exacto objetivo (mm, 0 = no)</label><div class="pair"><input type="number" id="targetWidth" value="0" min="0" max="3000" step="5"><button type="button" class="ghost" id="fitWidth">Ajustar alto</button></div><p class="note">Fija el ancho final y recalcula el alto proporcional.</p></div>
+<div><label class="check"><input type="checkbox" id="scoreOutline"> Capa score (marcado) del contorno en SVG</label><p class="note">Copia verde desplazada hacia adentro para marcar sin duplicar el contorno de corte; capa separada del grabado azul.</p></div>
 </div>
 </details>
 </section>
@@ -643,13 +643,13 @@ function render(){
 }
 function layout(items,sheetW,sheetH,gap){
   // Nesting por filas en hojas sheetW×sheetH; hojas extra se apilan abajo.
-  let x=gap,y=gap,rowH=0,sheet=0,overflow=0;const pos=[];
+  let x=gap,y=gap,rowH=0,sheet=0,overflow=0;const pos=new Array(items.length);const order=items.map((it,i)=>i).sort((a,b)=>items[b].h-items[a].h);
   const sheetGap=20;
-  items.forEach(it=>{
+  order.forEach(idx=>{const it=items[idx];
     if(it.w>sheetW-2*gap||it.h>sheetH-2*gap)overflow++;
     if(x>gap&&x+it.w>sheetW-gap){x=gap;y+=rowH+gap;rowH=0;}
     if(y>gap&&y+it.h>sheetH-gap){sheet++;x=gap;y=gap;rowH=0;}
-    pos.push({x:x,y:y+sheet*(sheetH+sheetGap),sheet:sheet});
+    pos[idx]={x:x,y:y+sheet*(sheetH+sheetGap),sheet:sheet};
     x+=it.w+gap;rowH=Math.max(rowH,it.h);
   });
   const sheets=sheet+1;
@@ -894,7 +894,7 @@ function buildTextSvg(){
   const witnessSvg=m.witness?'  <rect x="10" y="'+(lay.height+10)+'" width="20" height="20" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/><!-- cuadro testigo 20x20 mm -->\n':'';
   const outH=lay.height+(m.witness?40:0);
   const groups='  <g id="capa-corte" fill="none" stroke="'+cam.cut+'" stroke-width="0.1">\n'+cut+'  </g>\n'+(eng?'  <g id="capa-grabado" fill="none" stroke="'+cam.engrave+'" stroke-width="0.1">\n'+eng+'  </g>\n':'');
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+lay.width+'mm" height="'+outH+'mm" viewBox="0 0 '+lay.width+' '+outH+'">\n  <!-- '+esc(m.material)+' · fuente: '+esc(m.fontName)+' · plantilla: '+m.template+' · TEXTO: convertir a curvas antes de cortar · perfil CAM '+cam.id+' corte='+cam.cut+' grabado='+cam.engrave+' -->\n'+sheetRects(lay)+witnessSvg+groups+'</svg>\n';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+lay.width+'mm" height="'+outH+'mm" viewBox="0 0 '+lay.width+' '+outH+'">\n  <!-- '+esc(m.material)+' · fuente: '+esc(m.fontName)+' · plantilla: '+m.template+' · TEXTO: convertir a curvas antes de cortar · perfil CAM '+cam.id+' corte='+cam.cut+' grabado='+cam.engrave+' -->\n'+ '<!-- hoja de referencia no incluida en el archivo de corte -->'+witnessSvg+groups+'</svg>\n';
 }
 let otPromise=null;const fontCache={};let customFont=null,customFontName='';
 function loadOpentype(){
@@ -1020,7 +1020,7 @@ async function buildGeometry(){
   let weldError='',backingError='';
   let pc=null;
   if(m.weld||m.backing||m.autoAccent||m.thicken){try{pc=await loadPolygonClipping();}catch(e){if(m.weld)weldError=e.message;if(m.backing)backingError=e.message;}}
-  items.forEach(it=>{try{it.rings=transformItemRings(pc,it,m);}catch(e){it.rings=flattenCommands(it.commands,it.dx,it.dy,10);weldError=e.message;}});
+  order.forEach(idx=>{const it=items[idx];try{it.rings=transformItemRings(pc,it,m);}catch(e){it.rings=flattenCommands(it.commands,it.dx,it.dy,10);weldError=e.message;}});
   if(m.weld&&pc)items.forEach(it=>{try{it.welded=weldItem(pc,it);}catch(e){it.welded=null;weldError=e.message;}});
   else items.forEach(it=>{it.welded=null;});
   if(m.shapeBridges&&m.shape){
@@ -1033,7 +1033,7 @@ async function buildGeometry(){
     }
   }
   if(m.backing){
-    items.forEach(it=>{
+    order.forEach(idx=>{const it=items[idx];
       try{
         if(!pc)throw new Error(backingError||'sin polygon-clipping');
         it.backingPolys=backingForItem(pc,it,m,off);
@@ -1045,7 +1045,7 @@ async function buildGeometry(){
     });
   }
   if(m.engrave){
-    items.forEach(it=>{
+    order.forEach(idx=>{const it=items[idx];
       const rings=it.welded||it.rings||flattenCommands(it.commands,it.dx,it.dy,10);
       const cx=it.ox+it.pieceW/2,cy=it.oy+it.pieceH/2+(m.template==='esfera'?it.pieceH*0.05:0);
       const gc={x:it.dx+it.bb.x1+it.gw/2,y:it.dy+it.bb.y1+it.gh/2};
@@ -1268,7 +1268,7 @@ function diagnosePolys(polys,circles,opts){
   if(islands>0&&opts.expectOnePiece)level='red';
   else if(narrow>0||dupSeg>0||small>0||nodes>8000)level='yellow';
   if(dupRings>0&&level==='green')level='yellow';
-  const weakNeckMm=boxes.length?Math.min.apply(null,boxes.map(b=>Math.min(b.x2-b.x1,b.y2-b.y1))):0;
+  let weakNeckMm=0;{let best=1e9;const polys2=(clean||[]);for(const r of polys2){const pts=r.pts||r;if(!pts||pts.length<4)continue;for(let i=0;i<pts.length;i++){for(let j=0;j<pts.length;j++){if(Math.abs(i-j)<=1||(i===0&&j===pts.length-1)||(j===0&&i===pts.length-1))continue;const a=pts[j],b=pts[(j+1)%pts.length],px=pts[i][0],py=pts[i][1];const dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1;let t=((px-a[0])*dx+(py-a[1])*dy)/L2;t=Math.max(0,Math.min(1,t));const d=Math.hypot(px-(a[0]+t*dx),py-(a[1]+t*dy));if(d>0.01&&d<best)best=d;}}}weakNeckMm=best<1e9?best:0;}
   return {level:level,components:grouped.length,islands:islands,narrow:narrow,weakNeckMm:+weakNeckMm.toFixed(2),duplicateSegments:dupSeg,duplicateRings:dupRings,nodes:nodes,smallDetails:small,circles:(circles||[]).length};
 }
 function kerfGaugeShapes(){
@@ -1304,9 +1304,9 @@ async function buildPathsSvg(){
       +it.rects.map(r=>'  <rect x="'+r.x.toFixed(2)+'" y="'+r.y.toFixed(2)+'" width="'+r.w.toFixed(2)+'" height="'+r.h.toFixed(2)+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>\n').join('')).join('');
   }
   eng=sh.engravePolys.map(r=>pathEl(r,cam.engrave)).join('')+sh.engraveCircles.map(c=>circEl(c,cam.engrave)).join('');
-  const score=($('scoreOutline')&&$('scoreOutline').checked)?sh.cutPolys.map(r=>pathEl(r,'#0000ff')).join(''):'';
+  const score=($('scoreOutline')&&$('scoreOutline').checked)?'<g id="capa-score" transform="translate('+(g.lay.width/2)+' '+(g.lay.height/2)+') scale(0.98) translate('+(-g.lay.width/2)+' '+(-g.lay.height/2)+')">'+sh.cutPolys.map(r=>pathEl(r,'#00a000')).join('')+'</g>':'';
   const groups='  <g id="capa-corte">\n'+cut+'  </g>\n'+(eng?'  <g id="capa-grabado">\n'+eng+'  </g>\n':'')+(score?'  <g id="capa-score">\n'+score+'  </g>\n':'');
-  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+g.lay.width+'mm" height="'+g.lay.height+'mm" viewBox="0 0 '+g.lay.width+' '+g.lay.height+'">\n  <!-- '+esc(m.material)+' · fuente: '+esc(m.fontName)+' · plantilla: '+m.template+' · convertido a curvas, listo para cortar · perfil CAM '+cam.id+' corte='+cam.cut+' grabado='+cam.engrave+' -->\n'+sheetRects(g.lay)+groups+'</svg>\n';
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+g.lay.width+'mm" height="'+g.lay.height+'mm" viewBox="0 0 '+g.lay.width+' '+g.lay.height+'">\n  <!-- '+esc(m.material)+' · fuente: '+esc(m.fontName)+' · plantilla: '+m.template+' · convertido a curvas, listo para cortar · perfil CAM '+cam.id+' corte='+cam.cut+' grabado='+cam.engrave+' -->\n'+ '<!-- hoja de referencia no incluida en el archivo de corte -->'+groups+'</svg>\n';
 }
 function flattenCommands(commands,dx,dy,steps){
   const tolEl=$('flatTol');const tol=tolEl?Math.min(1,Math.max(0.01,Number(tolEl.value)||0.1)):0.1;
@@ -2347,7 +2347,7 @@ function semaphoreText(d){
     d.components+(en?' component(s), ':' componente(s), ')+d.islands+(en?' loose island(s), ':' isla(s) suelta(s), ')+
     d.narrow+(en?' narrow join(s) <1.5mm approx., ':' unión(es) estrecha(s) <1.5mm aprox., ')+
     d.duplicateSegments+(en?' duplicate segment(s), ':' segmento(s) duplicado(s), ')+
-    d.nodes+(en?' nodes, ':' nodos, ')+d.smallDetails+(en?' small detail(s).':' detalle(s) pequeño(s).')+(d.weakNeckMm?(' '+(en?'Thinnest piece ~':'Pieza más fina ~')+d.weakNeckMm+' mm.'):'')+
+    d.nodes+(en?' nodes, ':' nodos, ')+d.smallDetails+(en?' small detail(s).':' detalle(s) pequeño(s).')+(d.weakNeckMm?(' '+(en?'Thinnest piece ~':'Cuello más fino aprox. ~')+d.weakNeckMm+' mm.'):'')+
     (d.level==='red'?(en?' Fix loose pieces before cutting.':' Corrige piezas sueltas antes de cortar.'):'');
 }
 async function runDiagnose(){
