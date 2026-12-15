@@ -148,11 +148,30 @@ main{max-width:1440px}
  .vecPreview canvas{width:min(100%,52dvh);height:auto}
  .vecConfig .steps{grid-template-columns:1fr}
 }
+
+/* Layout v3: costado desde 721px, arriba sticky en movil */
+@media(min-width:721px){
+ .layout{grid-template-columns:minmax(0,1fr) minmax(320px,520px);grid-template-areas:"config preview";align-items:start}
+ .configCol{grid-area:config;max-height:calc(100dvh - 24px);overflow-y:auto;padding-right:8px}
+ .previewCard{grid-area:preview;position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto}
+ .vecLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,520px);grid-template-areas:"config preview";gap:16px;align-items:start}
+ .vecConfig{grid-area:config;max-height:calc(100dvh - 24px);overflow-y:auto;padding-right:8px}
+ .vecConfig .steps{grid-template-columns:1fr}
+ .vecPreview{grid-area:preview;position:sticky;top:12px;text-align:center}
+ .vecPreview canvas{width:100%;height:auto}
+}
+@media(max-width:720px){
+ .layout{display:flex;flex-direction:column}
+ .previewCard{position:sticky;top:8px;z-index:30;order:-1;max-height:46dvh;overflow-y:auto}
+ .vecLayout{display:flex;flex-direction:column;gap:12px}
+ .vecPreview{position:sticky;top:8px;z-index:30;order:-1}
+ .vecConfig .steps{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <main>
-<div class="topbar"><span class="badge" id="badge">Nuevo: SVG a curvas + DXF + vectorizador</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
+<div class="topbar"><span class="badge" id="badge">Nuevo: vista previa de costado · v3</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="themeBtn" id="themeBtn" aria-label="Cambiar tema claro u oscuro">☀ Tema claro</button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" id="langEs" class="active">ES</button><button type="button" id="langEn">EN</button></div></div></div>
 <div class="brandRow"><a class="brandLogo" id="brandLogo" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" aria-label="3Dx77 en Facebook"><svg viewBox="0 0 64 64" role="img" aria-label="3Dx77"><rect width="64" height="64" rx="14" fill="#1E3F32"/><rect x="4.5" y="4.5" width="55" height="55" rx="10.5" fill="none" stroke="#C59B47" stroke-width="1.5"/><text x="32" y="29" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#FAF7F2">3Dx</text><line x1="16" y1="35" x2="48" y2="35" stroke="#C59B47" stroke-width="1.2"/><text x="32" y="51" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#C59B47">77</text></svg><span>3Dx77<small data-es="Impresión 3D y corte láser · Jilotepec" data-en="3D printing and laser cutting · Jilotepec">Impresión 3D y corte láser · Jilotepec</small></span></a><a id="fbHeaderLink" href="https://www.facebook.com/3Dx77print" target="_blank" rel="noopener" style="color:var(--accent2);font-weight:700" data-es="Síguenos en Facebook: 3Dx77" data-en="Follow us on Facebook: 3Dx77">Síguenos en Facebook: 3Dx77</a></div>
 <h1 id="title">Generador de nombres para corte láser</h1>
 <p class="sub" id="subtitle">Gratis · Sin cuenta · Todo en tu navegador</p>
