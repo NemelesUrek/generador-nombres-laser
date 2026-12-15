@@ -122,6 +122,32 @@ html[data-theme=light] .preview{background:#fff7ea!important}
 .card{border-radius:22px}
 .defaultLogoNote{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .defaultLogoNote svg{width:34px;height:34px;border-radius:9px}
+
+/* Layout v2: vista previa fija de costado, configuraciones desplazables */
+main{max-width:1440px}
+@media(min-width:901px){
+ .layout{grid-template-columns:minmax(0,1fr) minmax(400px,540px);align-items:start}
+ .configCol{max-height:calc(100dvh - 24px);overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+ .configCol::-webkit-scrollbar,.previewCard::-webkit-scrollbar,.vecConfig::-webkit-scrollbar{width:8px}
+ .configCol::-webkit-scrollbar-thumb,.previewCard::-webkit-scrollbar-thumb,.vecConfig::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
+ .previewCard{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin}
+ .vecLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,520px);gap:16px;align-items:start}
+ .vecConfig{max-height:calc(100dvh - 24px);overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+ .vecConfig .steps{grid-template-columns:1fr}
+ .vecPreview{position:sticky;top:12px;text-align:center}
+ .vecPreview canvas{width:100%;height:auto}
+}
+.vecPreviewTitle{font-weight:800;color:var(--text);margin:0 0 8px;text-align:left}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .previewCard{position:sticky;top:8px;z-index:30;order:-1;max-height:44dvh;overflow-y:auto;margin-bottom:14px}
+ .preview{min-height:170px;padding:12px}
+ .previewCard .defaultLogoNote{display:none}
+ .vecLayout{display:flex;flex-direction:column;gap:12px}
+ .vecPreview{position:sticky;top:8px;z-index:30;order:-1;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+ .vecPreview canvas{width:min(100%,52dvh);height:auto}
+ .vecConfig .steps{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -131,46 +157,7 @@ html[data-theme=light] .preview{background:#fff7ea!important}
 <h1 id="title">Generador de nombres para corte láser</h1>
 <p class="sub" id="subtitle">Gratis · Sin cuenta · Todo en tu navegador</p>
 <nav class="flow" aria-label="Pasos"><a href="#paso1"><b>1</b><span data-es="Diseña tu nombre" data-en="Design your name">Diseña tu nombre</span></a><a href="#paso2"><b>2</b><span data-es="Ajusta los detalles" data-en="Tweak the details">Ajusta los detalles</span></a><a href="#paso3"><b>3</b><span data-es="Descarga y corta" data-en="Download and cut">Descarga y corta</span></a><a href="#vectorizador"><b>✦</b><span data-es="O vectoriza un logo" data-en="Or vectorize a logo">O vectoriza un logo</span></a></nav>
-<section class="card" id="guia" aria-label="Guía rápida">
-<div class="stepHead"><span class="stepNum">?</span><div><h2 data-es="¿Primera vez? Así de fácil" data-en="First time? This easy">¿Primera vez? Así de fácil</h2><p data-es="No necesitas saber de diseño. Sigue los 4 pasos y descarga." data-en="No design skills needed. Follow the 4 steps and download.">No necesitas saber de diseño. Sigue los 4 pasos y descarga.</p></div></div>
-<ol style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
-<li><b data-es="Escribe el nombre" data-en="Type the name">Escribe el nombre</b> <span data-es="(o pega una lista, uno por línea). Ejemplo: Valentina." data-en="(or paste a list, one per line). Example: Valentina.">(o pega una lista, uno por línea). Ejemplo: Valentina.</span></li>
-<li><b data-es="Elige estilo y tamaño" data-en="Pick style and size">Elige estilo y tamaño</b> <span data-es="en milímetros (mm). 110 mm es como una esfera grande; 200 mm, un letrero. Si quieres, sube tu propio modelo SVG como marco y el nombre se centra solo." data-en="in millimetres (mm). 110 mm is a large ornament; 200 mm, a sign. If you like, upload your own SVG model as a frame and the name centers itself.">en milímetros (mm). 110 mm es como una esfera grande; 200 mm, un letrero. Si quieres, sube tu propio modelo SVG como marco y el nombre se centra solo.</span></li>
-<li><b data-es="Mira la vista previa" data-en="Check the preview">Mira la vista previa</b> <span data-es="«Así se verá». Lo pintado en rojo son piezas sueltas (como el punto de la i): no se pierden, pero tenlas en cuenta al cortar." data-en="“Preview”. Red pieces are loose bits (like the dot on the i): they are not lost, just keep them in mind when cutting.">«Así se verá». Lo pintado en rojo son piezas sueltas (como el punto de la i): no se pierden, pero tenlas en cuenta al cortar.</span></li>
-<li><b data-es="Descarga y corta" data-en="Download and cut">Descarga y corta</b> <span data-es="con «Descargar SVG a curvas» y ábrelo en LightBurn o tu programa de corte. Ya va en tamaño real, no lo reescalas." data-en="with “Download outlined SVG” and open it in LightBurn or your cutting software. It is already real size, do not rescale it.">con «Descargar SVG a curvas» y ábrelo en LightBurn o tu programa de corte. Ya va en tamaño real, no lo reescalas.</span></li>
-</ol>
-<details class="adv"><summary><span><span data-es="¿Qué hace cada opción? (con ejemplos)" data-en="What does each option do? (with examples)">¿Qué hace cada opción? (con ejemplos)</span><small data-es="Toca para abrir, sin saturar la pantalla" data-en="Tap to open, keeps the screen clean">Toca para abrir, sin saturar la pantalla</small></span></summary>
-<ul style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
-<li><b data-es="Soldar letras:" data-en="Weld letters:">Soldar letras:</b> <span data-es="úsalo para que el nombre salga en una sola pieza y no letra por letra. Déjalo encendido casi siempre." data-en="use it so the name comes out as one piece, not letter by letter. Leave it on almost always.">úsalo para que el nombre salga en una sola pieza y no letra por letra. Déjalo encendido casi siempre.</span></li>
-<li><b data-es="Agujero para colgar:" data-en="Hanging hole:">Agujero para colgar:</b> <span data-es="para esferas y adornos que van colgados con hilo." data-en="for ornaments that hang from a string.">para esferas y adornos que van colgados con hilo.</span></li>
-<li><b data-es="Base / línea de unión:" data-en="Base / joining line:">Base / línea de unión:</b> <span data-es="une las letras por abajo; ideal para letreros de mesa que se paran solos." data-en="joins letters along the bottom; great for table signs that stand on their own.">une las letras por abajo; ideal para letreros de mesa que se paran solos.</span></li>
-<li><b data-es="Plantilla / tu modelo SVG:" data-en="Template / your SVG model:">Plantilla / tu modelo SVG:</b> <span data-es="pone el nombre dentro de una esfera, letrero, monograma o tu propio marco." data-en="puts the name inside an ornament, sign, monogram or your own frame.">pone el nombre dentro de una esfera, letrero, monograma o tu propio marco.</span></li>
-<li><b data-es="Capa de grabado (azul):" data-en="Engrave layer (blue):">Capa de grabado (azul):</b> <span data-es="lo azul se graba, lo rojo se corta. Úsalo para decorar sin atravesar el material." data-en="blue gets engraved, red gets cut. Use it to decorate without going through the material.">lo azul se graba, lo rojo se corta. Úsalo para decorar sin atravesar el material.</span></li>
-<li><b data-es="Placa trasera (backing):" data-en="Backing plate:">Placa trasera (backing):</b> <span data-es="crea una placa un poco más grande detrás del nombre, para cortarla en otro color y pegarla." data-en="creates a slightly larger plate behind the name, to cut in another color and glue on.">crea una placa un poco más grande detrás del nombre, para cortarla en otro color y pegarla.</span></li>
-<li><b data-es="Semáforo de Corte:" data-en="Cut Traffic Light:">Semáforo de Corte:</b> <span data-es="revisa tu diseño antes de gastar material: verde = listo, amarillo = ojo, rojo = corrige algo." data-en="checks your design before you waste material: green = ready, yellow = careful, red = fix something.">revisa tu diseño antes de gastar material: verde = listo, amarillo = ojo, rojo = corrige algo.</span></li>
-<li><b data-es="Vectorizar un logo:" data-en="Vectorize a logo:">Vectorizar un logo:</b> <span data-es="convierte una imagen (logo o silueta) en líneas listas para cortar. Funciona mejor con dibujos simples en blanco y negro." data-en="turns an image (logo or silhouette) into lines ready to cut. Works best with simple black-and-white drawings.">convierte una imagen (logo o silueta) en líneas listas para cortar. Funciona mejor con dibujos simples en blanco y negro.</span></li>
-</ul>
-</details>
-<details class="adv"><summary><span><span data-es="Glosario breve, sin palabras raras" data-en="Short glossary, plain words">Glosario breve, sin palabras raras</span><small data-es="SVG, DXF, kerf, umbral y curvas" data-en="SVG, DXF, kerf, threshold and outlines">SVG, DXF, kerf, umbral y curvas</small></span></summary>
-<ul style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
-<li><b>SVG:</b> <span data-es="archivo de líneas que tu máquina de corte entiende. Es el que descargas aquí." data-en="a line file your cutting machine understands. It is what you download here.">archivo de líneas que tu máquina de corte entiende. Es el que descargas aquí.</span></li>
-<li><b>DXF:</b> <span data-es="otro formato de líneas, común en máquinas CNC y algunos láser. Descárgalo si tu programa lo pide." data-en="another line format, common on CNC machines and some lasers. Download it if your software asks for it.">otro formato de líneas, común en máquinas CNC y algunos láser. Descárgalo si tu programa lo pide.</span></li>
-<li><b data-es="Curvas (convertir a curvas):" data-en="Outlines (convert to outlines):">Curvas (convertir a curvas):</b> <span data-es="las letras dejan de ser texto y se vuelven dibujo, así se ven igual en cualquier computadora aunque no tenga la fuente." data-en="letters stop being text and become drawing, so they look the same on any computer even without the font.">las letras dejan de ser texto y se vuelven dibujo, así se ven igual en cualquier computadora aunque no tenga la fuente.</span></li>
-<li><b>Kerf:</b> <span data-es="el grosor que el láser «se come» al cortar (como el grosor de una sierra). Importa cuando las piezas deben encajar justo." data-en="the thickness the laser “eats” while cutting (like a saw blade). It matters when pieces must fit snugly.">el grosor que el láser «se come» al cortar (como el grosor de una sierra). Importa cuando las piezas deben encajar justo.</span></li>
-<li><b data-es="Umbral:" data-en="Threshold:">Umbral:</b> <span data-es="al vectorizar una imagen, decide qué es dibujo y qué es fondo. Si sale sucio, muévelo poco a poco y mira el resultado." data-en="when vectorizing an image, it decides what is drawing and what is background. If it looks dirty, move it slowly and watch the result.">al vectorizar una imagen, decide qué es dibujo y qué es fondo. Si sale sucio, muévelo poco a poco y mira el resultado.</span></li>
-</ul>
-</details>
-<details class="adv"><summary><span><span data-es="Errores comunes y cómo evitarlos" data-en="Common mistakes and how to avoid them">Errores comunes y cómo evitarlos</span><small data-es="Lo que más material desperdicia, y su arreglo" data-en="What wastes the most material, and the fix">Lo que más material desperdicia, y su arreglo</small></span></summary>
-<ul style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
-<li><span data-es="El nombre sale en piezas sueltas → enciende «Soldar letras» o añade la base de unión." data-en="The name comes out in loose pieces → turn on “Weld letters” or add the joining base.">El nombre sale en piezas sueltas → enciende «Soldar letras» o añade la base de unión.</span></li>
-<li><span data-es="El tamaño salió distinto → no reescalas el archivo al abrirlo; ya va en milímetros reales. Revisa con el cuadro testigo 20×20 si dudas." data-en="The size came out different → do not rescale the file when opening it; it is already in real millimetres. Check with the 20×20 witness square if unsure.">El tamaño salió distinto → no reescalas el archivo al abrirlo; ya va en milímetros reales. Revisa con el cuadro testigo 20×20 si dudas.</span></li>
-<li><span data-es="Las letras se rompen → el nombre es muy chico o la fuente muy delgada: sube el tamaño o usa «Engrosar trazo»." data-en="Letters break → the name is too small or the font too thin: increase the size or use “Thicken”.">Las letras se rompen → el nombre es muy chico o la fuente muy delgada: sube el tamaño o usa «Engrosar trazo».</span></li>
-<li><span data-es="El logo vectorizado sale sucio → usa imagen simple en blanco y negro, recorta al logo y ajusta el umbral; las fotos no vectorizan bien." data-en="The vectorized logo looks dirty → use a simple black-and-white image, crop to the logo and adjust the threshold; photos do not vectorize well.">El logo vectorizado sale sucio → usa imagen simple en blanco y negro, recorta al logo y ajusta el umbral; las fotos no vectorizan bien.</span></li>
-<li><span data-es="Las piezas no encajan → es el kerf: mide tu máquina con la galga de kerf y pon ese número, sin duplicarlo en tu programa." data-en="Pieces do not fit → that is kerf: measure your machine with the kerf gauge and enter that number, without duplicating it in your software.">Las piezas no encajan → es el kerf: mide tu máquina con la galga de kerf y pon ese número, sin duplicarlo en tu programa.</span></li>
-</ul>
-</details>
-</section>
-<div class="layout"><div>
+<div class="layout"><div class="configCol">
 <section class="card" id="paso1" aria-label="Paso 1: diseña"><div class="stepHead"><span class="stepNum">1</span><div><h2 data-es="Diseña tu nombre" data-en="Design your name">Diseña tu nombre</h2><p data-es="Escribe, elige estilo y tamaño. La vista previa se actualiza sola." data-en="Type, pick a style and size. The preview updates by itself.">Escribe, elige estilo y tamaño. La vista previa se actualiza sola.</p></div></div>
 <label id="lblMode">Modo</label>
 <div class="modes" role="group" aria-label="Modo">
@@ -236,6 +223,7 @@ Lucía</textarea>
 <p class="note" id="ownTplNote" data-es="Sube una o varias plantillas .svg: quedan guardadas localmente y puedes aplicarlas a un nombre o a toda la lista. Al aplicar una, se usa como marco de cada pieza (ajusta su ancho abajo en «Ancho del modelo»)." data-en="Upload one or more .svg templates: they are saved locally and can be applied to one name or the whole list. When applied, it frames every piece (adjust its width below in “Model width”).">Sube una o varias plantillas .svg: quedan guardadas localmente y puedes aplicarlas a un nombre o a toda la lista. Al aplicar una, se usa como marco de cada pieza (ajusta su ancho abajo en «Ancho del modelo»).</p>
 <div class="ownTplList" id="ownTplList"></div>
 </div>
+<details class="adv"><summary><span><span data-es="Modelo SVG propio y ajustes del marco" data-en="Your own SVG model and frame settings">Modelo SVG propio y ajustes del marco</span><small data-es="Subir silueta/marco, capa, tamaño y desplazamiento" data-en="Upload silhouette/frame, layer, size and offset">Subir silueta/marco, capa, tamaño y desplazamiento</small></span></summary>
 <div id="shapeBox">
 <label for="shapeFile" id="lblShapeFile">O sube tu modelo SVG (forma/marco de las letras, local)</label>
 <input type="file" id="shapeFile" accept=".svg,image/svg+xml">
@@ -254,6 +242,8 @@ Lucía</textarea>
 <button type="button" class="ghost" id="shapeRemove" hidden>Quitar modelo</button></div>
 </div>
 </div>
+</details>
+<details class="adv"><summary><span><span data-es="Material, precio y pedido" data-en="Material, price and order">Material, precio y pedido</span><small data-es="Material, precio base, cantidad y WhatsApp del taller" data-en="Material, base price, quantity and shop WhatsApp">Material, precio base, cantidad y WhatsApp del taller</small></span></summary>
 <div class="row">
 <div><label for="material" id="lblMaterial">Material</label>
 <select id="material">
@@ -269,6 +259,7 @@ Lucía</textarea>
 </div>
 <label for="phone" id="lblPhone">WhatsApp del taller (opcional, con lada)</label>
 <input id="phone" inputmode="tel" placeholder="521234567890" autocomplete="off">
+</details>
 </section>
 <section class="card" id="paso2" aria-label="Paso 2: ajusta"><div class="stepHead"><span class="stepNum">2</span><div><h2 data-es="Ajusta los detalles" data-en="Tweak the details">Ajusta los detalles</h2><p data-es="Todo esto es opcional. Abre solo lo que necesites." data-en="All optional. Open only what you need.">Todo esto es opcional. Abre solo lo que necesites.</p></div></div>
 <details class="adv"><summary><span><span data-es="Colgar, unir y acomodar en la hoja" data-en="Hang, join and lay out on the sheet">Colgar, unir y acomodar en la hoja</span><small data-es="Agujero, base, soldadura de letras y hoja de material" data-en="Hole, base, letter welding and material sheet">Agujero, base, soldadura de letras y hoja de material</small></span></summary>
@@ -382,10 +373,49 @@ Lucía</textarea>
 <p class="note">El ancho se estima midiendo la fuente en tu navegador; en el SVG a curvas el alto es exacto y el ancho sale de la fuente real. En modo lista, todos los nombres van en un solo SVG acomodados en filas sin traslaparse, en una hoja de hasta 600 mm de ancho. El precio es una estimación editable, no una cotización.</p>
 </section>
 </div>
+<section class="card" id="guia" aria-label="Guía rápida">
+<div class="stepHead"><span class="stepNum">?</span><div><h2 data-es="¿Primera vez? Así de fácil" data-en="First time? This easy">¿Primera vez? Así de fácil</h2><p data-es="No necesitas saber de diseño. Sigue los 4 pasos y descarga." data-en="No design skills needed. Follow the 4 steps and download.">No necesitas saber de diseño. Sigue los 4 pasos y descarga.</p></div></div>
+<ol style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
+<li><b data-es="Escribe el nombre" data-en="Type the name">Escribe el nombre</b> <span data-es="(o pega una lista, uno por línea). Ejemplo: Valentina." data-en="(or paste a list, one per line). Example: Valentina.">(o pega una lista, uno por línea). Ejemplo: Valentina.</span></li>
+<li><b data-es="Elige estilo y tamaño" data-en="Pick style and size">Elige estilo y tamaño</b> <span data-es="en milímetros (mm). 110 mm es como una esfera grande; 200 mm, un letrero. Si quieres, sube tu propio modelo SVG como marco y el nombre se centra solo." data-en="in millimetres (mm). 110 mm is a large ornament; 200 mm, a sign. If you like, upload your own SVG model as a frame and the name centers itself.">en milímetros (mm). 110 mm es como una esfera grande; 200 mm, un letrero. Si quieres, sube tu propio modelo SVG como marco y el nombre se centra solo.</span></li>
+<li><b data-es="Mira la vista previa" data-en="Check the preview">Mira la vista previa</b> <span data-es="«Así se verá». Lo pintado en rojo son piezas sueltas (como el punto de la i): no se pierden, pero tenlas en cuenta al cortar." data-en="“Preview”. Red pieces are loose bits (like the dot on the i): they are not lost, just keep them in mind when cutting.">«Así se verá». Lo pintado en rojo son piezas sueltas (como el punto de la i): no se pierden, pero tenlas en cuenta al cortar.</span></li>
+<li><b data-es="Descarga y corta" data-en="Download and cut">Descarga y corta</b> <span data-es="con «Descargar SVG a curvas» y ábrelo en LightBurn o tu programa de corte. Ya va en tamaño real, no lo reescalas." data-en="with “Download outlined SVG” and open it in LightBurn or your cutting software. It is already real size, do not rescale it.">con «Descargar SVG a curvas» y ábrelo en LightBurn o tu programa de corte. Ya va en tamaño real, no lo reescalas.</span></li>
+</ol>
+<details class="adv"><summary><span><span data-es="¿Qué hace cada opción? (con ejemplos)" data-en="What does each option do? (with examples)">¿Qué hace cada opción? (con ejemplos)</span><small data-es="Toca para abrir, sin saturar la pantalla" data-en="Tap to open, keeps the screen clean">Toca para abrir, sin saturar la pantalla</small></span></summary>
+<ul style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
+<li><b data-es="Soldar letras:" data-en="Weld letters:">Soldar letras:</b> <span data-es="úsalo para que el nombre salga en una sola pieza y no letra por letra. Déjalo encendido casi siempre." data-en="use it so the name comes out as one piece, not letter by letter. Leave it on almost always.">úsalo para que el nombre salga en una sola pieza y no letra por letra. Déjalo encendido casi siempre.</span></li>
+<li><b data-es="Agujero para colgar:" data-en="Hanging hole:">Agujero para colgar:</b> <span data-es="para esferas y adornos que van colgados con hilo." data-en="for ornaments that hang from a string.">para esferas y adornos que van colgados con hilo.</span></li>
+<li><b data-es="Base / línea de unión:" data-en="Base / joining line:">Base / línea de unión:</b> <span data-es="une las letras por abajo; ideal para letreros de mesa que se paran solos." data-en="joins letters along the bottom; great for table signs that stand on their own.">une las letras por abajo; ideal para letreros de mesa que se paran solos.</span></li>
+<li><b data-es="Plantilla / tu modelo SVG:" data-en="Template / your SVG model:">Plantilla / tu modelo SVG:</b> <span data-es="pone el nombre dentro de una esfera, letrero, monograma o tu propio marco." data-en="puts the name inside an ornament, sign, monogram or your own frame.">pone el nombre dentro de una esfera, letrero, monograma o tu propio marco.</span></li>
+<li><b data-es="Capa de grabado (azul):" data-en="Engrave layer (blue):">Capa de grabado (azul):</b> <span data-es="lo azul se graba, lo rojo se corta. Úsalo para decorar sin atravesar el material." data-en="blue gets engraved, red gets cut. Use it to decorate without going through the material.">lo azul se graba, lo rojo se corta. Úsalo para decorar sin atravesar el material.</span></li>
+<li><b data-es="Placa trasera (backing):" data-en="Backing plate:">Placa trasera (backing):</b> <span data-es="crea una placa un poco más grande detrás del nombre, para cortarla en otro color y pegarla." data-en="creates a slightly larger plate behind the name, to cut in another color and glue on.">crea una placa un poco más grande detrás del nombre, para cortarla en otro color y pegarla.</span></li>
+<li><b data-es="Semáforo de Corte:" data-en="Cut Traffic Light:">Semáforo de Corte:</b> <span data-es="revisa tu diseño antes de gastar material: verde = listo, amarillo = ojo, rojo = corrige algo." data-en="checks your design before you waste material: green = ready, yellow = careful, red = fix something.">revisa tu diseño antes de gastar material: verde = listo, amarillo = ojo, rojo = corrige algo.</span></li>
+<li><b data-es="Vectorizar un logo:" data-en="Vectorize a logo:">Vectorizar un logo:</b> <span data-es="convierte una imagen (logo o silueta) en líneas listas para cortar. Funciona mejor con dibujos simples en blanco y negro." data-en="turns an image (logo or silhouette) into lines ready to cut. Works best with simple black-and-white drawings.">convierte una imagen (logo o silueta) en líneas listas para cortar. Funciona mejor con dibujos simples en blanco y negro.</span></li>
+</ul>
+</details>
+<details class="adv"><summary><span><span data-es="Glosario breve, sin palabras raras" data-en="Short glossary, plain words">Glosario breve, sin palabras raras</span><small data-es="SVG, DXF, kerf, umbral y curvas" data-en="SVG, DXF, kerf, threshold and outlines">SVG, DXF, kerf, umbral y curvas</small></span></summary>
+<ul style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
+<li><b>SVG:</b> <span data-es="archivo de líneas que tu máquina de corte entiende. Es el que descargas aquí." data-en="a line file your cutting machine understands. It is what you download here.">archivo de líneas que tu máquina de corte entiende. Es el que descargas aquí.</span></li>
+<li><b>DXF:</b> <span data-es="otro formato de líneas, común en máquinas CNC y algunos láser. Descárgalo si tu programa lo pide." data-en="another line format, common on CNC machines and some lasers. Download it if your software asks for it.">otro formato de líneas, común en máquinas CNC y algunos láser. Descárgalo si tu programa lo pide.</span></li>
+<li><b data-es="Curvas (convertir a curvas):" data-en="Outlines (convert to outlines):">Curvas (convertir a curvas):</b> <span data-es="las letras dejan de ser texto y se vuelven dibujo, así se ven igual en cualquier computadora aunque no tenga la fuente." data-en="letters stop being text and become drawing, so they look the same on any computer even without the font.">las letras dejan de ser texto y se vuelven dibujo, así se ven igual en cualquier computadora aunque no tenga la fuente.</span></li>
+<li><b>Kerf:</b> <span data-es="el grosor que el láser «se come» al cortar (como el grosor de una sierra). Importa cuando las piezas deben encajar justo." data-en="the thickness the laser “eats” while cutting (like a saw blade). It matters when pieces must fit snugly.">el grosor que el láser «se come» al cortar (como el grosor de una sierra). Importa cuando las piezas deben encajar justo.</span></li>
+<li><b data-es="Umbral:" data-en="Threshold:">Umbral:</b> <span data-es="al vectorizar una imagen, decide qué es dibujo y qué es fondo. Si sale sucio, muévelo poco a poco y mira el resultado." data-en="when vectorizing an image, it decides what is drawing and what is background. If it looks dirty, move it slowly and watch the result.">al vectorizar una imagen, decide qué es dibujo y qué es fondo. Si sale sucio, muévelo poco a poco y mira el resultado.</span></li>
+</ul>
+</details>
+<details class="adv"><summary><span><span data-es="Errores comunes y cómo evitarlos" data-en="Common mistakes and how to avoid them">Errores comunes y cómo evitarlos</span><small data-es="Lo que más material desperdicia, y su arreglo" data-en="What wastes the most material, and the fix">Lo que más material desperdicia, y su arreglo</small></span></summary>
+<ul style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
+<li><span data-es="El nombre sale en piezas sueltas → enciende «Soldar letras» o añade la base de unión." data-en="The name comes out in loose pieces → turn on “Weld letters” or add the joining base.">El nombre sale en piezas sueltas → enciende «Soldar letras» o añade la base de unión.</span></li>
+<li><span data-es="El tamaño salió distinto → no reescalas el archivo al abrirlo; ya va en milímetros reales. Revisa con el cuadro testigo 20×20 si dudas." data-en="The size came out different → do not rescale the file when opening it; it is already in real millimetres. Check with the 20×20 witness square if unsure.">El tamaño salió distinto → no reescalas el archivo al abrirlo; ya va en milímetros reales. Revisa con el cuadro testigo 20×20 si dudas.</span></li>
+<li><span data-es="Las letras se rompen → el nombre es muy chico o la fuente muy delgada: sube el tamaño o usa «Engrosar trazo»." data-en="Letters break → the name is too small or the font too thin: increase the size or use “Thicken”.">Las letras se rompen → el nombre es muy chico o la fuente muy delgada: sube el tamaño o usa «Engrosar trazo».</span></li>
+<li><span data-es="El logo vectorizado sale sucio → usa imagen simple en blanco y negro, recorta al logo y ajusta el umbral; las fotos no vectorizan bien." data-en="The vectorized logo looks dirty → use a simple black-and-white image, crop to the logo and adjust the threshold; photos do not vectorize well.">El logo vectorizado sale sucio → usa imagen simple en blanco y negro, recorta al logo y ajusta el umbral; las fotos no vectorizan bien.</span></li>
+<li><span data-es="Las piezas no encajan → es el kerf: mide tu máquina con la galga de kerf y pon ese número, sin duplicarlo en tu programa." data-en="Pieces do not fit → that is kerf: measure your machine with the kerf gauge and enter that number, without duplicating it in your software.">Las piezas no encajan → es el kerf: mide tu máquina con la galga de kerf y pon ese número, sin duplicarlo en tu programa.</span></li>
+</ul>
+</details>
+</section>
 <section class="card" id="vectorizador" aria-label="Vectorizador">
 <h2 id="vecTitle" style="margin-top:0">Vectorizar imagen a SVG para corte láser</h2>
 <p class="note" id="vecIntro">Convierte un logo o silueta en trazados de corte. Todo ocurre en tu navegador: la imagen no se sube a ningún servidor. Funciona bien con alto contraste y fondo blanco; las fotos complejas no vectorizan bien.</p>
-<div class="steps">
+<div class="vecLayout"><div class="vecConfig"><div class="steps">
 <div class="step"><b>1.</b> <span id="vecS1">Sube tu imagen</span><br><input type="file" id="vecFile" accept="image/*" style="margin-top:10px">
 <p class="note" id="vecEditTitle"><b>Editor previo (sobre la imagen):</b> recorta al logo, endereza, ajusta luz y borra manchas con el pincel antes de vectorizar.</p>
 <label id="lblCrop">Recorte % (izq / arriba / der / abajo)</label>
@@ -444,8 +474,8 @@ Lucía</textarea>
 <div class="pair"><input type="range" id="flatTol" min="0.01" max="1" step="0.01" value="0.1" aria-label="Tolerancia"><input type="number" id="flatTolNum" min="0.01" max="1" step="0.01" value="0.1"></div>
 <p class="note" id="flatTolNote">Menor = curvas del nombre más fieles y archivo más pesado. 0.1 mm es buen equilibrio.</p><button class="primary" id="vecDownloadSvg" disabled>SVG</button><button class="ghost" id="vecDownloadDxf" disabled>DXF</button><button class="ghost" id="vecDownloadLbrn2" disabled>.lbrn2</button><p class="note" id="vecStatus" role="status" aria-live="polite"></p></div>
 </div>
-<div style="margin-top:14px;text-align:center"><canvas id="vecCanvas" width="480" height="300"></canvas></div>
-<p class="note" id="vecTips">Consejos: usa logos o siluetas con fondo blanco y bordes definidos. Sube el umbral si se pierde detalle claro; bájalo si aparece ruido del fondo. El trazado sigue el contorno de los píxeles, así que imágenes grandes dan curvas más suaves.</p>
+</div><div class="vecPreview"><p class="note vecPreviewTitle" data-es="Vista previa del vector" data-en="Vector preview">Vista previa del vector</p><canvas id="vecCanvas" width="480" height="300"></canvas>
+<p class="note" id="vecTips">Consejos: usa logos o siluetas con fondo blanco y bordes definidos. Sube el umbral si se pierde detalle claro; bájalo si aparece ruido del fondo. El trazado sigue el contorno de los píxeles, así que imágenes grandes dan curvas más suaves.</p></div></div>
 </section>
 <footer>Hecho por <a href="https://github.com/NemelesUrek" style="color:var(--accent2)">NemelesUrek</a> · Impresión 3D y corte láser en Jilotepec, México · MIT<br>¿Te sirvió? Apóyame con una ⭐ <a href="https://github.com/NemelesUrek/generador-nombres-laser" style="color:var(--accent2)">estrella en GitHub</a> y <span data-es="Síguenos en Facebook:" data-en="Follow us on Facebook:">Síguenos en Facebook:</span> <a href="https://www.facebook.com/3Dx77print" style="color:var(--accent2)">3Dx77</a>.</footer>
 </main>
