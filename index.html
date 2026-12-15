@@ -66,7 +66,7 @@ details.adv summary small{display:block;font-weight:550;color:var(--muted);font-
 input[type=range]{accent-color:var(--accent);padding:0;min-height:44px}
 .previewCard{position:sticky;top:16px}
 @media(max-width:900px){.previewCard{position:static;order:-1}}
-.preview{background:repeating-conic-gradient(rgba(255,255,255,.045) 0 25%,transparent 0 50%) 0 0/26px 26px,var(--input);border:1.5px dashed var(--line);border-radius:18px;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px}
+.preview{position:relative}.shapePreview{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;pointer-events:none}.shapePreview svg{max-width:100%;max-height:100%}.preview{background:repeating-conic-gradient(rgba(255,255,255,.045) 0 25%,transparent 0 50%) 0 0/26px 26px,var(--input);border:1.5px dashed var(--line);border-radius:18px;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px}
 #namePreview{color:#f0c08a;text-shadow:0 2px 0 rgba(120,66,25,.65);white-space:nowrap;line-height:1.15;max-width:100%}
 html[data-theme=light] #namePreview{color:#8a4b16;text-shadow:none}
 .batch{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;width:100%}
@@ -101,6 +101,45 @@ footer a{color:var(--link)}
 <h1 id="title">Generador de nombres para corte láser</h1>
 <p class="sub" id="subtitle">Escribe un nombre o pega una lista completa, elige estilo y tamaño real, y descarga el SVG <strong>convertido a curvas</strong>, listo para LightBurn o Inkscape sin depender de tener la fuente instalada. Gratis, sin registro y todo corre en tu navegador.</p>
 <nav class="flow" aria-label="Pasos"><a href="#paso1"><b>1</b><span data-es="Diseña tu nombre" data-en="Design your name">Diseña tu nombre</span></a><a href="#paso2"><b>2</b><span data-es="Ajusta los detalles" data-en="Tweak the details">Ajusta los detalles</span></a><a href="#paso3"><b>3</b><span data-es="Descarga y corta" data-en="Download and cut">Descarga y corta</span></a><a href="#vectorizador"><b>✦</b><span data-es="O vectoriza un logo" data-en="Or vectorize a logo">O vectoriza un logo</span></a></nav>
+<section class="card" id="guia" aria-label="Guía rápida">
+<div class="stepHead"><span class="stepNum">?</span><div><h2 data-es="¿Primera vez? Así de fácil" data-en="First time? This easy">¿Primera vez? Así de fácil</h2><p data-es="No necesitas saber de diseño. Sigue los 4 pasos y descarga." data-en="No design skills needed. Follow the 4 steps and download.">No necesitas saber de diseño. Sigue los 4 pasos y descarga.</p></div></div>
+<ol style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
+<li><b data-es="Escribe el nombre" data-en="Type the name">Escribe el nombre</b> <span data-es="(o pega una lista, uno por línea). Ejemplo: Valentina." data-en="(or paste a list, one per line). Example: Valentina.">(o pega una lista, uno por línea). Ejemplo: Valentina.</span></li>
+<li><b data-es="Elige estilo y tamaño" data-en="Pick style and size">Elige estilo y tamaño</b> <span data-es="en milímetros (mm). 110 mm es como una esfera grande; 200 mm, un letrero. Si quieres, sube tu propio modelo SVG como marco y el nombre se centra solo." data-en="in millimetres (mm). 110 mm is a large ornament; 200 mm, a sign. If you like, upload your own SVG model as a frame and the name centers itself.">en milímetros (mm). 110 mm es como una esfera grande; 200 mm, un letrero. Si quieres, sube tu propio modelo SVG como marco y el nombre se centra solo.</span></li>
+<li><b data-es="Mira la vista previa" data-en="Check the preview">Mira la vista previa</b> <span data-es="«Así se verá». Lo pintado en rojo son piezas sueltas (como el punto de la i): no se pierden, pero tenlas en cuenta al cortar." data-en="“Preview”. Red pieces are loose bits (like the dot on the i): they are not lost, just keep them in mind when cutting.">«Así se verá». Lo pintado en rojo son piezas sueltas (como el punto de la i): no se pierden, pero tenlas en cuenta al cortar.</span></li>
+<li><b data-es="Descarga y corta" data-en="Download and cut">Descarga y corta</b> <span data-es="con «Descargar SVG a curvas» y ábrelo en LightBurn o tu programa de corte. Ya va en tamaño real, no lo reescalas." data-en="with “Download outlined SVG” and open it in LightBurn or your cutting software. It is already real size, do not rescale it.">con «Descargar SVG a curvas» y ábrelo en LightBurn o tu programa de corte. Ya va en tamaño real, no lo reescalas.</span></li>
+</ol>
+<details class="adv"><summary><span><span data-es="¿Qué hace cada opción? (con ejemplos)" data-en="What does each option do? (with examples)">¿Qué hace cada opción? (con ejemplos)</span><small data-es="Toca para abrir, sin saturar la pantalla" data-en="Tap to open, keeps the screen clean">Toca para abrir, sin saturar la pantalla</small></span></summary>
+<ul style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
+<li><b data-es="Soldar letras:" data-en="Weld letters:">Soldar letras:</b> <span data-es="úsalo para que el nombre salga en una sola pieza y no letra por letra. Déjalo encendido casi siempre." data-en="use it so the name comes out as one piece, not letter by letter. Leave it on almost always.">úsalo para que el nombre salga en una sola pieza y no letra por letra. Déjalo encendido casi siempre.</span></li>
+<li><b data-es="Agujero para colgar:" data-en="Hanging hole:">Agujero para colgar:</b> <span data-es="para esferas y adornos que van colgados con hilo." data-en="for ornaments that hang from a string.">para esferas y adornos que van colgados con hilo.</span></li>
+<li><b data-es="Base / línea de unión:" data-en="Base / joining line:">Base / línea de unión:</b> <span data-es="une las letras por abajo; ideal para letreros de mesa que se paran solos." data-en="joins letters along the bottom; great for table signs that stand on their own.">une las letras por abajo; ideal para letreros de mesa que se paran solos.</span></li>
+<li><b data-es="Plantilla / tu modelo SVG:" data-en="Template / your SVG model:">Plantilla / tu modelo SVG:</b> <span data-es="pone el nombre dentro de una esfera, letrero, monograma o tu propio marco." data-en="puts the name inside an ornament, sign, monogram or your own frame.">pone el nombre dentro de una esfera, letrero, monograma o tu propio marco.</span></li>
+<li><b data-es="Capa de grabado (azul):" data-en="Engrave layer (blue):">Capa de grabado (azul):</b> <span data-es="lo azul se graba, lo rojo se corta. Úsalo para decorar sin atravesar el material." data-en="blue gets engraved, red gets cut. Use it to decorate without going through the material.">lo azul se graba, lo rojo se corta. Úsalo para decorar sin atravesar el material.</span></li>
+<li><b data-es="Placa trasera (backing):" data-en="Backing plate:">Placa trasera (backing):</b> <span data-es="crea una placa un poco más grande detrás del nombre, para cortarla en otro color y pegarla." data-en="creates a slightly larger plate behind the name, to cut in another color and glue on.">crea una placa un poco más grande detrás del nombre, para cortarla en otro color y pegarla.</span></li>
+<li><b data-es="Semáforo de Corte:" data-en="Cut Traffic Light:">Semáforo de Corte:</b> <span data-es="revisa tu diseño antes de gastar material: verde = listo, amarillo = ojo, rojo = corrige algo." data-en="checks your design before you waste material: green = ready, yellow = careful, red = fix something.">revisa tu diseño antes de gastar material: verde = listo, amarillo = ojo, rojo = corrige algo.</span></li>
+<li><b data-es="Vectorizar un logo:" data-en="Vectorize a logo:">Vectorizar un logo:</b> <span data-es="convierte una imagen (logo o silueta) en líneas listas para cortar. Funciona mejor con dibujos simples en blanco y negro." data-en="turns an image (logo or silhouette) into lines ready to cut. Works best with simple black-and-white drawings.">convierte una imagen (logo o silueta) en líneas listas para cortar. Funciona mejor con dibujos simples en blanco y negro.</span></li>
+</ul>
+</details>
+<details class="adv"><summary><span><span data-es="Glosario breve, sin palabras raras" data-en="Short glossary, plain words">Glosario breve, sin palabras raras</span><small data-es="SVG, DXF, kerf, umbral y curvas" data-en="SVG, DXF, kerf, threshold and outlines">SVG, DXF, kerf, umbral y curvas</small></span></summary>
+<ul style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
+<li><b>SVG:</b> <span data-es="archivo de líneas que tu máquina de corte entiende. Es el que descargas aquí." data-en="a line file your cutting machine understands. It is what you download here.">archivo de líneas que tu máquina de corte entiende. Es el que descargas aquí.</span></li>
+<li><b>DXF:</b> <span data-es="otro formato de líneas, común en máquinas CNC y algunos láser. Descárgalo si tu programa lo pide." data-en="another line format, common on CNC machines and some lasers. Download it if your software asks for it.">otro formato de líneas, común en máquinas CNC y algunos láser. Descárgalo si tu programa lo pide.</span></li>
+<li><b data-es="Curvas (convertir a curvas):" data-en="Outlines (convert to outlines):">Curvas (convertir a curvas):</b> <span data-es="las letras dejan de ser texto y se vuelven dibujo, así se ven igual en cualquier computadora aunque no tenga la fuente." data-en="letters stop being text and become drawing, so they look the same on any computer even without the font.">las letras dejan de ser texto y se vuelven dibujo, así se ven igual en cualquier computadora aunque no tenga la fuente.</span></li>
+<li><b>Kerf:</b> <span data-es="el grosor que el láser «se come» al cortar (como el grosor de una sierra). Importa cuando las piezas deben encajar justo." data-en="the thickness the laser “eats” while cutting (like a saw blade). It matters when pieces must fit snugly.">el grosor que el láser «se come» al cortar (como el grosor de una sierra). Importa cuando las piezas deben encajar justo.</span></li>
+<li><b data-es="Umbral:" data-en="Threshold:">Umbral:</b> <span data-es="al vectorizar una imagen, decide qué es dibujo y qué es fondo. Si sale sucio, muévelo poco a poco y mira el resultado." data-en="when vectorizing an image, it decides what is drawing and what is background. If it looks dirty, move it slowly and watch the result.">al vectorizar una imagen, decide qué es dibujo y qué es fondo. Si sale sucio, muévelo poco a poco y mira el resultado.</span></li>
+</ul>
+</details>
+<details class="adv"><summary><span><span data-es="Errores comunes y cómo evitarlos" data-en="Common mistakes and how to avoid them">Errores comunes y cómo evitarlos</span><small data-es="Lo que más material desperdicia, y su arreglo" data-en="What wastes the most material, and the fix">Lo que más material desperdicia, y su arreglo</small></span></summary>
+<ul style="line-height:1.8;margin:6px 0 6px 20px;padding:0">
+<li><span data-es="El nombre sale en piezas sueltas → enciende «Soldar letras» o añade la base de unión." data-en="The name comes out in loose pieces → turn on “Weld letters” or add the joining base.">El nombre sale en piezas sueltas → enciende «Soldar letras» o añade la base de unión.</span></li>
+<li><span data-es="El tamaño salió distinto → no reescalas el archivo al abrirlo; ya va en milímetros reales. Revisa con el cuadro testigo 20×20 si dudas." data-en="The size came out different → do not rescale the file when opening it; it is already in real millimetres. Check with the 20×20 witness square if unsure.">El tamaño salió distinto → no reescalas el archivo al abrirlo; ya va en milímetros reales. Revisa con el cuadro testigo 20×20 si dudas.</span></li>
+<li><span data-es="Las letras se rompen → el nombre es muy chico o la fuente muy delgada: sube el tamaño o usa «Engrosar trazo»." data-en="Letters break → the name is too small or the font too thin: increase the size or use “Thicken”.">Las letras se rompen → el nombre es muy chico o la fuente muy delgada: sube el tamaño o usa «Engrosar trazo».</span></li>
+<li><span data-es="El logo vectorizado sale sucio → usa imagen simple en blanco y negro, recorta al logo y ajusta el umbral; las fotos no vectorizan bien." data-en="The vectorized logo looks dirty → use a simple black-and-white image, crop to the logo and adjust the threshold; photos do not vectorize well.">El logo vectorizado sale sucio → usa imagen simple en blanco y negro, recorta al logo y ajusta el umbral; las fotos no vectorizan bien.</span></li>
+<li><span data-es="Las piezas no encajan → es el kerf: mide tu máquina con la galga de kerf y pon ese número, sin duplicarlo en tu programa." data-en="Pieces do not fit → that is kerf: measure your machine with the kerf gauge and enter that number, without duplicating it in your software.">Las piezas no encajan → es el kerf: mide tu máquina con la galga de kerf y pon ese número, sin duplicarlo en tu programa.</span></li>
+</ul>
+</details>
+</section>
 <div class="layout"><div>
 <section class="card" id="paso1" aria-label="Paso 1: diseña"><div class="stepHead"><span class="stepNum">1</span><div><h2 data-es="Diseña tu nombre" data-en="Design your name">Diseña tu nombre</h2><p data-es="Escribe, elige estilo y tamaño. La vista previa se actualiza sola." data-en="Type, pick a style and size. The preview updates by itself.">Escribe, elige estilo y tamaño. La vista previa se actualiza sola.</p></div></div>
 <label id="lblMode">Modo</label>
@@ -157,6 +196,22 @@ Lucía</textarea>
 <div class="row"><div><label for="templateSize" id="lblTemplateSize">Tamaño de plantilla (mm)</label>
 <input id="templateSize" type="number" value="100" min="40" max="900" step="5"></div>
 <div><p class="note" id="templateNote">Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. El nombre se ajusta solo para caber.</p></div></div>
+<div id="shapeBox">
+<label for="shapeFile" id="lblShapeFile">O sube tu modelo SVG (forma/marco de las letras, local)</label>
+<input type="file" id="shapeFile" accept=".svg,image/svg+xml">
+<p class="note" id="shapeNote">Sube una silueta, marco, esfera, letrero o adorno en .svg: se lee en tu navegador, sin servidor. Se usan sus trazos (path, círculo, rectángulo, polígono); scripts, imágenes y referencias externas se ignoran por seguridad.</p>
+<div class="row">
+<div><label for="shapeLayer" id="lblShapeLayer">Capa del modelo</label>
+<select id="shapeLayer"><option value="cut">Corte</option><option value="engrave">Grabado</option></select>
+<label class="check"><input type="checkbox" id="shapeCenter" checked> <span id="lblShapeCenter">Centrar el nombre dentro y ajustar para caber</span></label></div>
+<div><label for="shapeSize" id="lblShapeSize">Ancho del modelo (mm)</label>
+<div class="pair"><input type="range" id="shapeSizeRange" min="40" max="900" step="5" value="200" aria-label="Ancho del modelo"><input type="number" id="shapeSize" min="40" max="900" step="5" value="200"></div>
+<label id="lblShapeOffset">Desplazamiento del nombre X / Y (mm)</label>
+<div class="pair"><input type="range" id="shapeOffXRange" min="-200" max="200" step="1" value="0" aria-label="Desplazamiento X"><input type="number" id="shapeOffX" min="-200" max="200" step="1" value="0"></div>
+<div class="pair"><input type="range" id="shapeOffYRange" min="-200" max="200" step="1" value="0" aria-label="Desplazamiento Y"><input type="number" id="shapeOffY" min="-200" max="200" step="1" value="0"></div>
+<button type="button" class="ghost" id="shapeRemove" hidden>Quitar modelo</button></div>
+</div>
+</div>
 <div class="row">
 <div><label for="material" id="lblMaterial">Material</label>
 <select id="material">
@@ -354,7 +409,7 @@ Lucía</textarea>
 const $=id=>document.getElementById(id);
 const els={name:$('name'),names:$('names'),font:$('font'),height:$('height'),material:$('material'),price:$('price'),qty:$('qty'),phone:$('phone')};
 const DEMO='https://nemelesurek.github.io/generador-nombres-laser/';
-let mode='single';let template='none';
+let mode='single';let template='none';let customShape=null;
 const CAM_PROFILES={
  lightburn:{cut:'#ff0000',engrave:'#0000ff',cutLayer:'CORTE',engraveLayer:'GRABADO',cutColor:1,engraveColor:5,format:'SVG/DXF',es:'LightBurn: rojo=corte, azul=grabado; SVG o DXF en mm. Si activas kerf aquí, deja Kerf Offset en 0 en LightBurn.',en:'LightBurn: red=cut, blue=engrave; SVG or DXF in mm. If kerf is on here, set LightBurn Kerf Offset to 0.'},
  rdworks:{cut:'#000000',engrave:'#ff0000',cutLayer:'CORTE',engraveLayer:'GRABADO',cutColor:7,engraveColor:1,format:'DXF',es:'RDWorks: se recomienda DXF; negro=corte y rojo=grabado como capas separadas. Verifica orden/potencia de capas al importar.',en:'RDWorks: DXF recommended; black=cut and red=engrave as separate layers. Verify layer order/power after import.'},
@@ -408,13 +463,19 @@ function metrics(){
   const autoAccent=!!($('autoAccent')&&$('autoAccent').checked);
   const thicken=Math.min(3,Math.max(0,Number($('thicken')&&$('thicken').value)||0));
   const maxWidth=Math.min(3000,Math.max(0,Number($('maxWidth')&&$('maxWidth').value)||0));
+  const shapeSize=Math.min(900,Math.max(40,Number($('shapeSize')&&$('shapeSize').value)||200));
+  const shapeLayer=($('shapeLayer')&&$('shapeLayer').value)==='engrave'?'engrave':'cut';
+  const shapeCenter=!($('shapeCenter'))||$('shapeCenter').checked;
+  const shapeOffX=Math.min(200,Math.max(-200,Number($('shapeOffX')&&$('shapeOffX').value)||0));
+  const shapeOffY=Math.min(200,Math.max(-200,Number($('shapeOffY')&&$('shapeOffY').value)||0));
+  const shape=customShape?{name:customShape.name,size:shapeSize,layer:shapeLayer,center:shapeCenter,offX:shapeOffX,offY:shapeOffY,aspect:customShape.aspect,h:Math.round(shapeSize*customShape.aspect*100)/100}:null;
   if(mode==='list'){
     const names=listNames().length?listNames():['Nombre'];
-    return {names,text:names[0],heightMm,price,qty:names.length,total:price*names.length,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,material:els.material.value,widthMm:template==='letrero'?templateSize:(template!=='none'?templateSize:Math.max.apply(null,names.map(n=>widthMm(n,heightMm))))};
+    return {names,text:names[0],heightMm,price,qty:names.length,total:price*names.length,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,shape,material:els.material.value,widthMm:shape?shape.size:(template==='letrero'?templateSize:(template!=='none'?templateSize:Math.max.apply(null,names.map(n=>widthMm(n,heightMm)))))};
   }
   const text=(els.name.value||'Nombre').trim()||'Nombre';
   const qty=Math.min(999,Math.max(1,Math.floor(Number(els.qty.value)||1)));
-  return {names:[text],text,heightMm,price,qty,total:price*qty,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,material:els.material.value,widthMm:template!=='none'?templateSize:widthMm(text,heightMm)};
+  return {names:[text],text,heightMm,price,qty,total:price*qty,fontName,ttf,hole,holeD,base,weld,sheetW,sheetH,gap,template,templateSize,engrave,backing,backingOff,topper,topperLen,topperW,slotBase,matThick,slotKerf,cam,witness,nameKerf,autoAccent,thicken,maxWidth,shape,material:els.material.value,widthMm:shape?shape.size:(template!=='none'?templateSize:widthMm(text,heightMm))};
 }
 function render(){
   const m=metrics(),box=$('previewBox');box.dataset.template=m.template;
@@ -427,7 +488,8 @@ function render(){
   }
   $('w').textContent=m.widthMm;
   $('wLabel').textContent=mode==='list'?'ancho máx. aprox. mm':'ancho aprox. mm';
-  $('h').textContent=m.template==='letrero'?Math.round(m.templateSize*0.38):(m.template!=='none'?m.templateSize:m.heightMm);
+  if(m.shape&&customShape){const ov=document.createElement('div');ov.className='shapePreview';ov.innerHTML=shapePreviewSvg(m);box.appendChild(ov);}
+  $('h').textContent=m.shape?Math.round(m.shape.h):(m.template==='letrero'?Math.round(m.templateSize*0.38):(m.template!=='none'?m.templateSize:m.heightMm));
   $('p').textContent='$'+m.total.toLocaleString('es-MX');
   $('pLabel').textContent=mode==='list'?('total del lote · '+m.qty+' nombres'):(m.qty>1?('total estimado · '+m.qty+' piezas'):'precio total estimado');
   document.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('active',Number(b.dataset.height)===m.heightMm));
@@ -461,9 +523,158 @@ function sheetRects(lay){
   for(let i=0;i<lay.sheets;i++)e+='  <rect x="0" y="'+(i*(lay.sheetH+lay.sheetGap))+'" width="'+lay.sheetW+'" height="'+lay.sheetH+'" fill="none" stroke="#999999" stroke-width="0.3" stroke-dasharray="4 3"/><!-- hoja '+(i+1)+' -->\n';
   return e;
 }
+// ---------- Modelo SVG propio (forma/marco) ----------
+function matMul(a,b){return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];}
+function matApply(m,x,y){return [m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]];}
+function parseTransform(str){
+  let m=[1,0,0,1,0,0];if(!str)return m;
+  const re=/(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^)]*)\)/g;let g;
+  while((g=re.exec(str))){
+    const v=g[2].split(/[\s,]+/).filter(Boolean).map(Number);let t=[1,0,0,1,0,0];
+    if(g[1]==='matrix'&&v.length>=6)t=v.slice(0,6);
+    else if(g[1]==='translate')t=[1,0,0,1,v[0]||0,v[1]||0];
+    else if(g[1]==='scale')t=[v[0]||1,0,0,v.length>1?v[1]:v[0]||1,0,0];
+    else if(g[1]==='rotate'){const a=(v[0]||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);t=[c,s,-s,c,0,0];if(v.length>=3)t=matMul(matMul([1,0,0,1,v[1],v[2]],t),[1,0,0,1,-v[1],-v[2]]);}
+    else if(g[1]==='skewX')t=[1,0,Math.tan((v[0]||0)*Math.PI/180),1,0,0];
+    else if(g[1]==='skewY')t=[1,Math.tan((v[0]||0)*Math.PI/180),0,1,0,0];
+    m=matMul(m,t);
+  }
+  return m;
+}
+function parseSvgPath(d,mat){
+  const toks=String(d||'').match(/[MmLlHhVvCcSsQqTtAaZz]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g)||[];
+  const polys=[];let i=0,cmd='',cur=null,cx=0,cy=0,sx=0,sy=0,pcx=null,pcy=null,pqx=null,pqy=null,prevCmd='';
+  const num=()=>parseFloat(toks[i++]);
+  const hasNum=()=>i<toks.length&&!/^[MmLlHhVvCcSsQqTtAaZz]$/.test(toks[i]);
+  const pt=(x,y)=>{const p=matApply(mat,x,y);return [+p[0].toFixed(3),+p[1].toFixed(3)];};
+  const start=(x,y)=>{if(cur&&cur.length>1)polys.push(cur);cur=[pt(x,y)];cx=sx=x;cy=sy=y;};
+  const line=(x,y)=>{if(!cur)start(cx,cy);cur.push(pt(x,y));cx=x;cy=y;};
+  const cubic=(x1,y1,x2,y2,x,y)=>{const steps=24;for(let k=1;k<=steps;k++){const t=k/steps,u=1-t;line(u*u*u*cx+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x,u*u*u*cy+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y);}pcx=x2;pcy=y2;};
+  const quad=(x1,y1,x,y)=>{const steps=18;for(let k=1;k<=steps;k++){const t=k/steps,u=1-t;line(u*u*cx+2*u*t*x1+t*t*x,u*u*cy+2*u*t*y1+t*t*y);}pqx=x1;pqy=y1;};
+  const arc=(rx,ry,rot,laf,sf,x,y)=>{
+    if(!rx||!ry){line(x,y);return;}
+    rx=Math.abs(rx);ry=Math.abs(ry);const phi=rot*Math.PI/180,cosP=Math.cos(phi),sinP=Math.sin(phi);
+    const dx=(cx-x)/2,dy=(cy-y)/2;
+    const x1p=cosP*dx+sinP*dy,y1p=-sinP*dx+cosP*dy;
+    let lam=(x1p*x1p)/(rx*rx)+(y1p*y1p)/(ry*ry);
+    if(lam>1){const f=Math.sqrt(lam);rx*=f;ry*=f;}
+    const num2=rx*rx*ry*ry-rx*rx*y1p*y1p-ry*ry*x1p*x1p;
+    const den=rx*rx*y1p*y1p+ry*ry*x1p*x1p;
+    let co=den?Math.sqrt(Math.max(0,num2/den)):0;
+    if((laf?1:0)===(sf?1:0))co=-co;
+    const cxp=co*rx*y1p/ry,cyp=-co*ry*x1p/rx;
+    const ccx=cosP*cxp-sinP*cyp+(cx+x)/2,ccy=sinP*cxp+cosP*cyp+(cy+y)/2;
+    const ang=(ux,uy,vx,vy)=>{const d=Math.hypot(ux,uy)*Math.hypot(vx,vy);let a=Math.acos(Math.min(1,Math.max(-1,(ux*vx+uy*vy)/(d||1))));if(ux*vy-uy*vx<0)a=-a;return a;};
+    const th1=ang(1,0,(x1p-cxp)/rx,(y1p-cyp)/ry);
+    let dth=ang((x1p-cxp)/rx,(y1p-cyp)/ry,(-x1p-cxp)/rx,(-y1p-cyp)/ry);
+    if(!sf&&dth>0)dth-=2*Math.PI;if(sf&&dth<0)dth+=2*Math.PI;
+    const steps=Math.max(8,Math.ceil(Math.abs(dth)/(Math.PI/24)));
+    for(let k=1;k<=steps;k++){const th=th1+dth*k/steps;const ex=rx*Math.cos(th),ey=ry*Math.sin(th);line(ccx+cosP*ex-sinP*ey,ccy+sinP*ex+cosP*ey);}
+  };
+  while(i<toks.length){
+    if(/^[MmLlHhVvCcSsQqTtAaZz]$/.test(toks[i])){cmd=toks[i++];}
+    if(!cmd)break;
+    const rel=cmd===cmd.toLowerCase(),C=cmd.toUpperCase();
+    if(C==='Z'){if(cur){cur.push(pt(sx,sy));polys.push(cur);cur=null;}cx=sx;cy=sy;prevCmd=C;cmd='';continue;}
+    if(!hasNum()){cmd='';continue;}
+    if(C==='M'){let x=num(),y=num();if(rel){x+=cx;y+=cy;}start(x,y);cmd=rel?'l':'L';}
+    else if(C==='L'){let x=num(),y=num();if(rel){x+=cx;y+=cy;}line(x,y);}
+    else if(C==='H'){let x=num();if(rel)x+=cx;line(x,cy);}
+    else if(C==='V'){let y=num();if(rel)y+=cy;line(cx,y);}
+    else if(C==='C'){let x1=num(),y1=num(),x2=num(),y2=num(),x=num(),y=num();if(rel){x1+=cx;y1+=cy;x2+=cx;y2+=cy;x+=cx;y+=cy;}cubic(x1,y1,x2,y2,x,y);}
+    else if(C==='S'){let x2=num(),y2=num(),x=num(),y=num();if(rel){x2+=cx;y2+=cy;x+=cx;y+=cy;}const x1=(prevCmd==='C'||prevCmd==='S')?2*cx-pcx:cx,y1=(prevCmd==='C'||prevCmd==='S')?2*cy-pcy:cy;cubic(x1,y1,x2,y2,x,y);}
+    else if(C==='Q'){let x1=num(),y1=num(),x=num(),y=num();if(rel){x1+=cx;y1+=cy;x+=cx;y+=cy;}quad(x1,y1,x,y);}
+    else if(C==='T'){let x=num(),y=num();if(rel){x+=cx;y+=cy;}const x1=(prevCmd==='Q'||prevCmd==='T')?2*cx-pqx:cx,y1=(prevCmd==='Q'||prevCmd==='T')?2*cy-pqy:cy;quad(x1,y1,x,y);}
+    else if(C==='A'){const rx=num(),ry=num(),rot=num(),laf=num(),sf=num();let x=num(),y=num();if(rel){x+=cx;y+=cy;}arc(rx,ry,rot,laf,sf,x,y);}
+    else break;
+    if(C!=='C'&&C!=='S'){pcx=null;pcy=null;}
+    if(C!=='Q'&&C!=='T'){pqx=null;pqy=null;}
+    prevCmd=C;
+  }
+  if(cur&&cur.length>1)polys.push(cur);
+  return polys.filter(r=>r.length>1);
+}
+function parseCustomSvg(text,name){
+  const doc=new DOMParser().parseFromString(String(text||''),'image/svg+xml');
+  if(doc.querySelector('parsererror'))throw new Error(lang==='en'?'that file is not a valid SVG':'ese archivo no es un SVG válido');
+  const root=doc.querySelector('svg');
+  if(!root)throw new Error(lang==='en'?'no <svg> found in that file':'no se encontró <svg> en ese archivo');
+  const polys=[],circles=[];let ignored=0;
+  const numAttr=(el,a,d)=>{const v=parseFloat(el.getAttribute(a));return isFinite(v)?v:(d||0);};
+  const walk=(el,mat)=>{
+    const tag=(el.tagName||'').toLowerCase();
+    const m=matMul(mat,parseTransform(el.getAttribute&&el.getAttribute('transform')));
+    if(['script','image','foreignobject','use','text','a','style','defs','title','desc','metadata','animate','set'].includes(tag)){ignored++;return;}
+    if(tag==='path'){parseSvgPath(el.getAttribute('d'),m).forEach(r=>polys.push(r));}
+    else if(tag==='circle'||tag==='ellipse'){
+      const cx=numAttr(el,'cx'),cy=numAttr(el,'cy');
+      const rx=tag==='circle'?numAttr(el,'r'):numAttr(el,'rx'),ry=tag==='circle'?rx:numAttr(el,'ry');
+      if(rx>0&&ry>0){
+        const c=matApply(m,cx,cy);
+        const ex=matApply(m,cx+rx,cy),ey=matApply(m,cx,cy+ry);
+        const rX=Math.hypot(ex[0]-c[0],ex[1]-c[1]),rY=Math.hypot(ey[0]-c[0],ey[1]-c[1]);
+        if(Math.abs(rX-rY)<0.01&&Math.abs(m[1])<1e-6&&Math.abs(m[2])<1e-6)circles.push({cx:+c[0].toFixed(3),cy:+c[1].toFixed(3),r:+rX.toFixed(3)});
+        else{const ring=[];for(let k=0;k<48;k++){const a=k/48*Math.PI*2;const p=matApply(m,cx+rx*Math.cos(a),cy+ry*Math.sin(a));ring.push([+p[0].toFixed(3),+p[1].toFixed(3)]);}ring.push(ring[0].slice());polys.push(ring);}
+      }
+    }
+    else if(tag==='rect'){
+      const x=numAttr(el,'x'),y=numAttr(el,'y'),w=numAttr(el,'width'),h=numAttr(el,'height');
+      let rx=Math.min(numAttr(el,'rx'),w/2),ry=Math.min(numAttr(el,'ry')||rx,h/2);
+      if(w>0&&h>0){
+        if(rx>0&&ry>0){const ring=[];[[x+w-rx,y+ry,-90],[x+w-rx,y+h-ry,0],[x+rx,y+h-ry,90],[x+rx,y+ry,180]].forEach(([ccx,ccy,a0])=>{for(let k=0;k<=8;k++){const a=(a0+k/8*90)*Math.PI/180;const p=matApply(m,ccx+rx*Math.cos(a),ccy+ry*Math.sin(a));ring.push([+p[0].toFixed(3),+p[1].toFixed(3)]);}});ring.push(ring[0].slice());polys.push(ring);}
+        else polys.push([[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]].map(([px,py])=>{const p=matApply(m,px,py);return [+p[0].toFixed(3),+p[1].toFixed(3)];}));
+      }
+    }
+    else if(tag==='polygon'||tag==='polyline'){
+      const pts=(el.getAttribute('points')||'').match(/[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g)||[];
+      const ring=[];for(let k=0;k+1<pts.length;k+=2){const p=matApply(m,parseFloat(pts[k]),parseFloat(pts[k+1]));ring.push([+p[0].toFixed(3),+p[1].toFixed(3)]);}
+      if(ring.length>1){if(tag==='polygon')ring.push(ring[0].slice());polys.push(ring);}
+    }
+    else if(tag==='line'){
+      const a=matApply(m,numAttr(el,'x1'),numAttr(el,'y1')),b=matApply(m,numAttr(el,'x2'),numAttr(el,'y2'));
+      polys.push([[+a[0].toFixed(3),+a[1].toFixed(3)],[+b[0].toFixed(3),+b[1].toFixed(3)]]);
+    }
+    Array.from(el.children||[]).forEach(ch=>walk(ch,m));
+  };
+  walk(root,[1,0,0,1,0,0]);
+  if(!polys.length&&!circles.length)throw new Error(lang==='en'?'no usable shapes (path/circle/rect/polygon) in that SVG':'sin formas utilizables (path/círculo/rectángulo/polígono) en ese SVG');
+  let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
+  polys.forEach(r=>r.forEach(pt=>{x1=Math.min(x1,pt[0]);y1=Math.min(y1,pt[1]);x2=Math.max(x2,pt[0]);y2=Math.max(y2,pt[1]);}));
+  circles.forEach(c=>{x1=Math.min(x1,c.cx-c.r);y1=Math.min(y1,c.cy-c.r);x2=Math.max(x2,c.cx+c.r);y2=Math.max(y2,c.cy+c.r);});
+  const w=x2-x1,h=y2-y1;
+  if(!(w>0&&h>0))throw new Error(lang==='en'?'that SVG has zero size':'ese SVG tiene tamaño cero');
+  return {name:name||'modelo.svg',polys:polys,circles:circles,bbox:{x1:x1,y1:y1,x2:x2,y2:y2,w:w,h:h},aspect:h/w,ignored:ignored};
+}
+function shapePlaced(m,ox,oy){
+  if(!customShape||!m.shape)return {polys:[],circles:[]};
+  const sc=m.shape.size/customShape.bbox.w;
+  const tx=ox-customShape.bbox.x1*sc,ty=oy-customShape.bbox.y1*sc;
+  return {
+    polys:customShape.polys.map(r=>r.map(pt=>[+(pt[0]*sc+tx).toFixed(3),+(pt[1]*sc+ty).toFixed(3)])),
+    circles:customShape.circles.map(c=>({cx:+(c.cx*sc+tx).toFixed(3),cy:+(c.cy*sc+ty).toFixed(3),r:+(c.r*sc).toFixed(3)}))
+  };
+}
+function shapePreviewSvg(m){
+  if(!customShape)return '';
+  const b=customShape.bbox,pad=Math.max(b.w,b.h)*0.03;
+  const color=m.shape&&m.shape.layer==='engrave'?'#5aa2ff':'#ff7a45';
+  const paths=customShape.polys.map(r=>'<path d="M'+r.map(pt=>pt[0].toFixed(2)+' '+pt[1].toFixed(2)).join(' L')+'" fill="none" stroke="'+color+'" stroke-width="'+(Math.max(b.w,b.h)/220)+'"/>').join('');
+  const circs=customShape.circles.map(c=>'<circle cx="'+c.cx+'" cy="'+c.cy+'" r="'+c.r+'" fill="none" stroke="'+color+'" stroke-width="'+(Math.max(b.w,b.h)/220)+'"/>').join('');
+  return '<svg viewBox="'+(b.x1-pad)+' '+(b.y1-pad)+' '+(b.w+2*pad)+' '+(b.h+2*pad)+'" aria-hidden="true">'+paths+circs+'</svg>';
+}
+function setCustomShape(shape){
+  customShape=shape;
+  const rm=$('shapeRemove');if(rm)rm.hidden=!shape;
+  const note=$('shapeNote');
+  if(note){
+    if(shape)note.textContent=(lang==='en'?'Using your model: ':'Usando tu modelo: ')+shape.name+' · '+shape.polys.length+(lang==='en'?' outline(s), ':' contorno(s), ')+shape.circles.length+(lang==='en'?' circle(s)':' círculo(s)')+(shape.ignored?(lang==='en'?'. Ignored for safety: '+shape.ignored+' element(s) (scripts/images/external refs).':'. Ignorados por seguridad: '+shape.ignored+' elemento(s) (scripts/imágenes/referencias externas).'):'')+(lang==='en'?' Local only, never uploaded.':' Solo local, nunca se sube.');
+    else note.textContent=t('shapeNote');
+  }
+  render();
+}
 function buildTextSvg(){
   const m=metrics(),gap=m.gap,off=m.backing?m.backingOff:0,cam=m.cam;
-  const piece=m.template==='letrero'?{w:m.templateSize,h:Math.round(m.templateSize*0.38)}:(m.template!=='none'?{w:m.templateSize,h:m.templateSize}:null);
+  const piece=m.shape?{w:m.shape.size,h:m.shape.h}:(m.template==='letrero'?{w:m.templateSize,h:Math.round(m.templateSize*0.38)}:(m.template!=='none'?{w:m.templateSize,h:m.templateSize}:null));
   const items=m.names.map(n=>{
     const label=m.template==='monograma'?(n.trim()[0]||'A').toUpperCase():n;
     const w0=widthMm(label,m.heightMm);
@@ -488,11 +699,12 @@ function buildTextSvg(){
       if(m.hole){const cx=x+pw/2,cy=y-m.holeD*0.9;cut+='  <circle cx="'+cx+'" cy="'+cy+'" r="'+(m.holeD*1.5)+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>\n  <circle cx="'+cx+'" cy="'+cy+'" r="'+(m.holeD/2)+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>\n';}
       if(m.base)cut+='  <rect x="'+x+'" y="'+(y+ph-Math.max(4,ph*0.08))+'" width="'+pw+'" height="'+Math.max(4,ph*0.08)+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>\n';
     }
-    const fs=m.template==='esfera'?Math.min(m.heightMm,pw*0.3):(m.template==='monograma'?pw*0.5:(m.template==='letrero'?Math.min(m.heightMm,ph*0.6):m.heightMm));
-    const ty=y+ph/2+(m.template==='esfera'?pw*0.05:0);
-    const tspans=nameLines(it.label).map((line,li)=>'<tspan x="'+(x+pw/2)+'" dy="'+(li===0?(-(nameLines(it.label).length-1)*fs*0.55):fs*1.1)+'">'+esc(line)+'</tspan>').join('');
-    cut+='  <text x="'+(x+pw/2)+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+fs+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1">'+tspans+'</text>\n';
-    if(m.engrave)eng+='  <text x="'+(x+pw/2)+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+(fs*0.9)+'" fill="none" stroke="'+cam.engrave+'" stroke-width="0.1">'+tspans+'</text>\n';
+    if(m.shape){const sp=shapePlaced(m,x,y);const col=m.shape.layer==='engrave'?cam.engrave:cam.cut;const els=sp.polys.map(r=>'  <path d="M'+r.map(pt=>pt[0].toFixed(2)+' '+pt[1].toFixed(2)).join(' L')+'" fill="none" stroke="'+col+'" stroke-width="0.1"/><!-- modelo SVG propio -->\n').join('')+sp.circles.map(c=>'  <circle cx="'+c.cx.toFixed(2)+'" cy="'+c.cy.toFixed(2)+'" r="'+c.r.toFixed(2)+'" fill="none" stroke="'+col+'" stroke-width="0.1"/>\n').join('');if(m.shape.layer==='engrave')eng+=els;else cut+=els;}
+    const fs=m.shape&&m.shape.center?Math.min(m.heightMm,pw*0.82/Math.max(1,nameLines(it.label).join('').length*0.45),ph*0.55):(m.template==='esfera'?Math.min(m.heightMm,pw*0.3):(m.template==='monograma'?pw*0.5:(m.template==='letrero'?Math.min(m.heightMm,ph*0.6):m.heightMm)));
+    const ty=y+ph/2+(m.template==='esfera'?pw*0.05:0)+(m.shape?m.shape.offY:0);
+    const tspans=nameLines(it.label).map((line,li)=>'<tspan x="'+(x+pw/2+(m.shape?m.shape.offX:0))+'" dy="'+(li===0?(-(nameLines(it.label).length-1)*fs*0.55):fs*1.1)+'">'+esc(line)+'</tspan>').join('');
+    cut+='  <text x="'+(x+pw/2+(m.shape?m.shape.offX:0))+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+fs+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1">'+tspans+'</text>\n';
+    if(m.engrave)eng+='  <text x="'+(x+pw/2+(m.shape?m.shape.offX:0))+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-family="'+esc(els.font.value)+'" font-size="'+(fs*0.9)+'" fill="none" stroke="'+cam.engrave+'" stroke-width="0.1">'+tspans+'</text>\n';
   });
   const witnessSvg=m.witness?'  <rect x="10" y="'+(lay.height+10)+'" width="20" height="20" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/><!-- cuadro testigo 20x20 mm -->\n':'';
   const outH=lay.height+(m.witness?40:0);
@@ -525,7 +737,7 @@ async function buildGeometry(){
   if(!m.ttf)throw new Error('fuente del sistema sin archivo descargable');
   const font=await loadFont(m.ttf);
   const gap=m.gap,off=m.backing?m.backingOff:0;
-  const tab=(m.template==='none'&&m.hole)?Math.max(14,m.holeD*2.6):0;
+  const tab=(m.template==='none'&&!m.shape&&m.hole)?Math.max(14,m.holeD*2.6):0;
   const items=m.names.map(n=>{
     const label=m.template==='monograma'?(n.trim()[0]||'A').toUpperCase():n;
     const lines=nameLines(label);
@@ -536,7 +748,8 @@ async function buildGeometry(){
     let gh0=m.heightMm*lines.length+(lines.length-1)*m.heightMm*0.1;
     if(m.maxWidth&&gw0>m.maxWidth){const f=m.maxWidth/gw0;scale*=f;gw0*=f;gh0*=f;}
     let pieceW,pieceH;
-    if(m.template==='esfera'){const D=m.templateSize;const f=Math.min(1,(D*0.8)/gw0,(D*0.34)/gh0);scale*=f;gw0*=f;gh0*=f;pieceW=D;pieceH=D;}
+    if(m.shape){pieceW=m.shape.size;pieceH=m.shape.h;if(m.shape.center){const f=Math.min(1,(pieceW*0.82)/gw0,(pieceH*0.55)/gh0);scale*=f;gw0*=f;gh0*=f;}}
+    else if(m.template==='esfera'){const D=m.templateSize;const f=Math.min(1,(D*0.8)/gw0,(D*0.34)/gh0);scale*=f;gw0*=f;gh0*=f;pieceW=D;pieceH=D;}
     else if(m.template==='monograma'){const D=m.templateSize;const f=Math.min(1,(D*0.52)/gw0,(D*0.52)/gh0);scale*=f;gw0*=f;gh0*=f;pieceW=D;pieceH=D;}
     else if(m.template==='letrero'){const W=m.templateSize,H=Math.round(W*0.38);const f=Math.min(1,(W*0.86)/gw0,(H*0.62)/gh0);scale*=f;gw0*=f;gh0*=f;pieceW=W;pieceH=H;}
     else{pieceW=Math.ceil(gw0);pieceH=Math.ceil(gh0)+tab+(m.topper?m.topperLen:0)+(m.slotBase?15+10+40:0);}
@@ -567,6 +780,7 @@ async function buildGeometry(){
     const ox=it.x+off,oy=it.y+off;it.ox=ox;it.oy=oy;
     if(m.template==='none'){it.dx=ox-it.bb.x1;it.dy=oy+tab-it.bb.y1;}
     else{it.dx=ox+(it.pieceW-it.gw)/2-it.bb.x1;it.dy=oy+(it.pieceH-it.gh)/2+(m.template==='esfera'?it.pieceH*0.05:0)-it.bb.y1;}
+    if(m.shape){it.dx+=m.shape.offX;it.dy+=m.shape.offY;const sp=shapePlaced(m,ox,oy);it.shapePolys=sp.polys;it.shapeCircles=sp.circles;}else{it.shapePolys=[];it.shapeCircles=[];}
     it.circles=[];it.rects=[];it.templatePolys=[];it.templateCircles=[];it.engraveCircles=[];it.engravePolys=[];it.tabCircle=false;
     if(m.template==='esfera'||m.template==='monograma'){
       const D=it.pieceW,cx=ox+D/2,cy=oy+D/2;
@@ -690,6 +904,7 @@ function collectShapes(g){
     else (it.rings||flattenCommands(it.commands,it.dx,it.dy)).forEach(r=>cutPolys.push(r));
     it.rects.forEach(r=>{if(!it.welded)cutPolys.push([[r.x,r.y],[r.x+r.w,r.y],[r.x+r.w,r.y+r.h],[r.x,r.y+r.h],[r.x,r.y]]);});
     it.circles.slice(it.welded&&it.tabCircle?1:0).forEach(c=>cutCircles.push(c));
+    if(it.shapePolys){if(g.m.shape&&g.m.shape.layer==='engrave'){it.shapePolys.forEach(r=>engravePolys.push(r));it.shapeCircles.forEach(c=>engraveCircles.push(c));}else{it.shapePolys.forEach(r=>cutPolys.push(r));it.shapeCircles.forEach(c=>cutCircles.push(c));}}
     it.engravePolys.forEach(r=>engravePolys.push(r));
     it.engraveCircles.forEach(c=>engraveCircles.push(c));
   });
@@ -861,7 +1076,7 @@ async function buildPathsSvg(){
   let cut='',eng='';
   // Nombre sin soldar: conserva curvas Bézier originales en vez de polilíneas.
   const weldedAll=g.items.every(it=>it.welded);
-  if(weldedAll||m.template!=='none'||m.backing){
+  if(weldedAll||m.template!=='none'||m.backing||m.shape){
     cut=sh.cutPolys.map(r=>pathEl(r,cam.cut)).join('')+sh.cutCircles.map(c=>circEl(c,cam.cut)).join('');
   }else{
     cut=g.items.map(it=>'  <!-- '+esc(it.n)+' -->\n'+(it.paths||[{d:it.d,dxOff:0,dyOff:0}]).map(pp=>'  <path transform="translate('+(it.dx+pp.dxOff).toFixed(2)+','+(it.dy+pp.dyOff).toFixed(2)+')" d="'+pp.d+'" fill="none" stroke="'+cam.cut+'" stroke-width="0.1"/>\n').join('')
@@ -1094,6 +1309,27 @@ $('fontFile').addEventListener('change',async()=>{
   }
 });
 
+
+// ---------- Modelo SVG propio: eventos ----------
+(function(){
+  const sync=(r,n)=>{const R=$(r),N=$(n);if(!R||!N)return;R.addEventListener('input',()=>{N.value=R.value;render();});N.addEventListener('input',()=>{R.value=Math.min(Number(R.max),Math.max(Number(R.min),Number(N.value)||0));render();});};
+  sync('shapeSizeRange','shapeSize');sync('shapeOffXRange','shapeOffX');sync('shapeOffYRange','shapeOffY');
+  ['shapeLayer','shapeCenter'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',render);});
+  const rm=$('shapeRemove');if(rm)rm.addEventListener('click',()=>{const f=$('shapeFile');if(f)f.value='';setCustomShape(null);});
+  const inp=$('shapeFile');
+  if(inp)inp.addEventListener('change',async()=>{
+    const file=inp.files&&inp.files[0];if(!file)return;
+    try{
+      const shape=parseCustomSvg(await file.text(),file.name);
+      setCustomShape(shape);
+      setStatus(lang==='en'?'Your SVG model is in: name centered inside, ready to download combined.':'Tu modelo SVG ya está: nombre centrado dentro, listo para descargar combinado.','ok');
+    }catch(e){
+      setCustomShape(null);
+      setStatus((lang==='en'?'Could not use that SVG: ':'No se pudo usar ese SVG: ')+e.message,'warn');
+    }
+  });
+})();
+
 // ---------- i18n ES/EN ----------
 let lang='es';
 const I18N={
@@ -1105,7 +1341,7 @@ lblQty:'Cantidad de piezas',lblPhone:'WhatsApp del taller (opcional, con lada)',
 wa:'Pedir por WhatsApp',lblShare:'Comparte esta herramienta con otro taller',copyLink:'Copiar enlace',shareWa:'Compartir por WhatsApp',shareFb:'Compartir en Facebook',
 lblFontFile:'O sube tu fuente (.ttf/.otf, local)',fontFileNote:'La fuente se lee en tu navegador, no se sube a ningún servidor.',lblWeld:'Soldar letras en una pieza',weldNote:'Une los contornos que se tocan en un solo contorno exterior, para cortar el nombre como una sola pieza. Gratis e ilimitado.',lblSheet:'Hoja de material (modo lista)',lblGap:'Separación entre piezas (mm)',lblHole:'Agujero para colgar',lblHoleD:'Diámetro del agujero (mm)',lblBase:'Base / línea de unión bajo el nombre',
 holeNote:'El agujero va centrado arriba del nombre, con una pestaña circular para colgarlo. La base une las letras por abajo, ideal para letreros de mesa.',
-lblTemplate:'Plantilla',tplNone:'Sin plantilla',tplEsfera:'Esfera navideña',tplLetrero:'Letrero',tplMonograma:'Monograma',lblTemplateSize:'Tamaño de plantilla (mm)',templateNote:'Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. El nombre se ajusta solo para caber.',lblEngrave:'Capa de grabado (azul)',engraveNote:'Añade el contorno interior del nombre en azul, capa GRABADO en el DXF, además del corte rojo: convención de LightBurn (rojo = corte, azul = grabado).',lblBacking:'Placa trasera / offset (backing)',lblBackingOff:'Margen del offset (mm)',backingNote:'Contorno exterior desplazado alrededor del nombre soldado, para cortar una placa trasera de otro color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF en mm',
+lblShapeFile:'O sube tu modelo SVG (forma/marco de las letras, local)',shapeNote:'Sube una silueta, marco, esfera, letrero o adorno en .svg: se lee en tu navegador, sin servidor. Se usan sus trazos (path, círculo, rectángulo, polígono); scripts, imágenes y referencias externas se ignoran por seguridad.',lblShapeLayer:'Capa del modelo',lblShapeCenter:'Centrar el nombre dentro y ajustar para caber',lblShapeSize:'Ancho del modelo (mm)',lblShapeOffset:'Desplazamiento del nombre X / Y (mm)',shapeRemove:'Quitar modelo',lblTemplate:'Plantilla',tplNone:'Sin plantilla',tplEsfera:'Esfera navideña',tplLetrero:'Letrero',tplMonograma:'Monograma',lblTemplateSize:'Tamaño de plantilla (mm)',templateNote:'Esfera: círculo con nombre dentro y agujero para colgar. Letrero: placa rectangular. Monograma: círculo con la inicial. El nombre se ajusta solo para caber.',lblEngrave:'Capa de grabado (azul)',engraveNote:'Añade el contorno interior del nombre en azul, capa GRABADO en el DXF, además del corte rojo: convención de LightBurn (rojo = corte, azul = grabado).',lblBacking:'Placa trasera / offset (backing)',lblBackingOff:'Margen del offset (mm)',backingNote:'Contorno exterior desplazado alrededor del nombre soldado, para cortar una placa trasera de otro color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF en mm',
 converting:'Convirtiendo a curvas…',dxfOk:'Listo: DXF en mm con los trazados a curvas.',dxfFail:'No se pudo generar el DXF',
 vecTitle:'Vectorizar imagen a SVG para corte láser',
 vecIntro:'Convierte un logo o silueta en trazados de corte. Todo ocurre en tu navegador: la imagen no se sube a ningún servidor. Funciona bien con alto contraste y fondo blanco; las fotos complejas no vectorizan bien.',
@@ -1120,7 +1356,7 @@ lblQty:'Quantity',lblPhone:'Workshop WhatsApp (optional, with country code)',dow
 wa:'Order via WhatsApp',lblShare:'Share this tool with another workshop',copyLink:'Copy link',shareWa:'Share via WhatsApp',shareFb:'Share on Facebook',
 lblFontFile:'Or upload your own font (.ttf/.otf, local)',fontFileNote:'The font is read in your browser, never uploaded to a server.',lblWeld:'Weld letters into one piece',weldNote:'Merges touching outlines into a single outer contour so the name cuts as one piece. Free and unlimited.',lblSheet:'Material sheet (list mode)',lblGap:'Gap between pieces (mm)',lblHole:'Hanging hole',lblHoleD:'Hole diameter (mm)',lblBase:'Base / joining line under the name',
 holeNote:'The hole sits centered above the name on a round tab for hanging. The base joins the letters at the bottom, great for table signs.',
-lblTemplate:'Template',tplNone:'No template',tplEsfera:'🎄 Christmas ornament',tplLetrero:'Sign',tplMonograma:'Monogram',lblTemplateSize:'Template size (mm)',templateNote:'Ornament: circle with the name inside and a hanging hole. Sign: rectangular plate. Monogram: circle with the initial. The name auto-fits.',lblEngrave:'Engrave layer (blue)',engraveNote:'Adds the inner name outline in blue, GRABADO layer in the DXF, on top of the red cut: LightBurn convention (red = cut, blue = engrave).',lblBacking:'Backing plate / offset',lblBackingOff:'Offset margin (mm)',backingNote:'Outer contour offset around the welded name, to cut a backing plate in another color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF in mm',
+lblShapeFile:'Or upload your own SVG model (letter shape/frame, local)',shapeNote:'Upload a silhouette, frame, ornament, sign or decoration as .svg: it is read in your browser, no server. Its outlines are used (path, circle, rect, polygon); scripts, images and external references are ignored for safety.',lblShapeLayer:'Model layer',lblShapeCenter:'Center the name inside and auto-fit',lblShapeSize:'Model width (mm)',lblShapeOffset:'Name offset X / Y (mm)',shapeRemove:'Remove model',lblTemplate:'Template',tplNone:'No template',tplEsfera:'🎄 Christmas ornament',tplLetrero:'Sign',tplMonograma:'Monogram',lblTemplateSize:'Template size (mm)',templateNote:'Ornament: circle with the name inside and a hanging hole. Sign: rectangular plate. Monogram: circle with the initial. The name auto-fits.',lblEngrave:'Engrave layer (blue)',engraveNote:'Adds the inner name outline in blue, GRABADO layer in the DXF, on top of the red cut: LightBurn convention (red = cut, blue = engrave).',lblBacking:'Backing plate / offset',lblBackingOff:'Offset margin (mm)',backingNote:'Outer contour offset around the welded name, to cut a backing plate in another color.',downloadPng:'PNG 300 dpi',downloadPdf:'PDF in mm',
 converting:'Converting to outlines…',dxfOk:'Done: DXF in mm with outlined paths.',dxfFail:'Could not generate the DXF',
 vecTitle:'Vectorize an image to SVG for laser cutting',
 vecIntro:'Turn a logo or silhouette into cut paths. Everything happens in your browser: the image is never uploaded. Works best with high contrast and a white background; complex photos do not vectorize well.',
@@ -1132,9 +1368,12 @@ function applyLang(next){
   lang=next;document.documentElement.lang=next;
   $('langEs').classList.toggle('active',next==='es');
   $('langEn').classList.toggle('active',next==='en');
-  ['badge','title','lblMode','modeSingle','modeList','lblName','lblNames','lblFont','lblHeight','lblPresets','lblMaterial','lblPrice','lblQty','lblPhone','download','downloadDxf','wa','lblShare','copyLink','shareWa','shareFb','lblHole','lblHoleD','lblBase','holeNote','lblFontFile','lblWeld','weldNote','lblSheet','lblGap','lblTemplate','tplNone','tplEsfera','tplLetrero','tplMonograma','lblTemplateSize','templateNote','lblEngrave','engraveNote','lblBacking','lblBackingOff','backingNote','downloadPng','downloadPdf','vecTitle','vecIntro','vecS1','vecS2','vecS3','vecS4','lblThreshold','lblInvert','lblMinBlob','lblVecWidth','vecTips','vecAuto','lblBlur','lblSimplify','lblSmooth','vecEditTitle','lblCrop','vecRotate','lblAngle','lblBright','lblContrast','lblBrush','brushNone','brushWhite','brushBlack','lblBrushSize','vecUndo','vecResetEdit','lblKerf','kerfNote','lblMinDetail','lblBridges','lblBridgeW','bridgeNote','lblFlatTol','flatTolNote','lblTopper','lblTopperLen','lblTopperW','lblSlotBase','lblMatThick','lblSlotKerf','slotNote','lblAdaptive','lblAdaptT','lblMorph','morphNote','lblCamProfile','lblWitness','lblKerfProfile','lblNameKerf','kerfProfileNote','downloadKerfGauge','downloadKerfGaugeDxf','lblAutoAccent','autoAccentNote','lblThicken','lblMaxWidth','copySvg','diagnose','listHelp','lblCsvFile','saveProject','lblProjectFile','copyPresetLink','lblCutoff','lblUseAlpha'].forEach(id=>{const el=$(id);if(el)el.textContent=t(id);});
+  ['badge','title','lblMode','modeSingle','modeList','lblName','lblNames','lblFont','lblHeight','lblPresets','lblMaterial','lblPrice','lblQty','lblPhone','download','downloadDxf','wa','lblShare','copyLink','shareWa','shareFb','lblHole','lblHoleD','lblBase','holeNote','lblFontFile','lblWeld','weldNote','lblSheet','lblGap','lblShapeFile','lblShapeLayer','lblShapeCenter','lblShapeSize','lblShapeOffset','shapeRemove','lblTemplate','tplNone','tplEsfera','tplLetrero','tplMonograma','lblTemplateSize','templateNote','lblEngrave','engraveNote','lblBacking','lblBackingOff','backingNote','downloadPng','downloadPdf','vecTitle','vecIntro','vecS1','vecS2','vecS3','vecS4','lblThreshold','lblInvert','lblMinBlob','lblVecWidth','vecTips','vecAuto','lblBlur','lblSimplify','lblSmooth','vecEditTitle','lblCrop','vecRotate','lblAngle','lblBright','lblContrast','lblBrush','brushNone','brushWhite','brushBlack','lblBrushSize','vecUndo','vecResetEdit','lblKerf','kerfNote','lblMinDetail','lblBridges','lblBridgeW','bridgeNote','lblFlatTol','flatTolNote','lblTopper','lblTopperLen','lblTopperW','lblSlotBase','lblMatThick','lblSlotKerf','slotNote','lblAdaptive','lblAdaptT','lblMorph','morphNote','lblCamProfile','lblWitness','lblKerfProfile','lblNameKerf','kerfProfileNote','downloadKerfGauge','downloadKerfGaugeDxf','lblAutoAccent','autoAccentNote','lblThicken','lblMaxWidth','copySvg','diagnose','listHelp','lblCsvFile','saveProject','lblProjectFile','copyPresetLink','lblCutoff','lblUseAlpha'].forEach(id=>{const el=$(id);if(el)el.textContent=t(id);});
   $('subtitle').innerHTML=t('subtitle');
   if(!customFont)$('fontFileNote').textContent=t('fontFileNote');
+  if(!customShape&&$('shapeNote'))$('shapeNote').textContent=t('shapeNote');
+  const sl=$('shapeLayer');if(sl){sl.options[0].textContent=lang==='en'?'Cut':'Corte';sl.options[1].textContent=lang==='en'?'Engrave':'Grabado';}
+  if(customShape)setCustomShape(customShape);
   if(!vecState) $('vecSize').textContent=t('vecNone');
   render();
 }
@@ -1773,7 +2012,7 @@ syncPair('vecCutoff','vecCutoffNum');
 ['vecUseAlpha'].forEach(id=>$(id).addEventListener('input',()=>{if(vecState&&vecState.img)vecProcess();}));
 try{const preset=decodePresetHash(location.hash);if(preset)applyProjectState(preset);}catch(e){}
 
-window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;},otsuThreshold:otsuThreshold,boxBlurData:boxBlurData,simplifyClosed:simplifyClosed,chaikinClosed:chaikinClosed,refinePolys:refinePolys,vecProcess:vecProcess,getVecState:function(){return vecState;},setTemplate:setTemplate,getTemplate:function(){return template;},collectShapes:collectShapes,offsetRing:offsetRing,roundedRectRing:roundedRectRing,pngSize:pngSize,buildPngBlob:buildPngBlob,buildPdf:buildPdf,buildPdfFromShapes:buildPdfFromShapes,binarizeAdaptive:binarizeAdaptive,morphBinary:morphBinary,kerfOffsetRing:kerfOffsetRing,applyKerf:applyKerf,findBridges:findBridges,bridgedPolys:bridgedPolys,smallDetailCount:smallDetailCount,detectIslands:detectIslands,applyBrightnessContrast:applyBrightnessContrast,vectorGeometry:vectorGeometry,getVecEdit:function(){return vecEdit;},setVecEdit:function(v){vecEdit=v;},camProfile:camProfile,parseNameList:parseNameList,nameLines:nameLines,transformItemRings:transformItemRings,dedupePolys:dedupePolys,duplicateSegmentCount:duplicateSegmentCount,diagnosePolys:diagnosePolys,kerfGaugeShapes:kerfGaugeShapes,buildKerfGaugeSvg:buildKerfGaugeSvg,buildKerfGaugeDxf:buildKerfGaugeDxf,copyTextCascade:copyTextCascade,collectProjectState:collectProjectState,applyProjectState:applyProjectState,encodePresetHash:encodePresetHash,decodePresetHash:decodePresetHash,runDiagnose:runDiagnose};
+window.__tool={metrics:metrics,listNames:listNames,buildTextSvg:buildTextSvg,buildPathsSvg:buildPathsSvg,buildDxf:buildDxf,buildGeometry:buildGeometry,flattenCommands:flattenCommands,dxfFromGeometry:dxfFromGeometry,layout:layout,setMode:setMode,applyLang:applyLang,binarize:binarize,removeSmallBlobs:removeSmallBlobs,traceContours:traceContours,buildVectorSvg:buildVectorSvg,buildVectorDxf:buildVectorDxf,setVecState:function(v){vecState=v;},otsuThreshold:otsuThreshold,boxBlurData:boxBlurData,simplifyClosed:simplifyClosed,chaikinClosed:chaikinClosed,refinePolys:refinePolys,vecProcess:vecProcess,getVecState:function(){return vecState;},setTemplate:setTemplate,getTemplate:function(){return template;},collectShapes:collectShapes,offsetRing:offsetRing,roundedRectRing:roundedRectRing,pngSize:pngSize,buildPngBlob:buildPngBlob,buildPdf:buildPdf,buildPdfFromShapes:buildPdfFromShapes,binarizeAdaptive:binarizeAdaptive,morphBinary:morphBinary,kerfOffsetRing:kerfOffsetRing,applyKerf:applyKerf,findBridges:findBridges,bridgedPolys:bridgedPolys,smallDetailCount:smallDetailCount,detectIslands:detectIslands,applyBrightnessContrast:applyBrightnessContrast,vectorGeometry:vectorGeometry,getVecEdit:function(){return vecEdit;},setVecEdit:function(v){vecEdit=v;},camProfile:camProfile,parseNameList:parseNameList,nameLines:nameLines,transformItemRings:transformItemRings,dedupePolys:dedupePolys,duplicateSegmentCount:duplicateSegmentCount,diagnosePolys:diagnosePolys,kerfGaugeShapes:kerfGaugeShapes,buildKerfGaugeSvg:buildKerfGaugeSvg,buildKerfGaugeDxf:buildKerfGaugeDxf,copyTextCascade:copyTextCascade,collectProjectState:collectProjectState,applyProjectState:applyProjectState,encodePresetHash:encodePresetHash,decodePresetHash:decodePresetHash,runDiagnose:runDiagnose,parseCustomSvg:parseCustomSvg,setCustomShape:setCustomShape,getCustomShape:function(){return customShape;},shapePlaced:shapePlaced,parseSvgPath:parseSvgPath};
 render();
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(render);}
 </script>

@@ -36,6 +36,8 @@ Herramienta web gratuita para generar nombres en **SVG** listos para corte láse
 - **Copiar SVG para LightBurn** al portapapeles con cascada de respaldo (Clipboard API → `execCommand` → descarga si todo falla).
 - **Semáforo de Corte** 🟢🟡🔴: diagnóstico antes de cortar con componentes/islas sueltas, uniones estrechas <1.5 mm aprox., segmentos duplicados, conteo de nodos y detalles pequeños. El DXF además **elimina contornos duplicados y vértices repetidos**.
 - **Lote CSV / lista pegada** (primera columna), salto de línea dentro del nombre con `|` (p. ej. `María|José`), **ancho máximo por pieza** con auto-escala, **guardar/cargar proyecto .json** y **presets por URL** (`#preset=…`) para compartir una configuración exacta.
+- **Sube tu modelo SVG** (forma/marco de las letras): silueta, marco, esfera, letrero o adorno en `.svg`, leído localmente sin servidor. Extrae `path`, `circle`, `ellipse`, `rect`, `polygon`, `polyline` y `line` (con transformaciones `translate/scale/rotate/matrix/skew` y arcos/curvas aplanados), lo escala a mm con ancho configurable (slider + número), lo muestra en la vista previa, centra el nombre dentro auto-ajustándolo para caber (con desplazamiento X/Y en mm) y lo descarga combinado en SVG/DXF/PNG/PDF, en capa de corte o de grabado a elegir. Por seguridad se ignoran scripts, imágenes, `foreignObject`, texto, `use` y referencias externas, y se avisa cuántos elementos se ignoraron o si no hay formas utilizables.
+- **Guía para principiantes** «¿Primera vez? Así de fácil» visible en la página: 4 pasos en lenguaje simple, qué hace cada opción con ejemplos, glosario breve (SVG, DXF, kerf, umbral, curvas) y errores comunes, todo plegable y en ES/EN.
 - **Interfaz por pasos**: 1 Diseña, 2 Ajusta, 3 Descarga, con vista previa protagonista (fija en escritorio, primero en móvil), opciones avanzadas plegables cerradas por defecto, plantillas con iconos, controles táctiles grandes, tema oscuro cálido tipo láser y tema claro opcional. Responsive y accesible (labels, foco visible, contraste).
 - **Interfaz ES/EN** con interruptor de idioma (español por defecto).
 - Descarga SVG con dimensiones físicas (`width`/`height` en mm) y trazo rojo fino, listo para importar.
@@ -44,6 +46,17 @@ Herramienta web gratuita para generar nombres en **SVG** listos para corte láse
 - Botones para compartir: copiar enlace, WhatsApp y Facebook, con meta Open Graph/Twitter para que el enlace se vea bien al compartirlo.
 - El SVG descargado indica la fuente elegida por nombre en un comentario, para instalarla o convertir a curvas sin adivinar.
 - Un solo archivo HTML, sin dependencias pesadas, sin registro y sin servidor: todo corre en el navegador (las fuentes cursivas se cargan de Google Fonts).
+
+## Guía rápida para principiantes
+
+1. **Escribe el nombre** (o pega una lista, uno por línea). Ejemplo: Valentina.
+2. **Elige estilo y tamaño** en milímetros (mm). 110 mm es como una esfera grande; 200 mm, un letrero. Si quieres, sube tu propio modelo SVG como marco y el nombre se centra solo.
+3. **Mira la vista previa** «Así se verá». Lo pintado en rojo son piezas sueltas (como el punto de la i).
+4. **Descarga y corta** con «Descargar SVG a curvas» y ábrelo en LightBurn o tu programa de corte. Ya va en tamaño real, no lo reescalas.
+
+**Glosario breve:** **SVG** = archivo de líneas que tu máquina entiende. **DXF** = otro formato de líneas, común en CNC. **Curvas** = las letras se vuelven dibujo y se ven igual sin tener la fuente. **Kerf** = el grosor que el láser «se come» al cortar; importa cuando las piezas deben encajar. **Umbral** = al vectorizar, decide qué es dibujo y qué es fondo.
+
+**Errores comunes:** nombre en piezas sueltas → enciende «Soldar letras» o añade la base. Tamaño distinto → no reescalas al abrir; ya va en mm reales. Letras que se rompen → sube el tamaño o usa «Engrosar trazo». Logo sucio → imagen simple blanco/negro, recorta y ajusta el umbral. Piezas que no encajan → mide el kerf con la galga y pon ese número sin duplicarlo.
 
 ## Comparación honesta
 
